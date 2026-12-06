@@ -15,6 +15,7 @@ by hand in docs/THIRD-PARTY-ASSETS.md because no lockfile describes them.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import subprocess
@@ -170,9 +171,16 @@ def main() -> int:
         print(f"LICENCE POLICY: {p}", file=sys.stderr)
 
     if args.check:
-        if OUTPUT.read_text() != content:
-            print(
-                "docs/DEPENDENCIES.md is out of date: run scripts/licenses.py", file=sys.stderr
+        committed = OUTPUT.read_text()
+        if committed != content:
+            print("docs/DEPENDENCIES.md is out of date: run scripts/licenses.py", file=sys.stderr)
+            sys.stderr.writelines(
+                difflib.unified_diff(
+                    committed.splitlines(keepends=True),
+                    content.splitlines(keepends=True),
+                    "committed",
+                    "generated",
+                )
             )
             return 1
         return 1 if problems else 0

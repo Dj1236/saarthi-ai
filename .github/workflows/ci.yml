@@ -34,7 +34,7 @@ jobs:
         run: |
           for pkg in tesseract-ocr-eng tesseract-ocr-hin tesseract-ocr-guj; do
             echo "== $pkg"; dpkg-query -W -f='${Version}\n' "$pkg"
-            grep -m3 -iE '^(License|Upstream-Name|Source):' "/usr/share/doc/$pkg/copyright" || head -15 "/usr/share/doc/$pkg/copyright"
+            grep -iE '^(Upstream-Name|Source|License):' "/usr/share/doc/$pkg/copyright" | sort -u
           done
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
