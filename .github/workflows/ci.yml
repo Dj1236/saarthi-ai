@@ -29,6 +29,13 @@ jobs:
           sudo apt-get install -y -q --no-install-recommends \
             tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin tesseract-ocr-guj
           tesseract --version
+          tesseract --list-langs
+      - name: Record trained-data licences (THIRD-PARTY-ASSETS.md)
+        run: |
+          for pkg in tesseract-ocr-eng tesseract-ocr-hin tesseract-ocr-guj; do
+            echo "== $pkg"; dpkg-query -W -f='${Version}\n' "$pkg"
+            grep -iE '^(Upstream-Name|Source|License):' "/usr/share/doc/$pkg/copyright" | sort -u
+          done
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
@@ -96,3 +103,34 @@ jobs:
           name: playwright-report
           path: frontend/playwright-report
           retention-days: 7
+
+  licences:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+        working-directory: backend
+      - name: Licence policy and inventory drift
+        run: uv run --project backend python scripts/licenses.py --check
+
+  fresh-setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.nvmrc
+      - name: Setup from a clean checkout (no Tesseract installed here on purpose)
+        run: scripts/setup.sh
+      - name: API starts and reports a migrated DB and truthful OCR state
+        run: |
+          (cd backend && uv run python -m app > ../api.log 2>&1 &)
+          for _ in $(seq 1 30); do curl -sf http://127.0.0.1:8000/api/health > health.json && break; sleep 1; done
+          cat health.json
+          python3 -c "import json; h = json.load(open('health.json')); assert h['database']['status'] == 'ok', h; assert h['ocr']['status'] == 'unavailable', h; print('ok')"
