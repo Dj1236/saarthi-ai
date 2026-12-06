@@ -6,8 +6,10 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20,<2",
     "fastapi>=0.165,<0.166",
+    "pillow>=13.0,<14",
     "pydantic>=2.14,<3",
     "pydantic-settings>=2.16,<3",
+    "python-multipart>=0.0.34,<0.1",
     "sqlalchemy>=2.1,<2.2",
     "uvicorn>=0.55,<0.56",
 ]

@@ -8,13 +8,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import sessionmaker
 
 from app import __version__
-from app.api import health, stats
+from app.api import documents, health, stats
 from app.config import Settings
 from app.db.migrate import current_revision, head_revision
 from app.db.session import database_url, make_engine
 from app.errors import register_error_handlers
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
+from app.storage.objects import ObjectStore
+
+# Multipart framing overhead allowed on top of the file-size limit.
+MULTIPART_OVERHEAD = 64 * 1024
 
 
 class SchemaNotMigratedError(RuntimeError):
@@ -37,6 +41,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 f"Database schema is at {current!r}, expected {head!r}. "
                 "Run: uv run alembic upgrade head"
             )
+        ObjectStore(settings.data_dir).sweep_tmp()
         app.state.engine = engine
         app.state.session_factory = sessionmaker(engine, expire_on_commit=False)
         yield
@@ -60,7 +65,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         expose_headers=["X-Request-ID"],
     )
     # Added last so it is outermost: wraps CORS and every handler.
-    app.add_middleware(RequestContextMiddleware, allowed_hosts=settings.allowed_hosts)
+    app.add_middleware(
+        RequestContextMiddleware,
+        allowed_hosts=settings.allowed_hosts,
+        max_body_bytes=settings.limits.max_upload_bytes + MULTIPART_OVERHEAD,
+    )
     app.include_router(health.router, prefix="/api")
     app.include_router(stats.router, prefix="/api")
+    app.include_router(documents.router, prefix="/api")
     return app
