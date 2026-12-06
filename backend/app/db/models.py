@@ -1,0 +1,324 @@
+"""Relational schema (docs/SPEC.md §5.1). Alembic owns the DDL; never call create_all.
+
+Integrity rules enforced by the database itself, not just application code:
+- foreign keys are RESTRICT (nothing cascades silently);
+- status columns are CHECK-constrained to their vocabularies;
+- an ``extracted`` field must reference evidence, and an ``invalid`` field has no value.
+"""
+
+from __future__ import annotations
+
+import uuid
+from datetime import UTC, datetime
+from enum import StrEnum
+from typing import Any
+
+from sqlalchemy import (
+    JSON,
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    Dialect,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    MetaData,
+    String,
+    Text,
+    TypeDecorator,
+    UniqueConstraint,
+)
+from sqlalchemy import Enum as SAEnum
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+from app.enums import (
+    BlockSource,
+    BlockType,
+    ExtractionRunStatus,
+    FieldStatus,
+    OcrStatus,
+    ReviewStatus,
+    RunStatus,
+    TextSource,
+    ValidationStatus,
+)
+
+NAMING_CONVENTION = {
+    "ix": "ix_%(table_name)s_%(column_0_N_name)s",
+    "uq": "uq_%(table_name)s_%(column_0_N_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+    "pk": "pk_%(table_name)s",
+}
+
+
+class Base(DeclarativeBase):
+    metadata = MetaData(naming_convention=NAMING_CONVENTION)
+
+
+class UTCDateTime(TypeDecorator[datetime]):
+    """SQLite drops tzinfo; store UTC and hand back aware datetimes."""
+
+    impl = DateTime
+    cache_ok = True
+
+    def process_bind_param(self, value: datetime | None, dialect: Dialect) -> datetime | None:
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            raise ValueError("naive datetime; use timezone-aware UTC")
+        return value.astimezone(UTC).replace(tzinfo=None)
+
+    def process_result_value(self, value: datetime | None, dialect: Dialect) -> datetime | None:
+        return None if value is None else value.replace(tzinfo=UTC)
+
+
+def _enum(enum_cls: type[StrEnum], name: str) -> SAEnum:
+    return SAEnum(
+        enum_cls,
+        name=name,
+        native_enum=False,
+        create_constraint=True,
+        length=32,
+        values_callable=lambda e: [m.value for m in e],
+    )
+
+
+def _uuid() -> str:
+    return str(uuid.uuid4())
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
+JSONValue = JSON(none_as_null=True)
+
+
+class Document(Base):
+    __tablename__ = "documents"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    display_name: Mapped[str] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now, onupdate=_now)
+
+    __table_args__ = (Index(None, "created_at"),)
+
+
+class DocumentVersion(Base):
+    __tablename__ = "document_versions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="RESTRICT"))
+    version_number: Mapped[int] = mapped_column(Integer)
+    original_filename: Mapped[str] = mapped_column(String(255))
+    extension: Mapped[str] = mapped_column(String(10))
+    detected_mime: Mapped[str] = mapped_column(String(100))
+    client_mime: Mapped[str | None] = mapped_column(String(100))
+    size_bytes: Mapped[int] = mapped_column(BigInteger)
+    sha256: Mapped[str] = mapped_column(String(64), unique=True)
+    storage_key: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
+
+    __table_args__ = (
+        UniqueConstraint("document_id", "version_number"),
+        CheckConstraint("version_number >= 1", name="version_positive"),
+        CheckConstraint("size_bytes > 0", name="size_positive"),
+        CheckConstraint("length(sha256) = 64", name="sha256_length"),
+    )
+
+
+class ProcessingRun(Base):
+    __tablename__ = "processing_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    document_version_id: Mapped[str] = mapped_column(
+        ForeignKey("document_versions.id", ondelete="RESTRICT")
+    )
+    run_number: Mapped[int] = mapped_column(Integer)
+    status: Mapped[RunStatus] = mapped_column(_enum(RunStatus, "run_status"), index=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    max_attempts: Mapped[int] = mapped_column(Integer)
+    cancel_requested: Mapped[bool] = mapped_column(default=False)
+    pipeline_version: Mapped[str] = mapped_column(String(32))
+    components: Mapped[dict[str, Any]] = mapped_column(JSONValue, default=dict)
+    page_count: Mapped[int | None] = mapped_column(Integer)
+    primary_language: Mapped[str | None] = mapped_column(String(8))
+    languages: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONValue)
+    content_hash: Mapped[str | None] = mapped_column(String(64), index=True)
+    error_code: Mapped[str | None] = mapped_column(String(64))
+    error_message: Mapped[str | None] = mapped_column(Text)
+    warnings: Mapped[list[dict[str, Any]]] = mapped_column(JSONValue, default=list)
+    stage_timings_ms: Mapped[dict[str, float]] = mapped_column(JSONValue, default=dict)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
+    started_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    __table_args__ = (
+        UniqueConstraint("document_version_id", "run_number"),
+        CheckConstraint("run_number >= 1", name="run_number_positive"),
+        CheckConstraint("attempts >= 0 AND attempts <= max_attempts", name="attempts_bounded"),
+    )
+
+
+class Page(Base):
+    __tablename__ = "pages"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    run_id: Mapped[str] = mapped_column(ForeignKey("processing_runs.id", ondelete="RESTRICT"))
+    page_number: Mapped[int] = mapped_column(Integer)
+    width: Mapped[float | None] = mapped_column(Float)
+    height: Mapped[float | None] = mapped_column(Float)
+    unit: Mapped[str | None] = mapped_column(String(8))
+    text_source: Mapped[TextSource] = mapped_column(_enum(TextSource, "text_source"))
+    ocr_status: Mapped[OcrStatus] = mapped_column(_enum(OcrStatus, "ocr_status"))
+    native_text_quality: Mapped[float | None] = mapped_column(Float)
+    primary_language: Mapped[str | None] = mapped_column(String(8))
+    languages: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONValue)
+    warnings: Mapped[list[dict[str, Any]]] = mapped_column(JSONValue, default=list)
+
+    __table_args__ = (
+        UniqueConstraint("run_id", "page_number"),
+        CheckConstraint("page_number >= 1", name="page_number_positive"),
+    )
+
+
+class Block(Base):
+    __tablename__ = "blocks"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    page_id: Mapped[str] = mapped_column(ForeignKey("pages.id", ondelete="RESTRICT"))
+    run_id: Mapped[str] = mapped_column(
+        ForeignKey("processing_runs.id", ondelete="RESTRICT"), index=True
+    )
+    sequence: Mapped[int] = mapped_column(Integer)
+    block_type: Mapped[BlockType] = mapped_column(_enum(BlockType, "block_type"))
+    original_text: Mapped[str] = mapped_column(Text)
+    normalized_text: Mapped[str] = mapped_column(Text)
+    bbox: Mapped[list[float] | None] = mapped_column(JSONValue)
+    source_location: Mapped[dict[str, Any]] = mapped_column(JSONValue, default=dict)
+    extraction_method: Mapped[BlockSource] = mapped_column(_enum(BlockSource, "block_source"))
+    confidence: Mapped[float | None] = mapped_column(Float)
+    script: Mapped[str | None] = mapped_column(String(16))
+    language: Mapped[str | None] = mapped_column(String(8))
+    language_confidence: Mapped[float | None] = mapped_column(Float)
+    is_mixed: Mapped[bool] = mapped_column(default=False)
+    table_data: Mapped[list[list[str | None]] | None] = mapped_column(JSONValue)
+
+    __table_args__ = (
+        UniqueConstraint("page_id", "sequence"),
+        CheckConstraint("confidence IS NULL OR confidence BETWEEN 0 AND 1", name="conf_unit"),
+        CheckConstraint(
+            "language_confidence IS NULL OR language_confidence BETWEEN 0 AND 1",
+            name="lang_conf_unit",
+        ),
+    )
+
+
+class Entity(Base):
+    __tablename__ = "entities"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    run_id: Mapped[str] = mapped_column(ForeignKey("processing_runs.id", ondelete="RESTRICT"))
+    block_id: Mapped[str] = mapped_column(ForeignKey("blocks.id", ondelete="RESTRICT"))
+    entity_type: Mapped[str] = mapped_column(String(32))
+    text: Mapped[str] = mapped_column(Text)
+    normalized_value: Mapped[str | None] = mapped_column(Text)
+    char_start: Mapped[int] = mapped_column(Integer)
+    char_end: Mapped[int] = mapped_column(Integer)
+    method: Mapped[str] = mapped_column(String(64))
+    checksum_valid: Mapped[bool | None] = mapped_column()
+    sensitive: Mapped[bool] = mapped_column(default=False)
+
+    __table_args__ = (
+        Index(None, "run_id", "entity_type"),
+        CheckConstraint("char_start >= 0 AND char_end >= char_start", name="span_valid"),
+    )
+
+
+class ExtractionSchema(Base):
+    __tablename__ = "extraction_schemas"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    name: Mapped[str] = mapped_column(String(100))
+    version: Mapped[int] = mapped_column(Integer)
+    document_type: Mapped[str] = mapped_column(String(100))
+    definition: Mapped[dict[str, Any]] = mapped_column(JSONValue)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
+
+    __table_args__ = (
+        UniqueConstraint("name", "version"),
+        CheckConstraint("version >= 1", name="version_positive"),
+    )
+
+
+class ExtractionRun(Base):
+    __tablename__ = "extraction_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    processing_run_id: Mapped[str] = mapped_column(
+        ForeignKey("processing_runs.id", ondelete="RESTRICT"), index=True
+    )
+    schema_id: Mapped[str] = mapped_column(ForeignKey("extraction_schemas.id", ondelete="RESTRICT"))
+    provider: Mapped[str] = mapped_column(String(32))
+    provider_version: Mapped[str] = mapped_column(String(100))
+    status: Mapped[ExtractionRunStatus] = mapped_column(
+        _enum(ExtractionRunStatus, "extraction_run_status"), index=True
+    )
+    validation_status: Mapped[ValidationStatus | None] = mapped_column(
+        _enum(ValidationStatus, "validation_status")
+    )
+    validated_output: Mapped[dict[str, Any] | None] = mapped_column(JSONValue)
+    raw_output: Mapped[dict[str, Any] | None] = mapped_column(JSONValue)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    error_code: Mapped[str | None] = mapped_column(String(64))
+    error_message: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
+    started_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+
+class ExtractedField(Base):
+    __tablename__ = "extracted_fields"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    extraction_run_id: Mapped[str] = mapped_column(
+        ForeignKey("extraction_runs.id", ondelete="RESTRICT")
+    )
+    path: Mapped[str] = mapped_column(String(255))
+    value: Mapped[Any] = mapped_column(JSONValue)
+    raw_text: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[FieldStatus] = mapped_column(_enum(FieldStatus, "field_status"))
+    method: Mapped[str] = mapped_column(String(100))
+    confidence: Mapped[float | None] = mapped_column(Float)
+    evidence_block_id: Mapped[str | None] = mapped_column(
+        ForeignKey("blocks.id", ondelete="RESTRICT")
+    )
+    evidence_page: Mapped[int | None] = mapped_column(Integer)
+    evidence_text: Mapped[str | None] = mapped_column(Text)
+    evidence_start: Mapped[int | None] = mapped_column(Integer)
+    evidence_end: Mapped[int | None] = mapped_column(Integer)
+    validation_errors: Mapped[list[dict[str, Any]]] = mapped_column(JSONValue, default=list)
+    review_status: Mapped[ReviewStatus] = mapped_column(
+        _enum(ReviewStatus, "review_status"), default=ReviewStatus.UNREVIEWED
+    )
+    reviewed_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    __table_args__ = (
+        UniqueConstraint("extraction_run_id", "path"),
+        # FR-EXT-5: nothing is "extracted" without evidence from a real block.
+        CheckConstraint(
+            "status != 'extracted' OR (evidence_block_id IS NOT NULL "
+            "AND evidence_start IS NOT NULL AND evidence_end IS NOT NULL)",
+            name="extracted_has_evidence",
+        ),
+        # FR-EXT-6: invalid values never enter the value column.
+        CheckConstraint("status != 'invalid' OR value IS NULL", name="invalid_has_no_value"),
+        CheckConstraint(
+            "evidence_start IS NULL OR (evidence_start >= 0 AND evidence_end >= evidence_start)",
+            name="evidence_span_valid",
+        ),
+        CheckConstraint("confidence IS NULL OR confidence BETWEEN 0 AND 1", name="conf_unit"),
+    )

@@ -17,3 +17,8 @@ Read `docs/SPEC.md` and `docs/ARCHITECTURE.md` before changing code. Requirement
 - Before committing, run the frontend checks: `npm run lint && npm run typecheck && npm test && npm run build`.
 - Do not skip, xfail or loosen tests to get green CI.
 - Every PR description has Purpose, Scope, Summary, Tests run, Risks and Acceptance criteria. Check the real CI result before merging.
+
+## Commands (backend, run in `backend/`)
+- Migrate: `uv run alembic upgrade head`. New migration: `uv run alembic revision --autogenerate -m "..."`, then review the file and do not import app code in it.
+- Run the API: `uv run python -m app`. It refuses to start if the DB is not at the migration head.
+- `tests/test_migrations.py::test_models_match_migrations` fails if models and migrations drift apart.
