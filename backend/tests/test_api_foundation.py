@@ -123,3 +123,9 @@ def test_cors_allows_only_configured_origin(client: TestClient) -> None:
 
 def test_openapi_is_served(client: TestClient) -> None:
     assert client.get("/api/openapi.json").json()["info"]["title"] == "Saarthi AI"
+
+
+def test_rejects_foreign_host_header_dns_rebinding(client: TestClient) -> None:
+    r = client.get("/api/health", headers={"Host": "attacker.example"})
+    assert r.status_code == 400
+    assert client.get("/api/health", headers={"Host": "localhost:8000"}).status_code == 200

@@ -19,6 +19,19 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 MIB = 1024 * 1024
 
 
+def _cpus() -> int:
+    return os.cpu_count() or 1
+
+
+def _default_ocr_threads() -> int:
+    return min(2, _cpus())
+
+
+def _default_worker_concurrency() -> int:
+    # 2 on the 10-core reference machine; never oversubscribes smaller machines (e.g. CI).
+    return max(1, min(2, _cpus() // _default_ocr_threads()))
+
+
 class Limits(BaseModel):
     """Resource limits sized for a 16 GB Apple Silicon development machine."""
 
@@ -34,11 +47,11 @@ class Limits(BaseModel):
     # Processing
     max_ocr_pages_per_document: int = Field(default=100, gt=0)
     ocr_render_dpi: int = Field(default=300, ge=72, le=600)
-    ocr_threads_per_job: int = Field(default=2, gt=0)
+    ocr_threads_per_job: int = Field(default_factory=_default_ocr_threads, gt=0)
     max_extracted_chars_per_document: int = Field(default=5_000_000, gt=0)
 
     # Orchestration
-    worker_concurrency: int = Field(default=2, gt=0)
+    worker_concurrency: int = Field(default_factory=_default_worker_concurrency, gt=0)
     max_queued_jobs: int = Field(default=100, gt=0)
     job_timeout_base_seconds: int = Field(default=120, gt=0)
     job_timeout_per_ocr_page_seconds: int = Field(default=15, gt=0)
@@ -54,7 +67,7 @@ class Limits(BaseModel):
 
     @model_validator(mode="after")
     def _check_consistency(self) -> Self:
-        cpus = os.cpu_count() or 1
+        cpus = _cpus()
         if self.worker_concurrency * self.ocr_threads_per_job > cpus:
             raise ValueError(
                 f"worker_concurrency x ocr_threads_per_job exceeds available CPUs ({cpus})"
@@ -81,6 +94,8 @@ class Settings(BaseSettings):
     port: int = Field(default=8000, gt=0, lt=65536)
     data_dir: Path = REPO_ROOT / "var"
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    # Host-header allowlist: blocks DNS-rebinding attacks on the unauthenticated local API.
+    allowed_hosts: list[str] = ["127.0.0.1", "localhost"]
     log_level: str = "INFO"
 
     tesseract_cmd: str = "tesseract"

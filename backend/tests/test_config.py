@@ -23,6 +23,18 @@ def test_rejects_oversubscribed_cpu() -> None:
         Limits(worker_concurrency=1000, ocr_threads_per_job=1000)
 
 
+@pytest.mark.parametrize(
+    ("cpus", "threads", "workers"),
+    [(1, 1, 1), (2, 2, 1), (4, 2, 2), (10, 2, 2), (64, 2, 2)],
+)
+def test_defaults_fit_any_cpu_count(
+    monkeypatch: pytest.MonkeyPatch, cpus: int, threads: int, workers: int
+) -> None:
+    monkeypatch.setattr("app.config.os.cpu_count", lambda: cpus)
+    limits = Limits()
+    assert (limits.ocr_threads_per_job, limits.worker_concurrency) == (threads, workers)
+
+
 def test_rejects_non_positive_limits() -> None:
     with pytest.raises(ValidationError):
         Limits(max_upload_bytes=0)

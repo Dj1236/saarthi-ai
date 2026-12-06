@@ -13,9 +13,9 @@ The single source of truth is `backend/app/config.py` (`Limits`). Any limit can 
 | `docx_max_compression_ratio` | 100 | Per-entry ratio guard; normal XML compresses about 5–20× |
 | `max_ocr_pages_per_document` | 100 | 100 pages × ~5–10 s/page ≈ 8–17 min. Pages beyond the cap are recorded as `ocr_status=skipped_limit` and the run is `partially_completed` |
 | `ocr_render_dpi` | 300 | Tesseract's recommended resolution; A4 at 300 DPI ≈ 8.7 MP, about 35 MB as RGBA |
-| `ocr_threads_per_job` | 2 | Passed as `OMP_THREAD_LIMIT` to Tesseract so concurrent jobs do not each grab every core |
+| `ocr_threads_per_job` | min(2, CPUs) | Passed as `OMP_THREAD_LIMIT` to Tesseract so concurrent jobs do not each grab every core |
 | `max_extracted_chars_per_document` | 5 000 000 | Bounds DB row volume and UI payloads |
-| `worker_concurrency` | 2 | 2 jobs × 2 OCR threads = 4 of 10 cores, which keeps the machine responsive |
+| `worker_concurrency` | min(2, CPUs ÷ OCR threads), at least 1 | 2 on the reference machine: 2 jobs × 2 OCR threads = 4 of 10 cores, which keeps it responsive. Derived from the CPU count so smaller machines (e.g. 2-vCPU CI) are not oversubscribed; explicit overrides that oversubscribe are rejected |
 | `max_queued_jobs` | 100 | Upload returns `queue_full` (503) beyond this, rather than growing without bound |
 | `job_timeout_*` | 120 s + 15 s per OCR page, capped at 1 800 s | Hung or adversarial parsers are killed (T6) |
 | `job_max_attempts` | 2 | One retry for transient failures only; deterministic errors are never retried |

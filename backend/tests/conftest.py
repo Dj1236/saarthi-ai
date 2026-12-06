@@ -12,7 +12,11 @@ from app.main import create_app
 
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
-    return Settings(data_dir=tmp_path / "var", _env_file=None)  # type: ignore[call-arg]
+    return Settings(  # type: ignore[call-arg]
+        data_dir=tmp_path / "var",
+        allowed_hosts=["127.0.0.1", "localhost", "testserver"],
+        _env_file=None,
+    )
 
 
 @pytest.fixture
