@@ -1,6 +1,6 @@
 # Milestone 2 Plan: Document Ingestion and Parsing
 
-Status: **PROPOSED — awaiting approval.** This plan refines IMPLEMENTATION-PLAN §M2. Proposed changes to approved decisions are listed in §1, and none is applied before approval.
+Status: **APPROVED 2026-12-06** (D1–D6 approved, with the clarifications in §1a). This plan refines IMPLEMENTATION-PLAN §M2. PRs are implemented one at a time, and each waits for review before the next begins.
 
 Scope: upload, validation, storage, versioning, the job runner, PDF/DOCX/TXT/PNG/JPEG parsing, Tesseract OCR, page-level provenance, and the OCR evaluation the M2 approval asked for. Normalisation, language detection and entities stay in M3; extraction and the full UI stay in M4. Nothing from the second half is in scope.
 
@@ -16,6 +16,14 @@ Scope: upload, validation, storage, versioning, the job runner, PDF/DOCX/TXT/PNG
 | D4 | In M2, `normalized_text = original_text`, recorded as `components.normalizer = "identity@m2"` | normaliser in M3 | The column is NOT NULL, and real normalisation is M3 scope. Recording it explicitly avoids implying normalisation happened |
 | D5 | **Page preview PNGs are rendered inside the worker child** during processing and stored as derived files (`var/storage/derived/<run>/<page>.png`, 100 DPI). The API serves stored files and never parses documents | not specified | Rendering on request inside the API process would expose it to hostile PDFs (T6) |
 | D6 | **UI timing (your choice):** (a) keep the plan: M2 is inspected through the API and Swagger, and the upload, library and detail UI arrives in M4 (PR 4.5); or (b) bring a *minimal* upload and document-detail page into M2 | (a) | I recommend **(a)**. M2's exit criterion is met through the API and API-level e2e tests, and the UI is built once on stable APIs |
+
+### 1a. Approval clarifications (binding)
+- **D1:** never invoke Tesseract through a shell. Enforce hard timeouts, terminate the process on any failure, bound stdin size and stdout bytes, and clean up on every failure path.
+- **D2:** about 80 reproducible synthetic page samples with independent ground truth. Report CER and WER separately by language and image-quality level. Keep native PDF extraction clearly separate from OCR.
+- **D3:** fonts are test and document-generation assets only, committed with the OFL-1.1 licence and copyright notices. The application must have no runtime font dependency.
+- **D4:** original text is stored unchanged. The run records `components.normalizer = "identity@m2"` and `normalization_applied: false`. Nothing may imply that Unicode or multilingual normalisation already exists.
+- **D5:** previews are rendered only in isolated worker children, under timeout, resource limits and cleanup.
+- **D6:** the product UI stays in M4. M2 provides the APIs, API-level tests, and `docs/API-USAGE.md`, which shows with examples how to inspect documents, jobs and parse results.
 
 ---
 
@@ -167,6 +175,7 @@ Every PR runs the full local checks before opening, needs green CI on all jobs b
 - A concurrency soak: 20 mixed uploads with the queue cap enforced.
 - A temp-cleanup assertion across the whole suite (a fixture asserts `var/tmp` is empty after each integration test).
 - Docs updated: SPEC (any drift), ARCHITECTURE (D1–D5), SECURITY, LIMITS (measured RSS and timings), THIRD-PARTY-ASSETS (fonts), and the regenerated DEPENDENCIES.
+- `docs/API-USAGE.md` (D6): curl examples for upload, duplicate, new version, list, run status, cancel, reprocess, pages and blocks, page image, and error responses. **AC-2.7.1:** every example in it is exercised by an API test.
 - **Exit:** AC-2.1 to AC-2.6 from SPEC, plus all of the AC-2.x.y above, each with test or CI evidence in the handover.
 
 ---

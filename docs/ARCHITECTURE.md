@@ -54,7 +54,7 @@ Structured extraction is a **separate job** on a finished run, because schemas c
 | PDF render | pypdfium2 (already a pdfplumber dependency) | 5.x | Apache/BSD | Rasterises pages for OCR and the UI page image, with no Poppler | pdf2image (needs a Poppler binary) |
 | DOCX | python-docx | 1.2 | MIT | Mature; its lxml parser has `resolve_entities=False` (XXE-safe) | docx2python (less control over order) |
 | Images | Pillow | 13 | MIT-CMU | `MAX_IMAGE_PIXELS` bomb guard, EXIF transpose | — |
-| OCR | Tesseract 5 via pytesseract | 5.5.5 / 0.3.13 | Apache-2.0 | Local, CPU, has `hin` and `guj` traineddata, word boxes + confidence | EasyOCR/PaddleOCR (torch/paddle downloads, heavier; possible gated plugin later) |
+| OCR | Tesseract 5 **CLI, invoked directly** (M2 D1; no pytesseract) | 5.5.5 | Apache-2.0 | Local, CPU, has `hin`/`guj` traineddata, word boxes + confidence. Fixed argv with no shell; image on stdin, TSV on stdout, so no temp files; hard timeout + kill; bounded input/output; per-process `OMP_THREAD_LIMIT` | EasyOCR/PaddleOCR (torch/paddle downloads, heavier; possible gated plugin later) |
 | Language | lingua-language-detector + own script profiler | 2.2 | Apache-2.0 | Offline, supports hi/gu/mr/ne, gives confidence values and multi-language spans | fastText lid.176 (CC-BY-SA model, package archived); langdetect (unmaintained, non-deterministic) |
 | File typing | Own magic-byte + ZIP structure checks (~60 lines) | — | — | Five formats only; avoids the native libmagic dependency | python-magic (needs libmagic on every OS) |
 | LLM (optional) | Ollama HTTP API, `qwen3:4b-instruct-2507` | 0.40 | MIT (Ollama) / Apache-2.0 (Qwen3) | Already on this machine; JSON-schema-constrained output | Any paid API (violates the budget) |
@@ -76,6 +76,13 @@ Every version is re-verified and pinned in lockfiles when it is added. The table
 - **Restart recovery:** on startup, runs in non-terminal states increment `attempts` and are requeued, or failed if they have used all attempts.
 - **Status vs. results:** stage changes are committed immediately so the UI sees progress. Results are written in one transaction at the end, so partially written results never exist.
 - **Why not FastAPI `BackgroundTasks`:** it is lost on restart and gives no isolation. **Why not Celery or RQ:** they need a broker; the DB-backed queue gives durable state for zero extra infrastructure.
+
+## 4a. Milestone 2 decisions (approved 2026-12-06, see M2-PLAN.md)
+- **D1:** OCR calls the Tesseract CLI directly, as above.
+- **D4:** in M2, `normalized_text` equals `original_text`, recorded as `components.normalizer = "identity@m2"` and `normalization_applied: false`. Real normalisation is M3.
+- **D5:** page previews (100 DPI PNG) and OCR rasterisation run **only** inside the worker child. They are stored as derived files under `var/storage/derived/<run_id>/`. The API serves stored files and never opens a PDF.
+- **D3:** the Noto Sans Devanagari and Gujarati fonts (OFL-1.1) are committed under `data/fonts/` for fixture generation only. There is no runtime font dependency.
+- **D2/D6:** the OCR evaluation lives in M2; the product UI stays in M4.
 
 ## 5. Canonical document and provenance
 
