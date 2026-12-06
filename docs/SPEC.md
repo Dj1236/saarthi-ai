@@ -205,7 +205,7 @@ processing_runs      id PK · document_version_id FK · run_number (uniq per ver
                      created_at · started_at · finished_at
                      INDEX(status), INDEX(document_version_id, run_number)
 pages                id PK · run_id FK · page_number · width · height · unit
-                     text_source(native|ocr|mixed|none) · ocr_status(not_needed|done|unavailable|failed)
+                     text_source(native|ocr|mixed|none) · ocr_status(not_needed|done|unavailable|failed|skipped_limit)
                      native_text_quality · primary_language · languages JSON · warnings JSON
                      UNIQUE(run_id, page_number)
 blocks               id PK · page_id FK · run_id FK (denormalised for queries) · sequence
@@ -281,9 +281,9 @@ Normalisation and language stages enrich this into the persisted form. The secon
   - PDF: `encrypted_pdf`, `malformed_pdf`, `too_many_pages`.
   - DOCX and images: `malformed_docx`, `malformed_image`.
   - OCR: `ocr_unavailable`, `ocr_failed`.
-  - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`.
+  - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`, `queue_full`.
 - **Extraction:** `invalid_schema`, `run_not_ready`, `provider_unavailable`, `provider_output_invalid`.
-- **Generic:** `not_found`, `validation_error`, `conflict`, `internal_error`.
+- **Generic:** `not_found`, `invalid_host`, `validation_error`, `conflict`, `internal_error`.
 
 ---
 
@@ -295,7 +295,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
 | NFR-2 Offline | Core pipeline runs with networking disabled | Integration test with no network calls; Ollama is optional |
 | NFR-3 Hardware | CPU-only; peak RSS < 1.5 GB for a 50-page PDF | Measured in M4 evaluation |
 | NFR-4 Throughput | Native-text PDF ≤ 1 s/page; OCR page ≤ 10 s on the dev machine | Measured and reported, not promised beyond that |
-| NFR-5 Limits | 25 MB/file · 300 pages · 40 MP/image · 10 000 px max side · DOCX: ≤ 2 000 zip entries, ≤ 200 MB uncompressed, ratio ≤ 100 | Security tests |
+| NFR-5 Limits | All limits (upload size, pages, image pixels, DOCX archive, OCR pages, timeouts, concurrency, memory) are defined in `Limits` and justified in [LIMITS.md](LIMITS.md) | Config validation tests + security tests |
 | NFR-6 Isolation | Parser crash or hang cannot kill the API | Test with a hanging and a crashing fake parser |
 | NFR-7 Reproducibility | `uv sync --locked` and `npm ci`; one documented setup script | Fresh-clone CI job |
 | NFR-8 Observability | Structured JSON logs carrying request ID and run ID; per-stage durations stored on the run; no document text or sensitive values in logs | Log-redaction test |

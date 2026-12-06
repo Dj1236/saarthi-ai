@@ -29,6 +29,7 @@ Status: **DRAFT — awaiting review**.
 | T16 | Resource exhaustion through many uploads | Worker concurrency bound; queue depth visible on `/api/stats`; per-run timeout. Rate limiting is unnecessary on localhost, which is documented | — |
 | T17 | Dependency vulnerabilities | Lockfiles; `pip-audit` and `npm audit --audit-level=high` in CI | CI |
 | T18 | Stored file served back as active content | Download endpoint uses `attachment` + `nosniff` + the sniffed MIME; page images are re-rendered PNGs, never the original bytes | Header assertions |
+| T19 | DNS rebinding: a malicious web page rebinds its domain to 127.0.0.1 and talks to the unauthenticated API as same-origin | The request middleware allows only `127.0.0.1`/`localhost` Host headers (configurable `allowed_hosts`) | Foreign `Host` → 400 `invalid_host` |
 
 ## Residual risks (accepted for V1, disclosed)
 - Native parsers (pdfminer, pdfium, libtesseract) can still have memory-safety bugs. Process isolation limits the damage, but it is not a sandbox.
