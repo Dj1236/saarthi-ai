@@ -2,7 +2,7 @@
 
 A local-first platform for multilingual document intelligence. It turns PDF, DOCX, TXT, PNG and JPEG documents in English, Hindi and Gujarati into structured, validated data. Every extracted value links back to the page, block and exact text span it came from.
 
-> **Status:** specification phase. No application code exists yet. See [`docs/SPEC.md`](docs/SPEC.md).
+> **Status:** Milestone 1 (engineering foundation) complete. Document ingestion and processing begin in Milestone 2. See [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md).
 
 ## What it does (first-half scope)
 - Safe ingestion: content-sniffed type checks, size and bomb limits, SHA-256 dedupe, versioning.
@@ -25,6 +25,29 @@ It does **not** do Q&A or retrieval yet. Those are planned for the second half.
 | [SECURITY](docs/SECURITY.md) | Threat model and controls |
 | [IMPLEMENTATION-PLAN](docs/IMPLEMENTATION-PLAN.md) | Milestones and PRs |
 | [EVALUATION-PLAN](docs/EVALUATION-PLAN.md) | Dataset and metric definitions |
+| [LIMITS](docs/LIMITS.md) | Resource limits and memory budget |
+| [DEPENDENCIES](docs/DEPENDENCIES.md) · [THIRD-PARTY-ASSETS](docs/THIRD-PARTY-ASSETS.md) | Licence inventory (generated) and non-package assets |
 
 ## Setup
-Added in Milestone 1 (`scripts/setup.sh`).
+Prerequisites:
+- [uv](https://docs.astral.sh/uv/). It installs Python 3.12 if needed.
+- Node.js 24 or newer.
+- Optional: Tesseract with Hindi and Gujarati data (macOS: `brew install tesseract tesseract-lang`).
+
+```sh
+scripts/setup.sh                  # locked installs + DB migrations
+scripts/setup.sh --with-browsers  # also Playwright Chromium, for e2e tests
+scripts/dev.sh                    # API on 127.0.0.1:8000, UI on http://127.0.0.1:5173
+```
+
+Without Tesseract, the app still runs, and `/api/health` reports OCR as `unavailable`.
+
+## Checks
+```sh
+cd backend  && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest --cov
+cd frontend && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e
+uv run --project backend python scripts/licenses.py --check   # licence policy
+```
+
+## Security note
+V1 has no authentication. It binds to localhost and rejects requests whose `Host` header is not localhost. Do not expose it on a network (see [SECURITY](docs/SECURITY.md)).

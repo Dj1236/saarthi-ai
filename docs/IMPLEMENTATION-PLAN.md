@@ -24,6 +24,8 @@ Workflow: one feature branch per PR, small diffs, and tests in the same PR as th
 
 **Exit:** AC-1.1 to AC-1.5.
 
+**As delivered:** PR 1.1 = initial commit `88fd64e`; #1 = 1.2; #2 = 1.3; #3 = 1.4; #4 = 1.5. Deviation from the plan: each PR added its own CI job, so every PR was CI-gated from the start. PR 1.5 added the licence policy job and a fresh-checkout setup job.
+
 ## Milestone 2: Ingestion and parsing
 | PR | Content |
 |---|---|
