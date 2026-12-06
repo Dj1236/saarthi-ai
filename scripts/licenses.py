@@ -28,7 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "DEPENDENCIES.md"
 
 # Copyleft or non-open licences we refuse in this project (runtime or dev).
-FORBIDDEN = re.compile(r"\b(AGPL|SSPL|BUSL|Commons Clause|Proprietary)\b|(?<!L)GPL", re.IGNORECASE)
+FORBIDDEN = re.compile(
+    r"\b(AGPL|SSPL|BUSL|Commons Clause|Proprietary)\b|(?<!L)GPL", re.IGNORECASE
+)
 
 # Packages whose metadata lacks a usable licence. Each entry was verified by hand
 # against the upstream repository's LICENSE file; record where it was checked.
@@ -81,7 +83,15 @@ def _canonical(name: str) -> str:
 
 def python_deps() -> list[Dep]:
     exported = subprocess.run(
-        ["uv", "export", "--no-dev", "--no-hashes", "--format", "requirements-txt", "--quiet"],  # noqa: S607
+        [
+            "uv",
+            "export",
+            "--no-dev",
+            "--no-hashes",
+            "--format",
+            "requirements-txt",
+            "--quiet",
+        ],
         cwd=ROOT / "backend",
         capture_output=True,
         text=True,
@@ -101,7 +111,7 @@ def python_deps() -> list[Dep]:
             licence = VERIFIED_OVERRIDES[canonical][0]
         scope = "runtime" if canonical in runtime else "dev"
         deps.append(Dep("python", canonical, dist.version, licence, scope))
-    return sorted(set(deps), key=lambda d: (d.scope, d.name))
+    return sorted(set(deps), key=lambda d: (d.scope, d.name, d.version, d.licence))
 
 
 def npm_deps() -> list[Dep]:
@@ -114,16 +124,20 @@ def npm_deps() -> list[Dep]:
         licence = info.get("license") or "UNKNOWN"
         scope = "dev" if info.get("dev") else "runtime"
         deps.append(Dep("npm", name, info["version"], licence, scope))
-    return sorted(set(deps), key=lambda d: (d.scope, d.name))
+    return sorted(set(deps), key=lambda d: (d.scope, d.name, d.version, d.licence))
 
 
 def violations(deps: list[Dep]) -> list[str]:
     problems = []
     for d in deps:
         if d.licence == "UNKNOWN":
-            problems.append(f"{d.ecosystem}:{d.name} {d.version} has no licence metadata")
+            problems.append(
+                f"{d.ecosystem}:{d.name} {d.version} has no licence metadata"
+            )
         elif FORBIDDEN.search(d.licence) and not re.search(r"\bOR\b", d.licence):
-            problems.append(f"{d.ecosystem}:{d.name} {d.version} uses forbidden licence {d.licence}")
+            problems.append(
+                f"{d.ecosystem}:{d.name} {d.version} uses forbidden licence {d.licence}"
+            )
     return problems
 
 
@@ -161,7 +175,9 @@ def render(deps: list[Dep]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="fail on drift or policy violations")
+    parser.add_argument(
+        "--check", action="store_true", help="fail on drift or policy violations"
+    )
     args = parser.parse_args()
 
     deps = python_deps() + npm_deps()
@@ -173,7 +189,10 @@ def main() -> int:
     if args.check:
         committed = OUTPUT.read_text()
         if committed != content:
-            print("docs/DEPENDENCIES.md is out of date: run scripts/licenses.py", file=sys.stderr)
+            print(
+                "docs/DEPENDENCIES.md is out of date: run scripts/licenses.py",
+                file=sys.stderr,
+            )
             sys.stderr.writelines(
                 difflib.unified_diff(
                     committed.splitlines(keepends=True),
