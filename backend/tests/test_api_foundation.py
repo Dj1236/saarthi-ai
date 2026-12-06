@@ -128,4 +128,6 @@ def test_openapi_is_served(client: TestClient) -> None:
 def test_rejects_foreign_host_header_dns_rebinding(client: TestClient) -> None:
     r = client.get("/api/health", headers={"Host": "attacker.example"})
     assert r.status_code == 400
+    assert r.json()["error"]["code"] == "invalid_host"
+    assert r.headers["x-content-type-options"] == "nosniff"
     assert client.get("/api/health", headers={"Host": "localhost:8000"}).status_code == 200
