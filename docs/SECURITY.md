@@ -30,6 +30,7 @@ Status: **DRAFT — awaiting review**.
 | T17 | Dependency vulnerabilities | Lockfiles; `pip-audit` and `npm audit --audit-level=high` in CI | CI |
 | T18 | Stored file served back as active content | Download endpoint uses `attachment` + `nosniff` + the sniffed MIME; page images are re-rendered PNGs, never the original bytes | Header assertions |
 | T19 | DNS rebinding: a malicious web page rebinds its domain to 127.0.0.1 and talks to the unauthenticated API as same-origin | The request middleware allows only `127.0.0.1`/`localhost` Host headers (configurable `allowed_hosts`) | Foreign `Host` → 400 `invalid_host` |
+| T20 | Cross-site request forgery: any page open in the browser sends a multipart `POST` (a CORS "simple request", no preflight) to the local API | For non-safe methods, the request middleware rejects a present `Origin` that is neither in `cors_origins` nor the request's own host. A missing `Origin` (non-browser clients) is allowed | Foreign or `null` Origin on `POST` → 403 `forbidden_origin`, nothing stored |
 
 ## Residual risks (accepted for V1, disclosed)
 - Native parsers (pdfminer, pdfium, libtesseract) can still have memory-safety bugs. Process isolation limits the damage, but it is not a sandbox.

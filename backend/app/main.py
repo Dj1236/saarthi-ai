@@ -69,6 +69,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         RequestContextMiddleware,
         allowed_hosts=settings.allowed_hosts,
         max_body_bytes=settings.limits.max_upload_bytes + MULTIPART_OVERHEAD,
+        allowed_origins=settings.cors_origins,
     )
     app.include_router(health.router, prefix="/api")
     app.include_router(stats.router, prefix="/api")

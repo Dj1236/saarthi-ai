@@ -31,6 +31,9 @@ _DOCS_CSP = (
 )
 
 
+SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+
+
 class BodyTooLargeError(StarletteHTTPException):
     # An HTTPException so FastAPI's body parser re-raises it instead of mapping it to 400.
     def __init__(self) -> None:
@@ -38,10 +41,17 @@ class BodyTooLargeError(StarletteHTTPException):
 
 
 class RequestContextMiddleware:
-    def __init__(self, app: ASGIApp, allowed_hosts: list[str], max_body_bytes: int) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        allowed_hosts: list[str],
+        max_body_bytes: int,
+        allowed_origins: list[str] | None = None,
+    ) -> None:
         self.app = app
         self.allowed_hosts = frozenset(allowed_hosts)
         self.max_body_bytes = max_body_bytes
+        self.allowed_origins = frozenset(allowed_origins or ())
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -104,9 +114,19 @@ class RequestContextMiddleware:
                 await send_error(413, "file_too_large", "Request body exceeds the size limit.")
                 return
             # Host allowlist blocks DNS rebinding against the unauthenticated local API (T19).
-            host = headers.get(b"host", b"").decode("latin-1").rsplit(":", 1)[0]
+            host_header = headers.get(b"host", b"").decode("latin-1")
+            host = host_header.rsplit(":", 1)[0]
+            origin = headers.get(b"origin")
             if host not in self.allowed_hosts:
                 await send_error(400, "invalid_host", "Host header not allowed.")
+            elif (
+                # Cross-site writes (T20): a multipart POST is a CORS "simple request", so any
+                # web page could send one without a preflight. No Origin means a non-browser.
+                scope["method"] not in SAFE_METHODS
+                and origin is not None
+                and origin.decode("latin-1") not in self.allowed_origins | {f"http://{host_header}"}
+            ):
+                await send_error(403, "forbidden_origin", "Cross-origin request not allowed.")
             else:
                 await self.app(scope, receive_limited, send_wrapper)
         except BodyTooLargeError:

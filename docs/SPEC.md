@@ -283,7 +283,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
   - OCR: `ocr_unavailable`, `ocr_failed`.
   - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`, `queue_full`.
 - **Extraction:** `invalid_schema`, `run_not_ready`, `provider_unavailable`, `provider_output_invalid`.
-- **Generic:** `not_found`, `invalid_host`, `validation_error`, `conflict`, `internal_error`.
+- **Generic:** `not_found`, `invalid_host`, `forbidden_origin`, `validation_error`, `conflict`, `internal_error`.
 
 ---
 

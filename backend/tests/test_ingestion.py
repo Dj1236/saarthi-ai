@@ -277,3 +277,33 @@ def test_run_row_is_queued_not_processed(client: TestClient, session: Session) -
     version = session.get(DocumentVersion, run.document_version_id)
     assert version is not None
     assert version.storage_key == f"objects/{version.sha256[:2]}/{version.sha256}"
+
+
+@pytest.mark.parametrize(
+    ("origin", "expected"),
+    [
+        ("https://evil.example", 403),
+        ("null", 403),
+        ("http://localhost:5173", 201),  # Vite dev server (cors_origins)
+        ("http://testserver", 201),  # same origin as the Host header
+        (None, 201),  # non-browser client
+    ],
+)
+def test_cross_origin_writes_rejected(
+    client: TestClient, settings_after: Settings, origin: str | None, expected: int
+) -> None:
+    """SECURITY T20: a foreign page must not be able to upload via a simple request."""
+    headers = {"Origin": origin} if origin else {}
+    r = client.post(
+        "/api/documents", files={"file": ("a.txt", b"hi", "text/plain")}, headers=headers
+    )
+    assert r.status_code == expected
+    if expected == 403:
+        assert r.json()["error"]["code"] == "forbidden_origin"
+        assert stored_objects(settings_after) == []
+
+
+def test_cross_origin_reads_not_blocked_by_origin_check(client: TestClient) -> None:
+    assert (
+        client.get("/api/documents", headers={"Origin": "https://evil.example"}).status_code == 200
+    )
