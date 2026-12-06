@@ -1,0 +1,90 @@
+"""Application settings.
+
+Every resource limit lives here so it is defined once, validated at startup and
+overridable through ``SAARTHI_*`` environment variables (nested limits use ``__``,
+e.g. ``SAARTHI_LIMITS__MAX_UPLOAD_BYTES``). Values and their rationale are
+documented in docs/LIMITS.md.
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Self
+
+from pydantic import BaseModel, Field, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+MIB = 1024 * 1024
+
+
+class Limits(BaseModel):
+    """Resource limits sized for a 16 GB Apple Silicon development machine."""
+
+    # Ingestion
+    max_upload_bytes: int = Field(default=25 * MIB, gt=0)
+    max_pdf_pages: int = Field(default=300, gt=0)
+    max_image_pixels: int = Field(default=40_000_000, gt=0)
+    max_image_side_px: int = Field(default=10_000, gt=0)
+    docx_max_zip_entries: int = Field(default=2_000, gt=0)
+    docx_max_uncompressed_bytes: int = Field(default=200 * MIB, gt=0)
+    docx_max_compression_ratio: int = Field(default=100, gt=0)
+
+    # Processing
+    max_ocr_pages_per_document: int = Field(default=100, gt=0)
+    ocr_render_dpi: int = Field(default=300, ge=72, le=600)
+    ocr_threads_per_job: int = Field(default=2, gt=0)
+    max_extracted_chars_per_document: int = Field(default=5_000_000, gt=0)
+
+    # Orchestration
+    worker_concurrency: int = Field(default=2, gt=0)
+    max_queued_jobs: int = Field(default=100, gt=0)
+    job_timeout_base_seconds: int = Field(default=120, gt=0)
+    job_timeout_per_ocr_page_seconds: int = Field(default=15, gt=0)
+    job_timeout_max_seconds: int = Field(default=1_800, gt=0)
+    job_max_attempts: int = Field(default=2, ge=1, le=5)
+    child_memory_limit_bytes: int = Field(default=2 * 1024 * MIB, gt=0)
+
+    # Extraction schemas
+    max_schema_bytes: int = Field(default=64 * 1024, gt=0)
+    max_schema_fields: int = Field(default=200, gt=0)
+    max_schema_depth: int = Field(default=4, gt=0)
+    max_pattern_length: int = Field(default=200, gt=0)
+
+    @model_validator(mode="after")
+    def _check_consistency(self) -> Self:
+        cpus = os.cpu_count() or 1
+        if self.worker_concurrency * self.ocr_threads_per_job > cpus:
+            raise ValueError(
+                f"worker_concurrency x ocr_threads_per_job exceeds available CPUs ({cpus})"
+            )
+        if self.job_timeout_base_seconds > self.job_timeout_max_seconds:
+            raise ValueError("job_timeout_base_seconds must not exceed job_timeout_max_seconds")
+        return self
+
+    def job_timeout_seconds(self, ocr_pages: int) -> int:
+        """Wall-clock budget for one processing job, scaled by OCR work and capped."""
+        budget = self.job_timeout_base_seconds + ocr_pages * self.job_timeout_per_ocr_page_seconds
+        return min(budget, self.job_timeout_max_seconds)
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="SAARTHI_",
+        env_nested_delimiter="__",
+        env_file=".env",
+        extra="ignore",
+    )
+
+    host: str = "127.0.0.1"
+    port: int = Field(default=8000, gt=0, lt=65536)
+    data_dir: Path = REPO_ROOT / "var"
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    log_level: str = "INFO"
+
+    tesseract_cmd: str = "tesseract"
+    tessdata_prefix: Path | None = None
+    ocr_languages: list[str] = ["eng", "hin", "guj"]
+
+    limits: Limits = Limits()
