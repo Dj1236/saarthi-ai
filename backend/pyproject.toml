@@ -4,9 +4,11 @@ version = "0.1.0"
 description = "Saarthi AI backend: multilingual document intelligence API"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20,<2",
     "fastapi>=0.165,<0.166",
     "pydantic>=2.14,<3",
     "pydantic-settings>=2.16,<3",
+    "sqlalchemy>=2.1,<2.2",
     "uvicorn>=0.55,<0.56",
 ]
 
@@ -32,6 +34,8 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "C4", "SIM", "RUF", "PT", "
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S104", "S105", "S106"]
+# Generated migrations embed CHECK constraint SQL verbatim.
+"app/db/migrations/versions/**" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

@@ -5,8 +5,11 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import Settings
+from app.db import migrate
+from app.db.session import database_url, make_engine
 from app.main import create_app
 
 
@@ -20,6 +23,21 @@ def settings(tmp_path: Path) -> Settings:
 
 
 @pytest.fixture
-def client(settings: Settings) -> Iterator[TestClient]:
-    with TestClient(create_app(settings), raise_server_exceptions=False) as c:
+def migrated(settings: Settings) -> Settings:
+    settings.data_dir.mkdir(parents=True, exist_ok=True)
+    migrate.upgrade(database_url(settings.data_dir))
+    return settings
+
+
+@pytest.fixture
+def client(migrated: Settings) -> Iterator[TestClient]:
+    with TestClient(create_app(migrated), raise_server_exceptions=False) as c:
         yield c
+
+
+@pytest.fixture
+def session(migrated: Settings) -> Iterator[Session]:
+    engine = make_engine(migrated.data_dir)
+    with sessionmaker(engine, expire_on_commit=False)() as s:
+        yield s
+    engine.dispose()

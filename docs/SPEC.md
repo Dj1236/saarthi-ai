@@ -196,14 +196,14 @@ See §6. All request and response bodies are Pydantic models, and errors use one
 documents            id PK(uuid) · display_name · created_at · updated_at
 document_versions    id PK · document_id FK→documents · version_number (uniq per doc)
                      original_filename · extension · detected_mime · client_mime
-                     size_bytes · sha256 UNIQUE · storage_key · page_count_hint · created_at
+                     size_bytes · sha256 UNIQUE · storage_key · created_at
 processing_runs      id PK · document_version_id FK · run_number (uniq per version)
-                     status · stage · attempts · max_attempts · cancel_requested
+                     status (doubles as current stage) · attempts · max_attempts · cancel_requested
                      pipeline_version · components JSON (parser/ocr/lang/entity versions)
                      page_count · primary_language · languages JSON · content_hash
-                     error_code · error_message · warnings JSON
+                     error_code · error_message · warnings JSON · stage_timings_ms JSON
                      created_at · started_at · finished_at
-                     INDEX(status), INDEX(document_version_id, run_number)
+                     INDEX(status), INDEX(content_hash), UNIQUE(document_version_id, run_number)
 pages                id PK · run_id FK · page_number · width · height · unit
                      text_source(native|ocr|mixed|none) · ocr_status(not_needed|done|unavailable|failed|skipped_limit)
                      native_text_quality · primary_language · languages JSON · warnings JSON
@@ -221,7 +221,7 @@ extraction_schemas   id PK · name · version · document_type · definition JSO
                      UNIQUE(name, version)
 extraction_runs      id PK · processing_run_id FK · schema_id FK · provider · provider_version
                      status · validation_status · validated_output JSON? · raw_output JSON?
-                     error_code · error_message · created_at · finished_at
+                     attempts · error_code · error_message · created_at · started_at · finished_at
 extracted_fields     id PK · extraction_run_id FK · path ("line_items[0].amount")
                      value JSON? · raw_text? · status · method · confidence?
                      evidence_block_id FK? · evidence_page? · evidence_text? · evidence_start? · evidence_end?
@@ -229,7 +229,7 @@ extracted_fields     id PK · extraction_run_id FK · path ("line_items[0].amoun
                      INDEX(extraction_run_id)
 ```
 
-All foreign keys use `ON DELETE RESTRICT`, so nothing cascades silently. SQLite runs with `PRAGMA foreign_keys=ON` and `journal_mode=WAL`. Alembic owns the schema, and app start fails if the DB is not at head. There is no `create_all` in production code.
+Confidence columns are stored on a 0–1 scale; Tesseract's 0–100 word confidence is divided by 100, never invented. The database itself enforces CHECK constraints: status vocabularies, `extracted` ⇒ evidence present, `invalid` ⇒ value NULL, and valid spans. All foreign keys use `ON DELETE RESTRICT`, so nothing cascades silently. SQLite runs with `PRAGMA foreign_keys=ON` and `journal_mode=WAL`. Alembic owns the schema, and app start fails if the DB is not at head. There is no `create_all` in production code.
 
 ### 5.2 Canonical in-memory document (Pydantic, format-independent)
 
