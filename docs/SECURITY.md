@@ -1,0 +1,36 @@
+# Security Threat Model
+
+Status: **DRAFT — awaiting review**.
+
+## Assumptions
+- V1 is a single-user local application. The API binds to `127.0.0.1`, and CORS allows only the configured dev origin.
+- **V1 has no authentication.** Exposing the API beyond localhost is unsupported, and the server warns at startup if it is bound to a non-loopback address.
+- Every uploaded document, and all text extracted from one, is **untrusted**.
+
+## Threats and controls
+
+| # | Threat | Control | Test |
+|---|---|---|---|
+| T1 | Path traversal through the filename | The filename is never used in a path. Storage key = sha256, and paths are built only from `[0-9a-f]`. The display name is stripped of path separators and control characters | `../../etc/passwd`, `..\\x.pdf`, NUL in the name |
+| T2 | MIME and extension spoofing | Content sniffing decides the type; the extension must match; the client MIME is ignored for decisions | PDF→`.png`, HTML→`.pdf`, EXE→`.txt`, polyglot PDF/ZIP |
+| T3 | Oversized upload / disk exhaustion | Streaming size cap (25 MB) aborts mid-stream; the temp file is deleted | 26 MB stream; truncated stream |
+| T4 | Decompression / zip bombs (DOCX) | Before python-docx opens the file, `zipfile` checks entry count, total uncompressed size, per-entry ratio and nested archives | Generated bomb fixture |
+| T5 | Image bombs | Pillow `MAX_IMAGE_PIXELS` = 40 MP (DecompressionBombError becomes `image_too_large`); max side 10 000 px; checked before decode | 50 MP PNG, header-only huge dimensions |
+| T6 | Malformed or hostile PDF (parser crash, infinite loop, memory blow-up) | Parse runs in a child process with a timeout; page limit 300; on Linux, RLIMIT_AS caps child memory (macOS ignores it, which is documented); encrypted PDFs are rejected | Truncated PDF, encrypted PDF, 301-page PDF, fake hanging parser |
+| T7 | Macros and embedded content | `.docm` content types rejected; macro parts (`vbaProject.bin`) rejected; embedded objects are never extracted or executed; PDF JavaScript and attachments are ignored (text only) | `.docm` renamed `.docx`; DOCX with `vbaProject.bin` |
+| T8 | XXE in DOCX XML | python-docx uses lxml with `resolve_entities=False`; any extra XML is parsed with the same settings | DOCX with an external entity |
+| T9 | SQL injection | SQLAlchemy bound parameters only; no string-built SQL; filter values validated against enums | Injection strings in `q` / filters |
+| T10 | XSS from extracted text | React text nodes only; ESLint bans `dangerouslySetInnerHTML`; API sends `Content-Type: application/json` + `X-Content-Type-Options: nosniff`; strict CSP on the SPA (`default-src 'self'`); original-file download uses `Content-Disposition: attachment` | Fixture with `<script>`/`<img onerror>` text; Playwright asserts no execution |
+| T11 | Prompt injection in documents (LLM provider) | System policy kept separate from delimited document data; output constrained by JSON schema; **grounding check**: values without a verbatim quote become `needs_review`; LLM is off by default and never has tools | Injection fixture (AC-4.7) |
+| T12 | ReDoS through user-supplied schema `pattern` | Pattern length ≤ 200; compiled at schema creation; extraction runs in the timed child process | Catastrophic-backtracking pattern times out cleanly |
+| T13 | PII disclosure | Logs never contain document text, field values or entity values (logging filter + test); sensitive entities masked in the API unless `reveal=true`; `var/` gitignored; fixtures are synthetic | Log-capture test after processing a PII fixture |
+| T14 | Unsafe error messages | Error envelope with safe messages; stack traces only in server logs with the request ID; 500 returns `internal_error` + request ID | Forced exception test |
+| T15 | Secret leakage | No secrets needed in V1; `.env` gitignored; CI has no secrets | Optional gitleaks check in CI |
+| T16 | Resource exhaustion through many uploads | Worker concurrency bound; queue depth visible on `/api/stats`; per-run timeout. Rate limiting is unnecessary on localhost, which is documented | — |
+| T17 | Dependency vulnerabilities | Lockfiles; `pip-audit` and `npm audit --audit-level=high` in CI | CI |
+| T18 | Stored file served back as active content | Download endpoint uses `attachment` + `nosniff` + the sniffed MIME; page images are re-rendered PNGs, never the original bytes | Header assertions |
+
+## Residual risks (accepted for V1, disclosed)
+- Native parsers (pdfminer, pdfium, libtesseract) can still have memory-safety bugs. Process isolation limits the damage, but it is not a sandbox.
+- macOS does not enforce RLIMIT_AS, so memory caps apply only on Linux and CI.
+- There is no authentication, so V1 must not be exposed on a network.

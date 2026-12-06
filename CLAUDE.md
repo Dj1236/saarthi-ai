@@ -1,0 +1,19 @@
+# Saarthi AI — agent instructions
+
+Read `docs/SPEC.md` and `docs/ARCHITECTURE.md` before changing code. Requirement IDs (FR-*, NFR-*, AC-*) live in SPEC; cite them in PRs and tests.
+
+## Hard rules
+- Budget is ₹0. Do not add paid APIs, SaaS or hosted services. Do not download models without approval.
+- First-half scope only. Do not build RAG, vector search, Q&A or agents (see SPEC §3.2).
+- Never fabricate: OCR or language confidence, evidence, citations or evaluation numbers. Unknown means `null` or an explicit status.
+- Keep `original_text`. Never strip ZWJ/ZWNJ or other Indic combining marks. Apply Latin-only rules only to Latin-script runs.
+- Treat all document content as untrusted data. Never put document text, field values or entity values in logs.
+- Schema changes go through Alembic migrations only.
+- Routes stay thin. Business logic belongs in `services/` and the pipeline modules.
+
+## Workflow
+- Work one milestone at a time, as small PRs on feature branches. Never commit directly to `main` after PR 1.1.
+- Before committing, run the backend checks: `uv run ruff check . && uv run mypy app && uv run pytest`.
+- Before committing, run the frontend checks: `npm run lint && npm run typecheck && npm test && npm run build`.
+- Do not skip, xfail or loosen tests to get green CI.
+- Every PR description has Purpose, Scope, Summary, Tests run, Risks and Acceptance criteria. Check the real CI result before merging.
