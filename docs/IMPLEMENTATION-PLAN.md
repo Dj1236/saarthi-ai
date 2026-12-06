@@ -27,6 +27,8 @@ Workflow: one feature branch per PR, small diffs, and tests in the same PR as th
 **As delivered:** PR 1.1 = initial commit `88fd64e`; #1 = 1.2; #2 = 1.3; #3 = 1.4; #4 = 1.5. Deviation from the plan: each PR added its own CI job, so every PR was CI-gated from the start. PR 1.5 added the licence policy job and a fresh-checkout setup job.
 
 ## Milestone 2: Ingestion and parsing
+
+**Superseded in detail by [M2-PLAN.md](M2-PLAN.md)** (approved 2026-12-06): PRs 2.1–2.7, decisions D1–D6, and the OCR evaluation moved into M2. The table below is the original outline.
 | PR | Content |
 |---|---|
 | 2.1 | Ingestion: streaming upload, limits, sha256, sniffing, extension check, object store, duplicate logic, `POST/GET /documents`, versions; security tests T1–T5, T7 |

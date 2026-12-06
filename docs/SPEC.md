@@ -89,7 +89,7 @@ IDs are referenced by tests and acceptance criteria.
 - **FR-PAR-6** One failing document never affects another, and never takes down the API (§6 isolation).
 
 ### 4.3 OCR (FR-OCR)
-- **FR-OCR-1** The `OcrEngine` protocol has a Tesseract implementation through `pytesseract`. Supported languages are `eng`, `hin` and `guj`; the run is configured from the available traineddata.
+- **FR-OCR-1** The `OcrEngine` protocol has a Tesseract implementation that invokes the `tesseract` CLI directly (no shell; image on stdin, TSV on stdout; hard timeout). Supported languages are `eng`, `hin` and `guj`; the run is configured from the available traineddata.
 - **FR-OCR-2** Output is word-level and line-level boxes with Tesseract's own confidence (0–100). A `-1` confidence is stored as `null`, never invented.
 - **FR-OCR-3** Preprocessing is limited to orientation (EXIF), grayscale and rasterising PDF pages at 300 DPI. No step alters the text.
 - **FR-OCR-4** If Tesseract or a language pack is missing, the engine reports `unavailable` with a reason. Affected pages get `ocr_status=unavailable`, and the run ends `partially_completed`, or `failed` if it extracted no text at all. The run never reports success.
