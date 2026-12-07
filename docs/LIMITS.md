@@ -36,7 +36,7 @@ These are design estimates. The parse and OCR part is now measured (next section
 
 ## Measured peak memory (PR 2.7)
 
-**Results file:** `docs/measurements/rss-2026-12-07-3cbae9b.json`. It holds every run, including the input sizes and timings.
+**Results file:** `docs/measurements/rss-2026-12-07-3cbae9b.json`. It holds every run, including the input sizes and timings. `3cbae9b` is a commit on PR #14's branch; after the squash merge it is reachable as `refs/pull/14/head`, and its script is identical to the one on `main`.
 
 **Reproduce from the repo root:**
 ```sh
