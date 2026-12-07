@@ -1,6 +1,6 @@
 # Saarthi AI — Product Specification (First Half)
 
-Status: **DRAFT — awaiting review**. No implementation starts until this document is approved.
+Status: **APPROVED 2026-12-06**. M1 and M2 are implemented; M3 and M4 are not started. Section 6 marks which endpoints exist.
 
 Saarthi AI is a local-first, multilingual document intelligence platform. It turns PDF, DOCX, TXT, PNG and JPEG documents into structured, traceable, machine-readable data. Every extracted value keeps a link back to the source text it came from.
 
@@ -249,17 +249,18 @@ Normalisation and language stages enrich this into the persisted form. The secon
 
 | Method | Path | Purpose | Codes |
 |---|---|---|---|
-| GET | `/health` | Liveness, DB at migration head, OCR engine availability and languages, Ollama reachability (informational) | 200 |
+| GET | `/health` | Liveness, DB at migration head, OCR engine availability and languages (Ollama reachability: M4) | 200 · 503 |
 | GET | `/stats` | Dashboard counts | 200 |
-| POST | `/documents` | Upload; auto-queues a processing run | 201 new · 200 duplicate · 413 · 415 · 422 |
-| GET | `/documents` | List; `q`, `status`, `type`, `language`, `limit`≤100, `cursor` | 200 |
+| POST | `/documents` | Upload; auto-queues a processing run | 201 new · 200 duplicate · 413 · 415 · 422 · 429 · 503 |
+| GET | `/documents` | List; `q`, `status`, `type`, `limit`≤100, `cursor` (`language` filter: M3) | 200 · 422 |
 | GET | `/documents/{id}` | Document + versions + latest run summary | 200 · 404 |
-| POST | `/documents/{id}/versions` | Upload a new version | 201 · 409 identical to an existing version |
+| POST | `/documents/{id}/versions` | Upload a new version | 201 · 409 identical to an existing version · 413 · 415 · 422 · 429 · 503 |
+| GET | `/documents/{id}/runs` | Processing runs of all versions, oldest first | 200 · 404 |
 | GET | `/documents/{id}/file` | Download original (`Content-Disposition: attachment`, `nosniff`) | 200 |
-| POST | `/versions/{vid}/runs` | Re-process: new run | 202 |
+| POST | `/versions/{vid}/runs` | Re-process: new run | 202 · 404 · 503 |
 | GET | `/runs/{rid}` | Status, stage, components, errors, warnings | 200 |
 | POST | `/runs/{rid}/cancel` | Request cancellation | 202 · 409 if terminal |
-| GET | `/runs/{rid}/pages` | Page list with language and OCR status | 200 |
+| GET | `/runs/{rid}/pages` | Page list with text source and OCR status (language: M3) | 200 |
 | GET | `/runs/{rid}/pages/{n}` | Blocks for a page (original + normalised) | 200 |
 | GET | `/runs/{rid}/pages/{n}/image` | Rendered page PNG (PDF and images only) | 200 · 404 |
 | GET | `/runs/{rid}/entities` | Entities; `type` filter; `reveal` | 200 |
@@ -270,7 +271,9 @@ Normalisation and language stages enrich this into the persisted form. The secon
 | GET / POST | `/extraction-schemas` | List / create (validated) | 200 / 201 · 409 duplicate version · 422 |
 | GET | `/extraction-schemas/{sid}` | One schema | 200 |
 
-**Error envelope:** `{"error": {"code": "unsupported_file_type", "message": "...", "details": {...}}}`. Messages are safe and contain no paths, stack traces or document text. Route handlers only validate input, call a service function and map the result.
+**Implemented in M2:** every row above `/runs/{rid}/entities`. The entity, extraction and schema endpoints are M3/M4 scope and do not exist yet. In M2, block `language` and `script` are always `null` and `normalized_text` equals `original_text` (M2-PLAN D4).
+
+**Error envelope:** `{"error": {"code": "unsupported_file_type", "message": "...", "details": {...}, "request_id": "..."}}`. Messages are safe and contain no paths, stack traces or document text. Route handlers only validate input, call a service function and map the result.
 
 ---
 

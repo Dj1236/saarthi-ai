@@ -32,7 +32,63 @@ The single source of truth is `backend/app/config.py` (`Limits`). Any limit can 
 | Ollama `qwen3:4b-instruct` Q4_K_M (optional, off by default) | ~3.5 GB |
 | **Total** | **≈ 8 GB**, leaving about half of the 16 GB for the OS, browser and IDE |
 
-These are design estimates. Measured peak RSS is reported in the Milestone 4 evaluation (NFR-3).
+These are design estimates. The parse and OCR part is now measured (next section): it peaked well below the 2 GiB per-child allowance. Language models and the LLM arrive in M3/M4 and are not measured yet.
+
+## Measured peak memory (PR 2.7)
+
+**Results file:** `docs/measurements/rss-2026-12-07-3cbae9b.json`. It holds every run, including the input sizes and timings. `3cbae9b` is a commit on PR #14's branch; after the squash merge it is reachable as `refs/pull/14/head`, and its script is identical to the one on `main`.
+
+**Reproduce from the repo root:**
+```sh
+uv run --project backend python scripts/measure_rss.py --runs 5
+```
+
+**Environment:**
+- Apple M5, 10 cores, 16 GB RAM, macOS 27.2 (Darwin 27.2.0 arm64).
+- Python 3.12.14, Tesseract 5.5.5.
+- OCR languages `eng+hin+guj` (the app default).
+- `ocr_threads_per_job` = 2; `ocr_render_dpi` = 300.
+
+**Method:**
+- Each run uses the real `run_child` spawn child, the same code path the worker uses.
+- Inside that child, a wrapper runs `app.pipeline.process`. It then reads the kernel's peak counters, not sampled values:
+  - **Job child:** `getrusage(RUSAGE_SELF).ru_maxrss`, the peak resident memory of the child process.
+  - **Tesseract:** `getrusage(RUSAGE_CHILDREN).ru_maxrss`. This is the peak of the **largest single** Tesseract process the child waited for. It is a maximum, not a sum.
+- These counters are resident memory (RSS), not virtual size. A high-water mark cannot miss a short peak the way polling can.
+- **Upper bound for the whole job:** the job child waits while Tesseract runs one page, so at most these two processes are alive at once. The table reports `child + Tesseract` as an upper bound on the job's process tree. It is not a measured simultaneous value.
+- **Check on the method:** the child's counter read 37–38 MiB before parsing in every run, which is a fresh interpreter. So the spawn child's counter does not include the API parent's memory.
+
+**Runs:** 5 per input, 50 in total. All 50 succeeded, and none were excluded. The table gives the range across runs, and the bound column is the highest of the 5.
+
+| Input (all SYNTHETIC) | Pages / OCR pages | Job child peak (MiB) | Tesseract peak (MiB) | Job bound (MiB) | Max seconds |
+|---|---|---|---|---|---|
+| TXT, 1 MiB, mixed scripts | 1 / 0 | 44 | — | 44 | 0.09 |
+| DOCX, 2 000 paragraphs | 1 / 0 | 57 | — | 57 | 0.79 |
+| Native PDF, English | 1 / 0 | 63–64 | — | 64 | 0.15 |
+| Native PDF, Hindi (routed to OCR) | 1 / 1 | 68 | 74–75 | 143 | 0.42 |
+| Scanned PDF, clean, English+Gujarati | 1 / 1 | 87 | 75 | 162 | 0.46 |
+| Scanned PDF, degraded, Hindi | 1 / 1 | 74–75 | 75–76 | 151 | 0.57 |
+| Scanned PDF, 50 A4 pages at 300 DPI | 50 / 50 | 143 | 96 | **239** | 17.48 |
+| PNG, Gujarati | 1 / 1 | 60 | 69–70 | 130 | 0.34 |
+| JPEG, English+Hindi | 1 / 1 | 60 | 77 | 138 | 0.39 |
+| PNG at the `max_image_pixels` limit (7000 × 5714, ≈ 40 MP) | 1 / 1 | 171 | 270–271 | **442** | 1.55 |
+
+The single-page inputs come from `data/evaluation/ocr`. The script builds the TXT, DOCX, 50-page scan and 40 MP image from fixed content, so they are the same on every run.
+
+**What this shows:**
+- The highest job bound measured is 442 MiB, for an image at the pixel limit.
+- A 50-page 300 DPI scan stayed under 240 MiB. On this machine that is well inside NFR-3's 1.5 GB target for a 50-page PDF.
+  - The formal NFR-3 check is still part of the M4 evaluation.
+- Pages are processed one at a time, so 50 scanned pages peaked at 143 MiB in the job child, against 87 MiB for one scanned page.
+- Tesseract's peak depends on the image size, not on the number of pages.
+
+**Limits of this measurement:**
+- It is one machine, a few synthetic inputs and 5 runs each. It is not a universal memory requirement.
+- Real scans, larger pages and other Tesseract builds will differ.
+- **macOS compresses memory.** Compressed pages are not counted as resident, so RSS can understate the real footprint under memory pressure. This machine was not under memory pressure.
+- The API parent process was not measured here. Its ~0.2 GB in the table above is still an estimate.
+- On Linux, `ru_maxrss` is reported in KiB. The script converts it, but these figures are from macOS only.
+- The 2 GiB `RLIMIT_AS` cap is enforced on Linux only (see Job execution).
 
 ## Upload disk usage and cleanup (PR 2.1)
 

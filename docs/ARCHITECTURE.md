@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **DRAFT — awaiting review**.
+Status: **APPROVED 2026-12-06; updated at the end of M2.** This document describes the code on `main`. Parts that are designed but not built yet are marked **(M3)** or **(M4)**.
 
 ## 1. Shape: modular monolith
 
@@ -9,37 +9,43 @@ There is one FastAPI process, one SQLite file and one directory of stored files.
 Kafka, Celery, Redis and microservices are not used. A single local operator does not justify their operational cost. Every boundary below is a Python module interface, so any of them can become a separate service later without a rewrite.
 
 ```
- Browser (React SPA)
-      │ REST/JSON
+ Browser (React SPA: M1 dashboard; document UI is M4)
+      │ REST/JSON  (/api, localhost only)
       ▼
- FastAPI ── api/ (routes: validate → call service → map result)
+ FastAPI ── middleware.py   request ID, body-size cap, Origin check, simultaneous-upload cap
+      │     api/            thin routes: validate → call service → map result
       │
-      ├── services/        use cases: upload, reprocess, extract, review, stats
-      │     │
-      │     ├── ingestion/     stream → size cap → sha256 → sniff → validate → store
-      │     ├── storage/       content-addressed object store (var/storage/objects/ab/<sha>)
-      │     └── db/            SQLAlchemy models, repositories, Alembic migrations
+      ├── services/        documents.py (ingest, list, versions) · runs.py (status, reprocess,
+      │     │              cancel, persist results, pages) · maintenance.py (orphans) · stats.py
+      │     ├── ingestion/     stream → size cap → sha256 → sniff → validate → stage in var/tmp
+      │     ├── storage/       content-addressed objects (var/storage/objects/ab/<sha256>)
+      │     │                  + derived previews (var/storage/derived/<run_id>/page-<n>.png)
+      │     └── db/            SQLAlchemy models, Alembic migrations (SQLite, WAL)
       │
-      └── orchestration/   job queue (SQLite rows) + worker thread
-            │ spawns child process per job (timeout, kill on cancel)
+      └── orchestration/   queue.py (SQLite rows) · worker.py (thread in the API process)
+            │ runner.py spawns ONE child process per run (own process group, timeout, kill)
             ▼
-        pipeline (pure functions over Pydantic models)
-          parsers/ ──► ocr/ ──► normalization/ ──► language/ ──► entities/
-                                                         │
-          extraction/ (schema compile → provider → coerce → validate → ground)
+        child.py → pipeline.process(spec, report)      (no DB access in the child)
+          parsers/{txt,docx,pdf,image}.py ──► parsers/ocr.py ──► ocr/tesseract.py
+            │                                                  (tesseract CLI subprocess)
+            └─► ParsedDocument (JSON) over a pipe ──► parent re-validates and persists
+
+ Planned, not built: normalization/ and language/ (M3), entities/ and extraction/ (M4)
 ```
 
 ## 2. Pipeline stages
 
-| Stage | Input → Output | Module | Notes |
-|---|---|---|---|
-| validate | stored file → `FileInfo` | `ingestion/sniff.py` | Re-checks the stored file; does not trust the upload-time result |
-| parse | file → `ParsedDocument` | `parsers/{pdf,docx,txt,image}.py` | Pages are marked `needs_ocr` here |
-| ocr | pages needing OCR → OCR blocks | `ocr/tesseract.py` | Page-level failures are recorded per page |
-| normalise | original → normalised text, header/footer tags | `normalization/` | Script-aware rules |
-| language | blocks → script, lang, confidence, mix | `language/` | Script profile + lingua |
-| entities | blocks → entities | `entities/` | Deterministic, checksum-validated |
-| persist | everything → DB in **one transaction per run** | `services/runs.py` | A run is either fully written or not at all; its status is written separately |
+| Stage | Input → Output | Module | Status | Notes |
+|---|---|---|---|---|
+| validate | upload stream → stored object + `FileInfo` | `ingestion/` | built (M2) | Runs once, at upload. The child does not sniff again: it trusts the stored `detected_mime`. The PDF and image parsers check their limits again (page count; pixel count, with decompression-bomb warnings treated as errors). DOCX archive limits are checked only at upload |
+| parse | file → `ParsedDocument` | `parsers/{txt,docx,pdf,image}.py` | built (M2) | PDF pages are marked `needs_ocr` by `parsers/quality.py` |
+| ocr | page raster → OCR line blocks | `parsers/ocr.py`, `ocr/tesseract.py` | built (M2) | Page-level failures are recorded per page; the other pages continue |
+| persist | `ParsedDocument` → pages and blocks | `services/runs.py::persist_result` | built (M2) | In the **parent**, one transaction that also writes the final status |
+| normalise | original → normalised text | `normalization/` | **M3** | In M2, `normalized_text = original_text` (D4) |
+| language | blocks → script, language, confidence | `language/` | **M3** | In M2, block `language` and `script` are `null` |
+| entities | blocks → entities | `entities/` | **M4** | — |
+
+The run's states include `normalizing`, `detecting_language` and `extracting_entities` for later milestones. In M2, the worker passes through `normalizing` only while it persists, and never enters the other two.
 
 Structured extraction is a **separate job** on a finished run, because schemas change independently of parsing.
 
@@ -77,27 +83,91 @@ Every version is re-verified and pinned in lockfiles when it is added. The table
 - **Status vs. results:** stage changes are committed immediately so the UI sees progress. Results are written in one transaction at the end, so partially written results never exist.
 - **Why not FastAPI `BackgroundTasks`:** it is lost on restart and gives no isolation. **Why not Celery or RQ:** they need a broker; the DB-backed queue gives durable state for zero extra infrastructure.
 
-## 4a. Milestone 2 decisions (approved 2026-12-06, see M2-PLAN.md)
-- **D1:** OCR calls the Tesseract CLI directly, as above.
-- **D4:** in M2, `normalized_text` equals `original_text`, recorded as `components.normalizer = "identity@m2"` and `normalization_applied: false`. Real normalisation is M3.
-- **D5:** page previews (100 DPI PNG) and OCR rasterisation run **only** inside the worker child. They are stored as derived files under `var/storage/derived/<run_id>/`. The API serves stored files and never opens a PDF.
-- **D3:** the Noto Sans Devanagari and Gujarati fonts (OFL-1.1) are committed under `data/fonts/` for fixture generation only. There is no runtime font dependency.
-- **D2/D6:** the OCR evaluation lives in M2; the product UI stays in M4.
+- **Process groups:** each child calls `setpgid(0, 0)`. On timeout, cancel or shutdown, the parent sends SIGTERM to the whole group, then SIGKILL after 2 s, so a Tesseract subprocess dies with its job. A child also polls its parent PID every second, and kills its own group if the API process has died.
+- **What crosses the boundary:** the child gets a `JobSpec` (file path, format, limits, OCR settings, scratch dir) and sends back progress and either a `ParsedDocument` as JSON or an error code. It never opens the database, and it never sends document text in errors.
+
+## 4a. Milestone 2 decisions (approved 2026-12-06, see M2-PLAN.md §1 and §1a)
+
+**D1: call the Tesseract CLI directly; do not use pytesseract.**
+- **Why:** pytesseract wraps the same CLI but writes temp files in the system temp dir. Calling the CLI directly needs no temp files and allows a hard per-page timeout. It also sets `OMP_THREAD_LIMIT` per process and removes a dependency.
+- **How (`ocr/tesseract.py::TesseractEngine`):**
+  - The argv is fixed: `tesseract stdin stdout -l <langs> --psm 3 [--dpi N] tsv`. There is no shell, and language names must match `[A-Za-z0-9_]{1,32}`.
+  - The page goes in as PNG bytes on stdin; TSV comes back on stdout.
+  - A timer kills the process after `ocr_page_timeout_seconds`. stdout is capped at 16 MiB, and stderr is discarded.
+  - Any failure kills and reaps the process.
+- **Result:** each TSV line becomes a block with `extraction_method = ocr_tesseract`.
+  - Word boxes and word confidences are kept in `source_location.words`.
+  - Confidence is Tesseract's value ÷ 100. Tesseract's −1 becomes `null`; no confidence is invented.
+
+**D2: the OCR evaluation is part of M2.** It lives in `scripts/eval/`, `data/evaluation/ocr/` and `docs/evaluation/`, with synthetic documents and independent ground truth. Native PDF text and OCR are measured separately.
+
+**D3: Noto fonts are committed for fixtures only.** Noto Sans Devanagari and Noto Sans Gujarati (OFL-1.1) are under `data/fonts/` with their licences. Only the fixture and dataset generators use them. The application has no runtime font dependency.
+
+**D4: in M2, normalised text is the original text.**
+- `blocks.normalized_text` is a copy of `original_text`.
+- Each run's `components` records `normalizer = "identity@m2"` and `normalization_applied: false`, so nothing implies that Unicode or multilingual normalisation already happened.
+- `original_text` is stored exactly as the parser or OCR produced it. Real normalisation is M3.
+
+**D5: previews are rendered in the child, never in the API.**
+- PDF page previews (100 DPI) and image previews (at most 2000 px on the longest side) are written by the child into its scratch dir. So are OCR rasters (grayscale, `ocr_render_dpi`).
+- After a successful run, the parent adopts only regular files named `page-<n>.png` into `var/storage/derived/<run_id>/`.
+- The API serves those stored files and never opens a document. A hostile PDF can therefore only harm a child, which runs under the timeout, the page and pixel limits, and (on Linux) `RLIMIT_AS`.
+
+**D6:** the product UI stays in M4. M2 is used through the API; `docs/API-USAGE.md` holds curl examples, and a test runs every one of them.
+
+## 4b. Native text, OCR and partial results
+
+- **Routing (`parsers/quality.py`):** a PDF page is sent to OCR if it has fewer than 20 native characters and an image, or if its native-text quality is below 0.8.
+  - Quality is the share of characters that are not `(cid:N)`, private-use, U+FFFD or control characters.
+  - Any control character (for example U+0000 from unmapped glyphs) routes the page on its own.
+- **Both kept:** native blocks (`native_pdf`) are always kept, and OCR blocks (`ocr_tesseract`) are added after them. The page's `text_source` is `native`, `ocr`, `mixed` or `none`. Each block's `extraction_method` says where its text came from.
+- **Page OCR status:** `not_needed`, `done`, `unavailable` (no engine or no installed language), `failed` (timeout, error, or output too large) or `skipped_limit` (over `max_ocr_pages_per_document`). Problems are also listed in the page's `warnings`.
+- **Run status (`persist_result`):**
+  - OCR problems with some text anywhere → `partially_completed`, keeping the text.
+  - OCR problems and no text at all → `failed` with `ocr_unavailable` or `ocr_failed`.
+  - Otherwise → `completed`.
+- **Known gap:** when a page is OCRed because its native text is garbled, the garbled native blocks are still stored next to the OCR blocks. Consumers must use `extraction_method` and `native_text_quality` to choose. Choosing automatically is M3 work.
+
+## 4c. Storage and transactions
+
+- **Objects:** objects are content-addressed by SHA-256. An upload is streamed to `var/tmp/<hex>.part` (0600, `O_EXCL | O_NOFOLLOW`), then moved atomically into `objects/`. Identical bytes are stored once, and a duplicate upload returns `200 duplicate: true`.
+- **One write lock:** SQLite allows one writer at a time.
+  - An upload takes the write lock with its first INSERT and holds it until commit. Inside that window it inserts rows, checks queue capacity, moves the object into place, and commits.
+  - On failure, the upload deletes an object it created while still holding the lock.
+  - `reprocess` checks queue capacity after flushing its new run, under the same lock, so concurrent requests cannot exceed `max_queued_jobs`.
+- **Startup, in this order:**
+  1. Remove stale `var/tmp/*.part` files.
+  2. Reconcile orphans: delete objects that no row references and that are older than `orphan_grace_seconds`. This runs under the write lock, so an in-flight upload is never mistaken for an orphan.
+  3. Remove stale `job-<uuid>` scratch dirs.
+  4. Recover runs that were left active: requeue them, fail them (attempts used up) or cancel them (cancellation requested).
+
+  Steps 3 and 4 run when the worker starts, which is on by default.
+- **Results:** stage changes are committed as they happen. Pages, blocks and the final status are committed together in one transaction, so a run never has partial results in the database (AC-2.3.4).
 
 ## 5. Canonical document and provenance
 
-- Every persisted block has a stable `id`, `page_number` and `sequence`. Its `bbox` is in PDF points or image pixels, with the unit stored on the page. Its `source_location` depends on the format: `{"pdf_page": 3}`, `{"docx_body_index": 17, "table": 2, "row": 1, "col": 0}` or `{"txt_line_start": 40, "txt_line_end": 44}`.
-- `original_text` is exactly what the parser or OCR produced. `normalized_text` is derived from it, and evidence character offsets point into `normalized_text`.
+- Every persisted block has a stable `id`, belongs to a page and has a `sequence` within it. Its `bbox` is in PDF points or image pixels; the unit is stored on the page. TXT and DOCX blocks have no `bbox`.
+- `source_location` as built in M2:
+  - TXT: `{"line_start", "line_end"}`.
+  - DOCX: `{"body_index", "style"}`; tables: `{"body_index", "table", "rows", "cols"}`.
+  - Native PDF: `{"page", "line_count"}`; tables: `{"page", "table", "rows"}`.
+  - OCR: `{"page", "ocr_line", "words": [{"bbox", "confidence"}]}`.
+- `extraction_method` (`plain_text`, `docx_xml`, `native_pdf`, `ocr_tesseract`) and `confidence` record how the text was obtained. `confidence` is set only for OCR, and is `null` when Tesseract gives none.
+- `original_text` is exactly what the parser or OCR produced. `normalized_text` will be derived from it in M3; in M2 it is a copy (D4). Evidence character offsets (M4) will point into `normalized_text`.
+- Each run records `components` (parser name and version, normaliser), warnings, timings and attempts. Reprocessing creates a new run and leaves earlier runs unchanged.
 - **Provenance chain:** field → `evidence_block_id` + char span → block → page → run (which carries the component versions) → version (sha256) → stored bytes.
 
-## 6. Multilingual design
+## 6. Multilingual design (M3; not built in M2)
+
+In M2, multilingual support means OCR with `eng+hin+guj` by default, Indic text stored unchanged, and the U+0000 routing in §4b. Nothing in M2 detects script or language. The design below is for M3.
+
 
 - **Script first:** Unicode block ranges (Devanagari U+0900–097F and A8E0–A8FF; Gujarati U+0A80–0AFF; Latin) are deterministic and explainable. Language identification then runs only among candidates that are plausible for those scripts. This avoids classic failures such as short Gujarati text being labelled as some unrelated language.
 - **Sentence boundaries:** `.`, `?`, `!`, `।` and `॥` are used. No English-only tokenizer is applied to Indic text.
 - **Digit handling:** Devanagari (०–९) and Gujarati (૦–૯) digits are mapped to ASCII only inside typed parsers (number and date). Stored text keeps the original digits.
 - **Fonts in the UI:** `font-family` includes Noto Sans Devanagari and Noto Sans Gujarati (OFL), self-hosted to avoid runtime CDN calls, and each block is rendered with `lang="hi"` / `lang="gu"` for correct shaping and accessibility.
 
-## 7. Extraction design
+## 7. Extraction design (M4; not built)
 
 ```
 schema JSON ──validate──► SchemaDefinition (Pydantic) ──compile──► dynamic Pydantic model
@@ -109,38 +179,32 @@ raw candidates ──► typed coercion ──► model.validate ──► Groun
 - The Ollama provider prompt has a fixed system policy, the schema, and document text inside `<document>` delimiters, with a rule that document content is data. Its output is constrained by JSON schema. Prompt-injection resistance does **not** rely on the prompt alone, because grounding rejects anything that cannot be quoted from the document.
 - **Confidence:** the rule-based provider reports `confidence=null`, because it has no calibrated probability. OCR word confidence is carried through as evidence quality. LLM self-reported confidence is not stored as confidence.
 
-## 8. Repository layout (planned)
+## 8. Repository layout (end of M2)
 
 ```
 backend/
   pyproject.toml  uv.lock  alembic.ini
   app/
-    main.py  config.py  logging.py  errors.py
-    api/            routes per resource
-    services/       use cases
-    db/             models.py  session.py  migrations/
-    ingestion/      sniff.py  limits.py  upload.py
+    main.py  config.py (Settings, Limits)  logging.py  errors.py  middleware.py
+    domain.py (ParsedDocument, ParsedPage, ParsedBlock)  enums.py  pipeline.py (JobSpec)
+    api/            documents.py  runs.py  health.py  stats.py
+    services/       documents.py  runs.py  maintenance.py  stats.py
+    db/             models.py  session.py  migrate.py  migrations/
+    ingestion/      sniff.py  upload.py
     storage/        objects.py
-    parsers/        base.py  pdf.py  docx.py  txt.py  image.py
+    parsers/        base.py  registry.py  txt.py  docx.py  pdf.py  image.py  ocr.py  quality.py
     ocr/            base.py  tesseract.py
-    normalization/  text.py  layout.py
-    language/       scripts.py  detect.py
-    entities/       patterns.py  checksums.py  extract.py
-    extraction/     schema.py  compile.py  providers/{rule_based,ollama}.py  grounding.py
-    orchestration/  states.py  queue.py  worker.py
-    domain.py       canonical Pydantic models (ParsedDocument, …)
-  tests/  unit/  integration/  security/  multilingual/
-frontend/
-  src/  app/  pages/  components/  api/ (generated types + client)  styles/
-  tests/  e2e/
+    orchestration/  states.py  queue.py  worker.py  runner.py  child.py
+  tests/            one flat directory (unit, integration, security, soak), plus fixtures/
+frontend/           React 19 + Vite dashboard (M1), Vitest, Playwright e2e
 data/
-  fixtures/        small committed test inputs (synthetic, labelled)
-  evaluation/      evaluation documents + ground truth (separate from fixtures)
-scripts/           setup.sh  gen_fixtures.py  run_eval.py
-docs/
+  fonts/            Noto Sans Devanagari and Gujarati, OFL-1.1 (D3)
+  evaluation/ocr/   SYNTHETIC evaluation inputs and ground truth (D2)
+scripts/            setup.sh  dev.sh  licenses.py  measure_rss.py  eval/  fixtures/
+docs/               SPEC, ARCHITECTURE, LIMITS, SECURITY, API-USAGE, evaluation/, measurements/
 ```
 
-Packages are created only when their milestone adds real code to them.
+`normalization/`, `language/`, `entities/` and `extraction/` will be created when M3 and M4 add code to them.
 
 ## 9. Configuration
 
