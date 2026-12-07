@@ -37,7 +37,12 @@ MIXED = filegen.make_pdf(
 )
 
 
-def parse(tmp_path: Path, data: bytes, **limits: Any) -> ParsedDocument:
+NO_TESSERACT = "saarthi-test-missing-tesseract"
+
+
+def parse(
+    tmp_path: Path, data: bytes, *, tesseract_cmd: str = NO_TESSERACT, **limits: Any
+) -> ParsedDocument:
     path = tmp_path / "f.pdf"
     path.write_bytes(data)
     scratch = tmp_path / "scratch"
@@ -50,6 +55,7 @@ def parse(tmp_path: Path, data: bytes, **limits: Any) -> ParsedDocument:
         scratch,
         Limits(worker_concurrency=1, ocr_threads_per_job=1, **limits),
         ("eng",),
+        tesseract_cmd=tesseract_cmd,
     )
     return PdfParser().parse(spec, lambda **_: None)
 
@@ -82,11 +88,12 @@ def test_native_pdf_pages_blocks_and_boxes(tmp_path: Path) -> None:
 
 
 def test_scanned_page_needs_ocr_and_is_not_empty(tmp_path: Path) -> None:
-    """AC-2.4.2: an image-only page is routed to OCR, never reported as an empty page."""
+    """AC-2.4.2: an image-only page is routed to OCR, never reported as an empty page.
+    No engine here (AC-2.5.3): the page says so instead of pretending to be empty."""
     doc = parse(tmp_path, MIXED)
     scanned = doc.pages[1]
     assert scanned.needs_ocr is True
-    assert scanned.ocr_status == "unavailable"  # the OCR engine arrives in PR 2.5
+    assert scanned.ocr_status == "unavailable"
     assert {"code": "no_text"} not in scanned.warnings
     assert [p.needs_ocr for p in doc.pages] == [False, True, False]
 
@@ -178,6 +185,7 @@ def live(migrated: Settings) -> Iterator[TestClient]:
     settings = migrated.model_copy(
         update={
             "worker_enabled": True,
+            "tesseract_cmd": NO_TESSERACT,
             "limits": Limits(worker_concurrency=1, ocr_threads_per_job=1),
         }
     )
@@ -201,7 +209,7 @@ def run_pdf(client: TestClient, data: bytes) -> dict[str, Any]:
 
 def test_mixed_pdf_end_to_end_with_previews(live: TestClient, migrated: Settings) -> None:
     run = run_pdf(live, MIXED)
-    # Native pages are kept; the scanned page has no OCR yet, so the run is partial.
+    # AC-2.5.3: OCR engine unavailable. Native pages are kept; the run is partial.
     assert (run["status"], run["page_count"]) == ("partially_completed", 3)
     pages = live.get(f"/api/runs/{run['id']}/pages").json()
     assert [(p["text_source"], p["ocr_status"], p["has_image"]) for p in pages] == [

@@ -143,6 +143,8 @@ class Worker:
                     scratch_dir=scratch,
                     limits=self._limits,
                     ocr_languages=tuple(self._settings.ocr_languages),
+                    tesseract_cmd=self._settings.tesseract_cmd,
+                    tessdata_prefix=self._settings.tessdata_prefix,
                 )
             log.info("job_started", extra={"run_id": run_id})
             outcome = run_child(

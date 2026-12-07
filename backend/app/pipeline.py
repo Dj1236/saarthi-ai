@@ -27,6 +27,8 @@ class JobSpec:
     scratch_dir: Path
     limits: Limits
     ocr_languages: tuple[str, ...]
+    tesseract_cmd: str = "tesseract"
+    tessdata_prefix: Path | None = None
 
 
 class PipelineError(Exception):

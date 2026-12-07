@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import contextlib
 import multiprocessing as mp
 import os
+import signal
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -26,13 +28,24 @@ class Outcome:
     exitcode: int | None = None
 
 
+def _signal_group(proc: mp.process.BaseProcess, sig: signal.Signals) -> None:
+    # The child leads its own process group (child_main), which holds its OCR subprocesses.
+    if not proc.pid:
+        return  # never killpg(0): that is our own group
+    # ProcessLookupError: already gone, or the child had not yet created its group.
+    with contextlib.suppress(ProcessLookupError, PermissionError):
+        os.killpg(proc.pid, sig)
+
+
 def _kill(proc: mp.process.BaseProcess) -> None:
     if proc.is_alive():
+        _signal_group(proc, signal.SIGTERM)
         proc.terminate()
         proc.join(TERM_GRACE_SECONDS)
     if proc.is_alive():
         proc.kill()
     proc.join()
+    _signal_group(proc, signal.SIGKILL)  # grandchildren that ignored SIGTERM
 
 
 def run_child(
