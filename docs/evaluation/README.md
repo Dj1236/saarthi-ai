@@ -5,6 +5,7 @@
 - What is measured, and how: [METRICS.md](METRICS.md)
 - How the dataset is built and regenerated: [DATASET.md](DATASET.md)
 - Raw per-sample output, including every predicted text: `results/<date>-<sha>.json`
+- **Commit SHAs:** PRs are squash-merged, so the SHA in a results file names the pre-merge branch commit. GitHub keeps it reachable as `refs/pull/<n>/head`; `5439fc9` is PR #11. The scripts and data in that commit are identical to what landed on `main`.
 
 Reproduce from the repo root (Tesseract with `eng`, `hin` and `guj` installed):
 
