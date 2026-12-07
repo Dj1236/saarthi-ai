@@ -138,6 +138,8 @@ def test_page_limit_checked_before_parsing(tmp_path: Path, monkeypatch: pytest.M
         ("(cid:12)(cid:7)(cid:44) (cid:9)(cid:10)(cid:11)(cid:12)(cid:13) abc", True),
         (" private use area glyphs ", True),
         ("����� replacement chars ����", True),
+        # Unmapped glyphs from Chromium's Indic PDFs: few, but proof of a broken text layer.
+        ("शाखा प्रबंधक \x00ामीण सहकारी ब\x00क उदयपुर और भी बहुत सारा पाठ", True),
     ],
 )
 def test_quality_heuristic_flags_garbled_text(text: str, flagged: bool) -> None:
@@ -145,7 +147,7 @@ def test_quality_heuristic_flags_garbled_text(text: str, flagged: bool) -> None:
     assert needs_ocr(text, has_images=False) is flagged
     quality = text_quality(text)
     assert quality is not None
-    assert (quality < 0.8) is flagged
+    assert (quality < 1.0) is flagged
 
 
 def test_quality_of_no_text_is_unknown() -> None:

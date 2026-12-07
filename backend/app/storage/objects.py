@@ -7,12 +7,22 @@ from __future__ import annotations
 
 import os
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 _TEMP_NAME = re.compile(r"[0-9a-f]{32}\.part")
 _RUN_ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 _PREVIEW = re.compile(r"page-[1-9][0-9]{0,5}\.png")
+_SHARD = re.compile(r"[0-9a-f]{2}")
+
+
+@dataclass
+class OrphanReport:
+    removed: int = 0
+    recent: int = 0  # unreferenced but inside the grace period: kept
+    skipped: int = 0  # not an object this app writes (wrong name, symlink, directory)
+    failed: int = 0
 
 
 class ObjectStore:
@@ -70,3 +80,38 @@ class ObjectStore:
                 os.unlink(entry.path)
                 removed += 1
         return removed
+
+    def remove_orphans(self, referenced: set[str], cutoff: float) -> OrphanReport:
+        """Delete stored objects that no DB row references and that were last modified
+        before ``cutoff`` (epoch seconds).
+
+        The caller must hold the DB write lock (see services.maintenance): uploads move
+        objects into place only while holding it, so no in-flight upload can be missed.
+        Only ``objects/<2 hex>/<64 hex>`` regular files are candidates. Symlinks, other
+        names and directories are skipped and never followed, so nothing outside the
+        objects directory is ever touched.
+        """
+        report = OrphanReport()
+        for shard in os.scandir(self.objects):
+            if not (_SHARD.fullmatch(shard.name) and shard.is_dir(follow_symlinks=False)):
+                report.skipped += 1
+                continue
+            for entry in os.scandir(shard.path):
+                if not (
+                    _SHA256.fullmatch(entry.name)
+                    and entry.name[:2] == shard.name
+                    and entry.is_file(follow_symlinks=False)
+                ):
+                    report.skipped += 1
+                    continue
+                if f"objects/{shard.name}/{entry.name}" in referenced:
+                    continue
+                try:
+                    if entry.stat(follow_symlinks=False).st_mtime > cutoff:
+                        report.recent += 1
+                        continue
+                    os.unlink(entry.path)
+                    report.removed += 1
+                except OSError:
+                    report.failed += 1
+        return report

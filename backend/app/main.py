@@ -16,6 +16,7 @@ from app.errors import register_error_handlers
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
 from app.orchestration.worker import DEFAULT_PIPELINE, Worker
+from app.services.maintenance import reconcile_orphans
 from app.storage.objects import ObjectStore
 
 # Multipart framing overhead allowed on top of the file-size limit.
@@ -46,6 +47,7 @@ def create_app(settings: Settings | None = None, *, pipeline: str = DEFAULT_PIPE
         ObjectStore(settings.data_dir).sweep_tmp()
         app.state.engine = engine
         app.state.session_factory = sessionmaker(engine, expire_on_commit=False)
+        reconcile_orphans(app.state.session_factory, settings)
         worker = Worker(app.state.session_factory, settings, pipeline=pipeline)
         app.state.worker = worker
         if settings.worker_enabled:
@@ -79,6 +81,7 @@ def create_app(settings: Settings | None = None, *, pipeline: str = DEFAULT_PIPE
         allowed_hosts=settings.allowed_hosts,
         max_body_bytes=settings.limits.max_upload_bytes + MULTIPART_OVERHEAD,
         allowed_origins=settings.cors_origins,
+        max_concurrent_uploads=settings.limits.max_concurrent_uploads,
     )
     app.include_router(health.router, prefix="/api")
     app.include_router(stats.router, prefix="/api")

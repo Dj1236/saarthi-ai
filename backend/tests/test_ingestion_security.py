@@ -249,6 +249,9 @@ def test_staged_temp_file_is_owner_only(tmp_path: Path) -> None:
 # --- Dedupe and versioning under concurrency ----------------------------------------------
 
 
+@pytest.mark.parametrize(
+    "settings", [{"max_concurrent_uploads": 8}], indirect=True
+)  # race, not cap
 def test_concurrent_identical_uploads_store_once(
     client: TestClient, cfg: Settings, session: Session
 ) -> None:
@@ -270,6 +273,9 @@ def test_concurrent_identical_uploads_store_once(
     assert (count(session, Document), count(session, ProcessingRun)) == (1, 1)
 
 
+@pytest.mark.parametrize(
+    "settings", [{"max_concurrent_uploads": 8}], indirect=True
+)  # race, not cap
 def test_concurrent_new_versions_never_500(
     client: TestClient, cfg: Settings, session: Session
 ) -> None:
