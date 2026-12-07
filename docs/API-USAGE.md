@@ -1,0 +1,161 @@
+# API usage (M2)
+
+Examples for the local API at `http://127.0.0.1:8000/api`. Start it with `uv run python -m app` in `backend/`. Interactive docs are at `/api/docs`.
+
+There is no authentication: the API is for **localhost only** (SECURITY.md). Every response carries `X-Request-ID`. Errors always use the same envelope:
+
+```json
+{"error": {"code": "unsupported_file_type", "message": "...", "request_id": "..."}}
+```
+
+**AC-2.7.1:** `backend/tests/test_api_usage_doc.py` runs every `curl` command below against the real app, in order, and checks the status code in the `<!-- example -->` comment above it. The `$VARS` come from earlier responses. The sample files are SYNTHETIC; make your own with any text editor.
+
+## Health and stats
+
+<!-- example: expect=200 -->
+```sh
+curl -s http://127.0.0.1:8000/api/health
+```
+
+<!-- example: expect=200 -->
+```sh
+curl -s http://127.0.0.1:8000/api/stats
+```
+
+## Upload a document
+
+PDF, DOCX, TXT, PNG and JPEG are accepted. The type is decided from the content, not the filename. A new upload returns `201` with the document, its version and a queued processing run.
+
+<!-- example: expect=201 save=DOC_ID:document.id,VERSION_ID:version.id,RUN_ID:run.id -->
+```sh
+curl -s -F "file=@invoice.txt;type=text/plain" http://127.0.0.1:8000/api/documents
+```
+
+Uploading identical bytes again returns `200` with `"duplicate": true`. Nothing new is stored or processed.
+
+<!-- example: expect=200 -->
+```sh
+curl -s -F "file=@invoice.txt;type=text/plain" http://127.0.0.1:8000/api/documents
+```
+
+Add a new version of an existing document:
+
+<!-- example: expect=201 save=RUN2_ID:run.id -->
+```sh
+curl -s -F "file=@invoice-v2.txt;type=text/plain" \
+  http://127.0.0.1:8000/api/documents/$DOC_ID/versions
+```
+
+## Find documents
+
+<!-- example: expect=200 -->
+```sh
+curl -s "http://127.0.0.1:8000/api/documents?q=invoice&type=txt&limit=10"
+```
+
+<!-- example: expect=200 -->
+```sh
+curl -s http://127.0.0.1:8000/api/documents/$DOC_ID
+```
+
+<!-- example: expect=200 -->
+```sh
+curl -s http://127.0.0.1:8000/api/documents/$DOC_ID/runs
+```
+
+Download the original bytes. They are served as an attachment with `nosniff`.
+
+<!-- example: expect=200 -->
+```sh
+curl -s -o original.txt http://127.0.0.1:8000/api/documents/$DOC_ID/file
+```
+
+## Processing runs
+
+Poll a run until its `status` is `completed`, `partially_completed`, `failed` or `cancelled`. While it runs, `stage` shows the current step.
+
+<!-- example: expect=200 wait=RUN_ID -->
+```sh
+curl -s http://127.0.0.1:8000/api/runs/$RUN_ID
+```
+
+Pages, with text source and OCR status:
+
+<!-- example: expect=200 -->
+```sh
+curl -s http://127.0.0.1:8000/api/runs/$RUN_ID/pages
+```
+
+One page with its blocks. Each block has `original_text`, `extraction_method`, `bbox`, `confidence` (OCR only; `null` when the engine gave none) and `source_location`.
+
+<!-- example: expect=200 -->
+```sh
+curl -s http://127.0.0.1:8000/api/runs/$RUN_ID/pages/1
+```
+
+Reprocess a version. Earlier runs are kept unchanged.
+
+<!-- example: expect=202 save=RUN3_ID:id -->
+```sh
+curl -s -X POST http://127.0.0.1:8000/api/versions/$VERSION_ID/runs
+```
+
+Cancel a run. A run that has already finished returns `409 conflict`.
+
+<!-- example: expect=202|409 -->
+```sh
+curl -s -X POST http://127.0.0.1:8000/api/runs/$RUN3_ID/cancel
+```
+
+## Images and page previews
+
+Images are OCRed with the local Tesseract (`eng+hin+guj` by default). PDF and image pages get a PNG preview.
+
+<!-- example: expect=201 save=IMG_RUN_ID:run.id -->
+```sh
+curl -s -F "file=@scan.png;type=image/png" http://127.0.0.1:8000/api/documents
+```
+
+<!-- example: expect=200 wait=IMG_RUN_ID -->
+```sh
+curl -s http://127.0.0.1:8000/api/runs/$IMG_RUN_ID
+```
+
+<!-- example: expect=200 -->
+```sh
+curl -s -o page-1.png http://127.0.0.1:8000/api/runs/$IMG_RUN_ID/pages/1/image
+```
+
+## Error responses
+
+A file whose content is not an accepted type, whatever its name:
+
+<!-- example: expect=415 code=unsupported_file_type -->
+```sh
+curl -s -F "file=@program.pdf;type=application/pdf" http://127.0.0.1:8000/api/documents
+```
+
+An unknown ID:
+
+<!-- example: expect=404 code=not_found -->
+```sh
+curl -s http://127.0.0.1:8000/api/runs/00000000-0000-0000-0000-000000000000
+```
+
+A write from another web origin (CSRF protection):
+
+<!-- example: expect=403 code=forbidden_origin -->
+```sh
+curl -s -X POST -H "Origin: https://evil.example" \
+  http://127.0.0.1:8000/api/versions/$VERSION_ID/runs
+```
+
+Other codes you may see:
+- `413 file_too_large`
+- `422 archive_limits_exceeded`, `image_too_large`, `malformed_image`, `invalid_encoding`
+- `415 macro_enabled_document`, `extension_mismatch`
+- `409 conflict`
+- `429 too_many_uploads`
+- `503 queue_full`
+
+The full list is in SPEC §7.
