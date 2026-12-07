@@ -1,0 +1,20 @@
+{
+  "id": "en-form",
+  "synthetic": true,
+  "language": "en",
+  "doc_type": "form",
+  "lines": [
+    "SYNTHETIC TEST DOCUMENT",
+    "Student Admission Form",
+    "Full name: Ananya Mehta",
+    "Date of birth: 22 August 2011",
+    "Class applied for: Grade 9",
+    "Parent or guardian: Vikram Mehta",
+    "Phone: 00000 11111",
+    "Address: 3 Riverside Colony, Surat",
+    "Previous school: Green Valley School",
+    "Declaration: the information above is true.",
+    "Signature of parent: V. Mehta",
+    "Office use only: form number 2026/0581"
+  ]
+}

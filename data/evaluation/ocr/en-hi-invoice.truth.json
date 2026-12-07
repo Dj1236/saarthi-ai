@@ -1,0 +1,17 @@
+{
+  "id": "en-hi-invoice",
+  "synthetic": true,
+  "language": "en+hi",
+  "doc_type": "invoice",
+  "lines": [
+    "SYNTHETIC TEST DOCUMENT / कृत्रिम परीक्षण दस्तावेज़",
+    "Invoice / बीजक",
+    "Invoice No: INV-2026-0456",
+    "Date / दिनांक: 25 March 2026",
+    "Seller / विक्रेता: गुप्ता इलेक्ट्रिकल्स, Lucknow",
+    "Item / सामान: LED bulb 9W, मात्रा 60, rate 85",
+    "Item / सामान: बिजली का तार, quantity 3 rolls, rate 1200",
+    "Total / कुल राशि: Rs 8700.00",
+    "धन्यवाद, Thank you for your business."
+  ]
+}

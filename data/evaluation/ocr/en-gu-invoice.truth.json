@@ -1,0 +1,17 @@
+{
+  "id": "en-gu-invoice",
+  "synthetic": true,
+  "language": "en+gu",
+  "doc_type": "invoice",
+  "lines": [
+    "SYNTHETIC TEST DOCUMENT / કૃત્રિમ પરીક્ષણ દસ્તાવેજ",
+    "Invoice / ઇન્વૉઇસ",
+    "Invoice No: INV-2026-0512",
+    "Date / તારીખ: 28 March 2026",
+    "Seller / વેચનાર: મોદી સ્ટેશનરી, Ahmedabad",
+    "Item / માલ: Notebook A4, જથ્થો 100, rate 45",
+    "Item / માલ: બોલપેન, quantity 200, rate 10",
+    "Total / કુલ રકમ: Rs 6500.00",
+    "આભાર, Thank you for your order."
+  ]
+}

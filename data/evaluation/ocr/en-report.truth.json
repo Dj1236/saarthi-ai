@@ -1,0 +1,18 @@
+{
+  "id": "en-report",
+  "synthetic": true,
+  "language": "en",
+  "doc_type": "report",
+  "lines": [
+    "SYNTHETIC TEST DOCUMENT",
+    "Quarterly Water Supply Report",
+    "District: Kheda, Quarter: January to March 2026",
+    "The district supplied an average of 42 litres per person per day.",
+    "Supply was interrupted on 6 days because of pipeline repairs.",
+    "Three new storage tanks were completed in rural blocks.",
+    "Complaints fell from 118 in the last quarter to 74.",
+    "Water quality tests passed in 96 of 100 samples.",
+    "Four samples were retested and passed after chlorination.",
+    "The next review meeting is scheduled for 10 April 2026."
+  ]
+}

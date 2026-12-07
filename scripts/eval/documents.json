@@ -1,0 +1,291 @@
+{
+  "_note": "SYNTHETIC evaluation documents for the PR 2.6 OCR evaluation. Every name, number, address and ID is invented. The lines are the ground truth: they are inserted verbatim into the HTML.",
+  "documents": [
+    {
+      "id": "en-invoice",
+      "language": "en",
+      "doc_type": "invoice",
+      "lines": [
+        "SYNTHETIC TEST DOCUMENT",
+        "Tax Invoice",
+        "Invoice No: INV-2026-0147",
+        "Date: 14 March 2026",
+        "Seller: Shree Ganesh Traders, 12 Station Road, Anand",
+        "Buyer: Patel Hardware Stores, 45 Market Lane, Vadodara",
+        "Item: Steel bolts M8, quantity 200, rate 4.50",
+        "Item: Washers 10 mm, quantity 500, rate 0.75",
+        "Subtotal: 1275.00",
+        "GST 18%: 229.50",
+        "Total amount due: Rs 1504.50",
+        "Payment due within 30 days of the invoice date."
+      ]
+    },
+    {
+      "id": "en-letter",
+      "language": "en",
+      "doc_type": "letter",
+      "lines": [
+        "SYNTHETIC TEST DOCUMENT",
+        "7 April 2026",
+        "To the Branch Manager,",
+        "Northern Cooperative Bank, Mehsana",
+        "Subject: Request to update my registered address",
+        "Dear Sir or Madam,",
+        "I hold savings account number 0000 1234 5678 at your branch.",
+        "I have moved to 9 Lake View Society, Gandhinagar.",
+        "Please update the address on my account from 1 May 2026.",
+        "A copy of my rent agreement is enclosed for your records.",
+        "Yours faithfully,",
+        "Ramesh Kumar Shah"
+      ]
+    },
+    {
+      "id": "en-form",
+      "language": "en",
+      "doc_type": "form",
+      "lines": [
+        "SYNTHETIC TEST DOCUMENT",
+        "Student Admission Form",
+        "Full name: Ananya Mehta",
+        "Date of birth: 22 August 2011",
+        "Class applied for: Grade 9",
+        "Parent or guardian: Vikram Mehta",
+        "Phone: 00000 11111",
+        "Address: 3 Riverside Colony, Surat",
+        "Previous school: Green Valley School",
+        "Declaration: the information above is true.",
+        "Signature of parent: V. Mehta",
+        "Office use only: form number 2026/0581"
+      ]
+    },
+    {
+      "id": "en-report",
+      "language": "en",
+      "doc_type": "report",
+      "lines": [
+        "SYNTHETIC TEST DOCUMENT",
+        "Quarterly Water Supply Report",
+        "District: Kheda, Quarter: January to March 2026",
+        "The district supplied an average of 42 litres per person per day.",
+        "Supply was interrupted on 6 days because of pipeline repairs.",
+        "Three new storage tanks were completed in rural blocks.",
+        "Complaints fell from 118 in the last quarter to 74.",
+        "Water quality tests passed in 96 of 100 samples.",
+        "Four samples were retested and passed after chlorination.",
+        "The next review meeting is scheduled for 10 April 2026."
+      ]
+    },
+    {
+      "id": "hi-invoice",
+      "language": "hi",
+      "doc_type": "invoice",
+      "lines": [
+        "कृत्रिम परीक्षण दस्तावेज़",
+        "कर बीजक",
+        "बीजक संख्या: INV-2026-0213",
+        "दिनांक: 18 मार्च 2026",
+        "विक्रेता: शर्मा वस्त्र भंडार, 21 गांधी मार्ग, जयपुर",
+        "क्रेता: वर्मा किराना दुकान, 8 नेहरू नगर, अजमेर",
+        "सामान: सूती कपड़ा, मात्रा 40 मीटर, दर 120",
+        "सामान: रेशमी धागा, मात्रा 25 गुच्छे, दर 30",
+        "उप योग: 5550.00",
+        "जीएसटी 5%: 277.50",
+        "कुल देय राशि: 5827.50 रुपये",
+        "भुगतान बीजक की तारीख से 30 दिनों के भीतर करें।"
+      ]
+    },
+    {
+      "id": "hi-letter",
+      "language": "hi",
+      "doc_type": "letter",
+      "lines": [
+        "कृत्रिम परीक्षण दस्तावेज़",
+        "दिनांक: 9 अप्रैल 2026",
+        "सेवा में,",
+        "शाखा प्रबंधक, ग्रामीण सहकारी बैंक, उदयपुर",
+        "विषय: पासबुक की नई प्रति के लिए आवेदन",
+        "महोदय,",
+        "मेरा बचत खाता संख्या 0000 2468 1357 आपकी शाखा में है।",
+        "मेरी पुरानी पासबुक बारिश में खराब हो गई है।",
+        "कृपया मुझे नई पासबुक जारी करने की कृपा करें।",
+        "मैं आवश्यक शुल्क जमा करने के लिए तैयार हूँ।",
+        "भवदीय,",
+        "सुनीता देवी"
+      ]
+    },
+    {
+      "id": "hi-form",
+      "language": "hi",
+      "doc_type": "form",
+      "lines": [
+        "कृत्रिम परीक्षण दस्तावेज़",
+        "पुस्तकालय सदस्यता फ़ॉर्म",
+        "पूरा नाम: अमित कुमार",
+        "जन्म तिथि: 5 जनवरी 1998",
+        "पिता का नाम: राजेश कुमार",
+        "पता: 17 शिवाजी नगर, भोपाल",
+        "मोबाइल: 00000 22222",
+        "व्यवसाय: शिक्षक",
+        "सदस्यता का प्रकार: वार्षिक",
+        "घोषणा: ऊपर दी गई जानकारी सही है।",
+        "आवेदक के हस्ताक्षर: अमित",
+        "कार्यालय उपयोग: सदस्य संख्या 2026/0342"
+      ]
+    },
+    {
+      "id": "hi-report",
+      "language": "hi",
+      "doc_type": "report",
+      "lines": [
+        "कृत्रिम परीक्षण दस्तावेज़",
+        "मासिक स्वास्थ्य शिविर रिपोर्ट",
+        "स्थान: रामपुर ग्राम पंचायत, माह: फरवरी 2026",
+        "शिविर में कुल 312 लोगों की जाँच की गई।",
+        "इनमें 148 महिलाएँ और 96 बच्चे शामिल थे।",
+        "41 लोगों को आगे की जाँच के लिए जिला अस्पताल भेजा गया।",
+        "रक्तचाप के 27 नए मामले दर्ज किए गए।",
+        "सभी बच्चों को पोषण संबंधी सलाह दी गई।",
+        "अगला शिविर 15 मार्च 2026 को आयोजित होगा।",
+        "रिपोर्ट तैयार करने वाले: डॉ. नेहा गुप्ता"
+      ]
+    },
+    {
+      "id": "gu-invoice",
+      "language": "gu",
+      "doc_type": "invoice",
+      "lines": [
+        "કૃત્રિમ પરીક્ષણ દસ્તાવેજ",
+        "ટેક્સ ઇન્વૉઇસ",
+        "ઇન્વૉઇસ નંબર: INV-2026-0389",
+        "તારીખ: 21 માર્ચ 2026",
+        "વેચનાર: પટેલ ટ્રેડર્સ, 5 સ્ટેશન રોડ, નડિયાદ",
+        "ખરીદનાર: દેસાઈ જનરલ સ્ટોર, 14 બજાર ચોક, ભરૂચ",
+        "માલ: ઘઉં, જથ્થો 50 કિલો, દર 32",
+        "માલ: ચોખા, જથ્થો 30 કિલો, દર 48",
+        "પેટા સરવાળો: 3040.00",
+        "જીએસટી 5%: 152.00",
+        "કુલ ચૂકવવાની રકમ: 3192.00 રૂપિયા",
+        "ચુકવણી ઇન્વૉઇસની તારીખથી 30 દિવસમાં કરવી."
+      ]
+    },
+    {
+      "id": "gu-letter",
+      "language": "gu",
+      "doc_type": "letter",
+      "lines": [
+        "કૃત્રિમ પરીક્ષણ દસ્તાવેજ",
+        "તારીખ: 11 એપ્રિલ 2026",
+        "પ્રતિ,",
+        "મુખ્ય અધિકારી, નગરપાલિકા કચેરી, આણંદ",
+        "વિષય: પાણીના જોડાણ માટે અરજી",
+        "માનનીય સાહેબ,",
+        "હું 22 શાંતિ નગર સોસાયટીમાં રહું છું.",
+        "મારા નવા મકાન માટે પાણીનું જોડાણ જોઈએ છે.",
+        "જરૂરી દસ્તાવેજો આ અરજી સાથે જોડેલા છે.",
+        "કૃપા કરીને વહેલી તકે જોડાણ આપવા વિનંતી.",
+        "આપનો વિશ્વાસુ,",
+        "મહેશ પટેલ"
+      ]
+    },
+    {
+      "id": "gu-form",
+      "language": "gu",
+      "doc_type": "form",
+      "lines": [
+        "કૃત્રિમ પરીક્ષણ દસ્તાવેજ",
+        "શિષ્યવૃત્તિ અરજી ફોર્મ",
+        "પૂરું નામ: કિંજલ શાહ",
+        "જન્મ તારીખ: 3 જૂન 2008",
+        "શાળાનું નામ: સરસ્વતી વિદ્યાલય, રાજકોટ",
+        "ધોરણ: 12 વિજ્ઞાન",
+        "છેલ્લી પરીક્ષાના ગુણ: 87 ટકા",
+        "વાલીનું નામ: હિતેશ શાહ",
+        "મોબાઇલ: 00000 33333",
+        "જાહેરાત: ઉપરની માહિતી સાચી છે.",
+        "અરજદારની સહી: કિંજલ",
+        "કચેરી ઉપયોગ માટે: અરજી નંબર 2026/0715"
+      ]
+    },
+    {
+      "id": "gu-report",
+      "language": "gu",
+      "doc_type": "report",
+      "lines": [
+        "કૃત્રિમ પરીક્ષણ દસ્તાવેજ",
+        "ખેતી ઉત્પાદન અહેવાલ",
+        "તાલુકો: બોરસદ, સીઝન: રવી 2025-26",
+        "આ સીઝનમાં કુલ 1840 હેક્ટરમાં વાવેતર થયું.",
+        "ઘઉંનું ઉત્પાદન ગયા વર્ષ કરતાં 8 ટકા વધ્યું.",
+        "સમયસર વરસાદને કારણે સિંચાઈનો ખર્ચ ઘટ્યો.",
+        "112 ખેડૂતોએ ટપક સિંચાઈ પદ્ધતિ અપનાવી.",
+        "બજારમાં ઘઉંનો સરેરાશ ભાવ 2450 રૂપિયા રહ્યો.",
+        "આગામી બેઠક 20 એપ્રિલ 2026ના રોજ યોજાશે.",
+        "અહેવાલ તૈયાર કરનાર: કૃષિ અધિકારી, બોરસદ"
+      ]
+    },
+    {
+      "id": "en-hi-invoice",
+      "language": "en+hi",
+      "doc_type": "invoice",
+      "lines": [
+        "SYNTHETIC TEST DOCUMENT / कृत्रिम परीक्षण दस्तावेज़",
+        "Invoice / बीजक",
+        "Invoice No: INV-2026-0456",
+        "Date / दिनांक: 25 March 2026",
+        "Seller / विक्रेता: गुप्ता इलेक्ट्रिकल्स, Lucknow",
+        "Item / सामान: LED bulb 9W, मात्रा 60, rate 85",
+        "Item / सामान: बिजली का तार, quantity 3 rolls, rate 1200",
+        "Total / कुल राशि: Rs 8700.00",
+        "धन्यवाद, Thank you for your business."
+      ]
+    },
+    {
+      "id": "en-hi-letter",
+      "language": "en+hi",
+      "doc_type": "letter",
+      "lines": [
+        "SYNTHETIC TEST DOCUMENT / कृत्रिम परीक्षण दस्तावेज़",
+        "Date: 12 April 2026",
+        "To: The Principal, सरकारी उच्च विद्यालय, Kanpur",
+        "Subject / विषय: Leave application / अवकाश हेतु आवेदन",
+        "Respected Sir, मेरी बेटी प्रिया कक्षा 7 में पढ़ती है।",
+        "She will be absent from 14 to 16 April 2026.",
+        "हम परिवार के एक विवाह में शामिल होंगे।",
+        "Kindly grant her leave for these three days.",
+        "भवदीय, Suresh Yadav"
+      ]
+    },
+    {
+      "id": "en-gu-invoice",
+      "language": "en+gu",
+      "doc_type": "invoice",
+      "lines": [
+        "SYNTHETIC TEST DOCUMENT / કૃત્રિમ પરીક્ષણ દસ્તાવેજ",
+        "Invoice / ઇન્વૉઇસ",
+        "Invoice No: INV-2026-0512",
+        "Date / તારીખ: 28 March 2026",
+        "Seller / વેચનાર: મોદી સ્ટેશનરી, Ahmedabad",
+        "Item / માલ: Notebook A4, જથ્થો 100, rate 45",
+        "Item / માલ: બોલપેન, quantity 200, rate 10",
+        "Total / કુલ રકમ: Rs 6500.00",
+        "આભાર, Thank you for your order."
+      ]
+    },
+    {
+      "id": "en-gu-form",
+      "language": "en+gu",
+      "doc_type": "form",
+      "lines": [
+        "SYNTHETIC TEST DOCUMENT / કૃત્રિમ પરીક્ષણ દસ્તાવેજ",
+        "Membership Form / સભ્યપદ ફોર્મ",
+        "Name / નામ: Jignesh Parmar",
+        "Date of birth / જન્મ તારીખ: 9 October 1990",
+        "Address / સરનામું: 6 ગોકુલ પાર્ક, Vadodara",
+        "Occupation / વ્યવસાય: Engineer",
+        "Phone / ફોન: 00000 44444",
+        "Declaration: ઉપરની માહિતી સાચી છે.",
+        "Signature / સહી: J. Parmar"
+      ]
+    }
+  ]
+}
