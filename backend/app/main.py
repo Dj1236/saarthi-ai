@@ -8,13 +8,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import sessionmaker
 
 from app import __version__
-from app.api import documents, health, stats
+from app.api import documents, health, runs, stats
 from app.config import Settings
 from app.db.migrate import current_revision, head_revision
 from app.db.session import database_url, make_engine
 from app.errors import register_error_handlers
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
+from app.orchestration.worker import DEFAULT_PIPELINE, Worker
 from app.storage.objects import ObjectStore
 
 # Multipart framing overhead allowed on top of the file-size limit.
@@ -25,7 +26,8 @@ class SchemaNotMigratedError(RuntimeError):
     pass
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, *, pipeline: str = DEFAULT_PIPELINE) -> FastAPI:
+    """``pipeline`` is the child's entry point (``module:function``); tests inject fakes."""
     settings = settings or Settings()
     configure_logging(settings.log_level)
 
@@ -44,8 +46,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ObjectStore(settings.data_dir).sweep_tmp()
         app.state.engine = engine
         app.state.session_factory = sessionmaker(engine, expire_on_commit=False)
-        yield
-        engine.dispose()
+        worker = Worker(app.state.session_factory, settings, pipeline=pipeline)
+        app.state.worker = worker
+        if settings.worker_enabled:
+            worker.start()
+        try:
+            yield
+        finally:
+            worker.stop()  # kills running children; their runs go back to the queue
+            engine.dispose()
 
     app = FastAPI(
         title="Saarthi AI",
@@ -74,4 +83,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router, prefix="/api")
     app.include_router(stats.router, prefix="/api")
     app.include_router(documents.router, prefix="/api")
+    app.include_router(runs.router, prefix="/api")
     return app

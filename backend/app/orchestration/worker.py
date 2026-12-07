@@ -1,0 +1,228 @@
+"""Worker threads: claim runs, run each in an isolated child, record the outcome.
+
+Threads only wait on children and write short DB transactions; all document parsing
+happens in the child (SPEC FR-JOB-2, FR-PAR-6, NFR-6).
+"""
+
+from __future__ import annotations
+
+import logging
+import re
+import shutil
+import threading
+import time
+from collections.abc import Callable
+from typing import Any
+
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.config import Settings
+from app.db.models import DocumentVersion, ProcessingRun
+from app.enums import RunStatus
+from app.orchestration import queue
+from app.orchestration.runner import Outcome, run_child
+from app.orchestration.states import ACTIVE, check_transition
+from app.pipeline import JobSpec
+from app.storage.objects import ObjectStore
+
+log = logging.getLogger("saarthi.worker")
+
+DEFAULT_PIPELINE = "app.pipeline:process"
+CANCEL_CHECK_SECONDS = 0.5
+_JOB_DIR = re.compile(r"job-[0-9a-f-]{36}")
+
+_MESSAGES = {
+    "processing_timeout": "Processing exceeded its time limit.",
+    "worker_crashed": "The processing worker stopped unexpectedly.",
+    "cancelled": "Cancelled.",
+    "internal_error": "An internal error occurred while recording the result.",
+}
+
+Persist = Callable[[Session, ProcessingRun, dict[str, Any]], RunStatus]
+
+
+def _no_persist(session: Session, run: ProcessingRun, result: dict[str, Any]) -> RunStatus:
+    return RunStatus.COMPLETED
+
+
+class Worker:
+    def __init__(
+        self,
+        session_factory: sessionmaker[Session],
+        settings: Settings,
+        pipeline: str = DEFAULT_PIPELINE,
+        persist: Persist = _no_persist,
+        poll_seconds: float = 0.5,
+    ) -> None:
+        self._sessions = session_factory
+        self._settings = settings
+        self._limits = settings.limits
+        self._pipeline = pipeline
+        self._persist = persist
+        self._poll = poll_seconds
+        self._store = ObjectStore(settings.data_dir)
+        self._stop = threading.Event()
+        self._wake = threading.Event()
+        self._threads: list[threading.Thread] = []
+
+    # --- lifecycle --------------------------------------------------------------------
+
+    def start(self) -> None:
+        self._sweep_job_dirs()
+        with self._sessions() as session:
+            counts = queue.recover(session)
+        log.info("worker_recovered", extra=counts)
+        for i in range(self._limits.worker_concurrency):
+            t = threading.Thread(target=self._loop, name=f"saarthi-worker-{i}", daemon=True)
+            t.start()
+            self._threads.append(t)
+
+    def stop(self, timeout: float = 30.0) -> None:
+        self._stop.set()
+        self._wake.set()
+        for t in self._threads:
+            t.join(timeout)
+        self._threads.clear()
+
+    def wake(self) -> None:
+        self._wake.set()
+
+    def _sweep_job_dirs(self) -> None:
+        """Scratch dirs of jobs killed with the process. Only our own ``job-<uuid>`` dirs."""
+        for entry in self._store.tmp.iterdir():
+            if _JOB_DIR.fullmatch(entry.name) and entry.is_dir() and not entry.is_symlink():
+                shutil.rmtree(entry, ignore_errors=True)
+
+    # --- loop -------------------------------------------------------------------------
+
+    def _loop(self) -> None:
+        while not self._stop.is_set():
+            try:
+                with self._sessions() as session:
+                    run_id = queue.claim(session)
+            except Exception:
+                log.exception("claim_failed")
+                run_id = None
+            if run_id is None:
+                self._wake.wait(self._poll)
+                self._wake.clear()
+                continue
+            try:
+                self._process(run_id)
+            except Exception:
+                log.exception("job_bookkeeping_failed", extra={"run_id": run_id})
+                self._fail_safely(run_id)
+
+    def _fail_safely(self, run_id: str) -> None:
+        """Best effort; if the DB is unusable the run stays active and restart recovers it."""
+        try:
+            with self._sessions() as session:
+                run = session.get_one(ProcessingRun, run_id)
+                if run.status in ACTIVE:
+                    self._end(run, RunStatus.FAILED, "internal_error")
+                    session.commit()
+        except Exception:
+            log.exception("job_fail_safely_failed", extra={"run_id": run_id})
+
+    def _process(self, run_id: str) -> None:
+        scratch = self._store.tmp / f"job-{run_id}"
+        t0 = time.perf_counter()
+        try:
+            with self._sessions() as session:
+                run = session.get_one(ProcessingRun, run_id)
+                version = session.get_one(DocumentVersion, run.document_version_id)
+                self._move(run, RunStatus.PARSING)
+                session.commit()
+                scratch.mkdir(mode=0o700)
+                spec = JobSpec(
+                    run_id=run_id,
+                    file_path=self._store.path_for(version.storage_key),
+                    extension=version.extension,
+                    detected_mime=version.detected_mime,
+                    scratch_dir=scratch,
+                    limits=self._limits,
+                    ocr_languages=tuple(self._settings.ocr_languages),
+                )
+            log.info("job_started", extra={"run_id": run_id})
+            outcome = run_child(
+                spec,
+                self._pipeline,
+                timeout_for=self._limits.job_timeout_seconds,
+                should_cancel=self._cancel_checker(run_id),
+                stopping=self._stop.is_set,
+                on_progress=lambda p: self._progress(run_id, p),
+            )
+            self._finish(run_id, outcome, time.perf_counter() - t0)
+        finally:
+            shutil.rmtree(scratch, ignore_errors=True)
+
+    def _cancel_checker(self, run_id: str) -> Callable[[], bool]:
+        last = 0.0
+
+        def check() -> bool:
+            nonlocal last
+            if time.monotonic() - last < CANCEL_CHECK_SECONDS:
+                return False
+            last = time.monotonic()
+            with self._sessions() as session:
+                return bool(session.get_one(ProcessingRun, run_id).cancel_requested)
+
+        return check
+
+    def _progress(self, run_id: str, progress: dict[str, Any]) -> None:
+        stage = progress.get("stage")
+        if stage != RunStatus.OCR_PROCESSING:
+            return
+        with self._sessions() as session:
+            run = session.get_one(ProcessingRun, run_id)
+            if run.status is not RunStatus.OCR_PROCESSING:
+                self._move(run, RunStatus.OCR_PROCESSING)
+                session.commit()
+
+    @staticmethod
+    def _move(run: ProcessingRun, target: RunStatus) -> None:
+        check_transition(run.status, target)
+        run.status = target
+
+    def _end(self, run: ProcessingRun, status: RunStatus, code: str | None) -> None:
+        self._move(run, status)
+        run.error_code = code
+        run.error_message = _MESSAGES.get(code or "", "Processing failed.") if code else None
+        run.finished_at = queue.now()
+
+    def _finish(self, run_id: str, outcome: Outcome, seconds: float) -> None:
+        with self._sessions() as session:
+            run = session.get_one(ProcessingRun, run_id)
+            run.stage_timings_ms = {**run.stage_timings_ms, "child_ms": round(seconds * 1000, 1)}
+            extra = {"run_id": run_id, "outcome": outcome.kind, "exitcode": outcome.exitcode}
+            if outcome.kind == "result":
+                self._move(run, RunStatus.NORMALIZING)
+                status = self._persist(session, run, outcome.data)
+                self._end(run, status, None)
+            elif outcome.kind == "error":
+                code = str(outcome.data.get("code", "parser_error"))
+                extra["code"] = code
+                if "exception" in outcome.data:
+                    extra["exception"] = outcome.data["exception"]
+                self._end(run, RunStatus.FAILED, code)
+            elif outcome.kind == "cancelled":
+                self._end(run, RunStatus.CANCELLED, "cancelled")
+            elif outcome.kind == "shutdown":
+                # Not the document's fault: give the attempt back and let the next start retry.
+                self._move(run, RunStatus.QUEUED)
+                run.attempts = max(0, run.attempts - 1)
+            else:  # timeout or crashed: transient, retried while attempts remain
+                code = "processing_timeout" if outcome.kind == "timeout" else "worker_crashed"
+                extra["code"] = code
+                if run.cancel_requested:
+                    self._end(run, RunStatus.CANCELLED, "cancelled")
+                elif run.attempts < run.max_attempts:
+                    self._move(run, RunStatus.QUEUED)
+                    run.error_code = code
+                    extra["retry"] = True
+                else:
+                    self._end(run, RunStatus.FAILED, code)
+            session.commit()
+        log.info("job_finished", extra=extra)
+        if outcome.kind in ("timeout", "crashed"):
+            self._wake.set()

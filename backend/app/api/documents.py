@@ -30,11 +30,13 @@ SettingsDep = Annotated[Settings, Depends(_settings)]
 )
 def upload_document(
     file: Annotated[UploadFile, File()],
+    request: Request,
     response: Response,
     session: SessionDep,
     settings: SettingsDep,
 ) -> svc.UploadResult:
     result = svc.ingest(session, settings, file.file, file.filename, file.content_type)
+    request.app.state.worker.wake()
     if result.duplicate:
         response.status_code = status.HTTP_200_OK
     return result
@@ -63,12 +65,15 @@ def get_document(document_id: str, session: SessionDep) -> svc.DocumentOut:
 def upload_version(
     document_id: str,
     file: Annotated[UploadFile, File()],
+    request: Request,
     session: SessionDep,
     settings: SettingsDep,
 ) -> svc.UploadResult:
-    return svc.ingest(
+    result = svc.ingest(
         session, settings, file.file, file.filename, file.content_type, document_id=document_id
     )
+    request.app.state.worker.wake()
+    return result
 
 
 @router.get("/{document_id}/file", response_class=FileResponse)
