@@ -280,6 +280,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
 - **Processing:**
   - PDF: `encrypted_pdf`, `malformed_pdf`, `too_many_pages`.
   - DOCX and images: `malformed_docx`, `malformed_image`.
+  - Any format: `text_limit_exceeded` (more than `max_extracted_chars_per_document` characters).
   - OCR: `ocr_unavailable`, `ocr_failed`.
   - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`, `queue_full`, `memory_limit_exceeded` (child hit `RLIMIT_AS`; Linux only), `parser_error` (a parser raised an unexpected exception; only its type is logged), `parser_unavailable` (no parser for the format).
 - **Extraction:** `invalid_schema`, `run_not_ready`, `provider_unavailable`, `provider_output_invalid`.

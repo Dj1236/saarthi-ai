@@ -14,12 +14,21 @@ from typing import Any
 from app.pipeline import JobSpec, PipelineError, Report
 
 
+def _doc() -> dict[str, Any]:
+    return {
+        "source_format": "txt",
+        "parser": "fake",
+        "parser_version": "0",
+        "pages": [{"page_number": 1, "text_source": "none"}],
+    }
+
+
 def _record(name: str, text: str) -> None:
     (Path(os.environ["SAARTHI_TEST_RECORD"]) / name).write_text(text)
 
 
 def ok(spec: JobSpec, report: Report) -> dict[str, Any]:
-    return {}
+    return _doc()
 
 
 def hang(spec: JobSpec, report: Report) -> dict[str, Any]:
@@ -49,7 +58,7 @@ def deterministic(spec: JobSpec, report: Report) -> dict[str, Any]:
 
 def scratch_then_ok(spec: JobSpec, report: Report) -> dict[str, Any]:
     (spec.scratch_dir / "page-1.png").write_bytes(b"x")
-    return {}
+    return _doc()
 
 
 def scratch_then_raise(spec: JobSpec, report: Report) -> dict[str, Any]:
@@ -67,13 +76,13 @@ def slow_record(spec: JobSpec, report: Report) -> dict[str, Any]:
     start = time.time()
     time.sleep(0.8)
     _record(f"{spec.run_id}.span", f"{os.getpid()} {start} {time.time()}")
-    return {}
+    return _doc()
 
 
 def ocr_stage(spec: JobSpec, report: Report) -> dict[str, Any]:
     report(stage="ocr_processing", ocr_pages=1)
     time.sleep(0.3)
-    return {}
+    return _doc()
 
 
 def memory_hog(spec: JobSpec, report: Report) -> dict[str, Any]:

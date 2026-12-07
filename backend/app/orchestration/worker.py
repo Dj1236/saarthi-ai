@@ -23,6 +23,7 @@ from app.orchestration import queue
 from app.orchestration.runner import Outcome, run_child
 from app.orchestration.states import ACTIVE, check_transition
 from app.pipeline import JobSpec
+from app.services.runs import persist_result
 from app.storage.objects import ObjectStore
 
 log = logging.getLogger("saarthi.worker")
@@ -36,13 +37,11 @@ _MESSAGES = {
     "worker_crashed": "The processing worker stopped unexpectedly.",
     "cancelled": "Cancelled.",
     "internal_error": "An internal error occurred while recording the result.",
+    "ocr_unavailable": "OCR is unavailable and no text could be extracted.",
+    "ocr_failed": "OCR failed and no text could be extracted.",
 }
 
-Persist = Callable[[Session, ProcessingRun, dict[str, Any]], RunStatus]
-
-
-def _no_persist(session: Session, run: ProcessingRun, result: dict[str, Any]) -> RunStatus:
-    return RunStatus.COMPLETED
+Persist = Callable[[Session, ProcessingRun, dict[str, Any]], tuple[RunStatus, str | None]]
 
 
 class Worker:
@@ -51,7 +50,7 @@ class Worker:
         session_factory: sessionmaker[Session],
         settings: Settings,
         pipeline: str = DEFAULT_PIPELINE,
-        persist: Persist = _no_persist,
+        persist: Persist = persist_result,
         poll_seconds: float = 0.5,
     ) -> None:
         self._sessions = session_factory
@@ -197,8 +196,8 @@ class Worker:
             extra = {"run_id": run_id, "outcome": outcome.kind, "exitcode": outcome.exitcode}
             if outcome.kind == "result":
                 self._move(run, RunStatus.NORMALIZING)
-                status = self._persist(session, run, outcome.data)
-                self._end(run, status, None)
+                status, code = self._persist(session, run, outcome.data)
+                self._end(run, status, code)
             elif outcome.kind == "error":
                 code = str(outcome.data.get("code", "parser_error"))
                 extra["code"] = code
