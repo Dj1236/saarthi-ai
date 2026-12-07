@@ -73,7 +73,9 @@ def record(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 
 def worker_settings(settings: Settings, **limits: Any) -> Settings:
-    base = {"job_timeout_base_seconds": 1, "worker_concurrency": 1, "ocr_threads_per_job": 1}
+    # Generous by default: spawn + coverage on a 2-CPU CI runner can take over a second.
+    # Tests that expect a timeout set their own short value.
+    base = {"job_timeout_base_seconds": 10, "worker_concurrency": 1, "ocr_threads_per_job": 1}
     return settings.model_copy(
         update={"worker_enabled": True, "limits": Limits(**{**base, **limits})}
     )
@@ -300,9 +302,9 @@ def test_scratch_dir_removed(
     run_app: Callable[..., TestClient], migrated: Settings, pipeline: str, status: str
 ) -> None:
     """AC-2.2.6 (cancel is covered by test_cancel_running_job_kills_child via run_app)."""
-    client = run_app(pipeline)
+    client = run_app(pipeline, job_timeout_base_seconds=2)
     run_id = upload(client)
-    assert wait_terminal(client, run_id)["status"] == status
+    assert wait_terminal(client, run_id, 60)["status"] == status
     assert not (migrated.data_dir / "tmp" / f"job-{run_id}").exists()
 
 
