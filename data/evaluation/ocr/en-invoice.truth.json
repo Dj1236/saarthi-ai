@@ -1,0 +1,20 @@
+{
+  "id": "en-invoice",
+  "synthetic": true,
+  "language": "en",
+  "doc_type": "invoice",
+  "lines": [
+    "SYNTHETIC TEST DOCUMENT",
+    "Tax Invoice",
+    "Invoice No: INV-2026-0147",
+    "Date: 14 March 2026",
+    "Seller: Shree Ganesh Traders, 12 Station Road, Anand",
+    "Buyer: Patel Hardware Stores, 45 Market Lane, Vadodara",
+    "Item: Steel bolts M8, quantity 200, rate 4.50",
+    "Item: Washers 10 mm, quantity 500, rate 0.75",
+    "Subtotal: 1275.00",
+    "GST 18%: 229.50",
+    "Total amount due: Rs 1504.50",
+    "Payment due within 30 days of the invoice date."
+  ]
+}

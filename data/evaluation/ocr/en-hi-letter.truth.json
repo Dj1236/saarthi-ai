@@ -1,0 +1,17 @@
+{
+  "id": "en-hi-letter",
+  "synthetic": true,
+  "language": "en+hi",
+  "doc_type": "letter",
+  "lines": [
+    "SYNTHETIC TEST DOCUMENT / कृत्रिम परीक्षण दस्तावेज़",
+    "Date: 12 April 2026",
+    "To: The Principal, सरकारी उच्च विद्यालय, Kanpur",
+    "Subject / विषय: Leave application / अवकाश हेतु आवेदन",
+    "Respected Sir, मेरी बेटी प्रिया कक्षा 7 में पढ़ती है।",
+    "She will be absent from 14 to 16 April 2026.",
+    "हम परिवार के एक विवाह में शामिल होंगे।",
+    "Kindly grant her leave for these three days.",
+    "भवदीय, Suresh Yadav"
+  ]
+}

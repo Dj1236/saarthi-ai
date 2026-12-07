@@ -1,0 +1,20 @@
+{
+  "id": "en-letter",
+  "synthetic": true,
+  "language": "en",
+  "doc_type": "letter",
+  "lines": [
+    "SYNTHETIC TEST DOCUMENT",
+    "7 April 2026",
+    "To the Branch Manager,",
+    "Northern Cooperative Bank, Mehsana",
+    "Subject: Request to update my registered address",
+    "Dear Sir or Madam,",
+    "I hold savings account number 0000 1234 5678 at your branch.",
+    "I have moved to 9 Lake View Society, Gandhinagar.",
+    "Please update the address on my account from 1 May 2026.",
+    "A copy of my rent agreement is enclosed for your records.",
+    "Yours faithfully,",
+    "Ramesh Kumar Shah"
+  ]
+}
