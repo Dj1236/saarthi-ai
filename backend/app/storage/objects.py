@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 _SHA256 = re.compile(r"[0-9a-f]{64}")
+_TEMP_NAME = re.compile(r"[0-9a-f]{32}\.part")
 
 
 class ObjectStore:
@@ -31,22 +32,29 @@ class ObjectStore:
             raise ValueError("invalid storage key")
         return self.objects / shard / digest
 
-    def put(self, temp_path: Path, sha256: str) -> str:
-        """Move a verified temp file into place atomically; identical content is kept once."""
-        key = self.key_for(sha256)
-        target = self.path_for(key)
+    def put(self, temp_path: Path, sha256: str) -> bool:
+        """Move a verified temp file into place atomically. Returns False if already stored.
+
+        Callers must hold the DB write lock so a concurrent upload cannot race on ``target``.
+        """
+        target = self.path_for(self.key_for(sha256))
         target.parent.mkdir(mode=0o700, exist_ok=True)
         if target.exists():
             temp_path.unlink(missing_ok=True)
-        else:
-            os.replace(temp_path, target)
-            target.chmod(0o600)
-        return key
+            return False
+        os.replace(temp_path, target)
+        target.chmod(0o600)
+        return True
 
     def sweep_tmp(self) -> int:
-        """Remove upload leftovers (e.g. from a killed process). Returns files removed."""
+        """Remove upload leftovers (e.g. from a killed process). Returns files removed.
+
+        Only names this app creates (``<32 hex>.part``) directly in ``tmp`` are touched;
+        directories are skipped, and a symlink is removed itself, never its target.
+        """
         removed = 0
-        for leftover in self.tmp.glob("*.part"):
-            leftover.unlink(missing_ok=True)
-            removed += 1
+        for entry in os.scandir(self.tmp):
+            if _TEMP_NAME.fullmatch(entry.name) and not entry.is_dir(follow_symlinks=False):
+                os.unlink(entry.path)
+                removed += 1
         return removed

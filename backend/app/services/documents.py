@@ -143,6 +143,24 @@ def _duplicate_result(session: Session, existing: DocumentVersion) -> UploadResu
     )
 
 
+def _identical_version(existing: DocumentVersion) -> AppError:
+    return AppError(
+        "conflict",
+        "This file is identical to an existing version.",
+        409,
+        {"document_id": existing.document_id, "version_id": existing.id},
+    )
+
+
+def _next_version_number(session: Session, document_id: str) -> int:
+    latest = session.scalar(
+        select(func.max(DocumentVersion.version_number)).where(
+            DocumentVersion.document_id == document_id
+        )
+    )
+    return 1 + (latest or 0)
+
+
 def ingest(
     session: Session,
     settings: Settings,
@@ -161,60 +179,58 @@ def ingest(
     display_name, extension = sanitize_filename(filename)
     store = ObjectStore(settings.data_dir)
     temp_path, sha256, size = stage_upload(source, store.tmp, settings.limits.max_upload_bytes)
+    created_object: Path | None = None
     try:
         kind = sniff(temp_path, extension, settings.limits)
         existing = _existing_version(session, sha256)
         if existing is not None:
             if target is not None:
-                raise AppError(
-                    "conflict",
-                    "This file is identical to an existing version.",
-                    409,
-                    {"document_id": existing.document_id, "version_id": existing.id},
-                )
+                raise _identical_version(existing)
             return _duplicate_result(session, existing)
         _check_queue_capacity(session, settings)
-        key = store.put(temp_path, sha256)
-    finally:
-        Path(temp_path).unlink(missing_ok=True)
-
-    if target is None:
-        target = Document(display_name=display_name)
-        session.add(target)
-        session.flush()
-        number = 1
-    else:
-        number = 1 + (
-            session.scalar(
-                select(func.max(DocumentVersion.version_number)).where(
-                    DocumentVersion.document_id == target.id
-                )
-            )
-            or 0
+        if target is None:
+            target = Document(display_name=display_name)
+            session.add(target)
+            session.flush()
+        version = DocumentVersion(
+            document_id=target.id,
+            version_number=_next_version_number(session, target.id),
+            original_filename=display_name,
+            extension=extension,
+            detected_mime=kind.mime,
+            client_mime=(client_mime or "")[:100] or None,
+            size_bytes=size,
+            sha256=sha256,
+            storage_key=store.key_for(sha256),
         )
-    version = DocumentVersion(
-        document_id=target.id,
-        version_number=number,
-        original_filename=display_name,
-        extension=extension,
-        detected_mime=kind.mime,
-        client_mime=(client_mime or "")[:100] or None,
-        size_bytes=size,
-        sha256=sha256,
-        storage_key=key,
-    )
-    session.add(version)
-    try:
-        session.flush()
-    except IntegrityError:
-        # A concurrent upload of the same bytes won the race: report it as a duplicate.
+        session.add(version)
+        try:
+            # The INSERT takes SQLite's single write lock, so everything up to commit is
+            # serialised against other uploads.
+            session.flush()
+        except IntegrityError:
+            session.rollback()
+            existing = _existing_version(session, sha256)
+            if existing is None:
+                # Lost a race for the next version number of the same document.
+                raise AppError(
+                    "conflict", "Another version was added at the same time; retry.", 409
+                ) from None
+            if document_id is not None:
+                raise _identical_version(existing) from None
+            return _duplicate_result(session, existing)
+        if store.put(temp_path, sha256):
+            created_object = store.path_for(version.storage_key)
+        run = _queue_run(session, settings, version)
+        session.commit()
+    except BaseException:
+        # Still holding the write lock: no other upload can have referenced this object yet.
+        if created_object is not None:
+            created_object.unlink(missing_ok=True)
         session.rollback()
-        existing = _existing_version(session, sha256)
-        if existing is None:
-            raise
-        return _duplicate_result(session, existing)
-    run = _queue_run(session, settings, version)
-    session.commit()
+        raise
+    finally:
+        temp_path.unlink(missing_ok=True)
     return UploadResult(
         duplicate=False,
         document=get_document(session, target.id),

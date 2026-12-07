@@ -33,3 +33,30 @@ The single source of truth is `backend/app/config.py` (`Limits`). Any limit can 
 | **Total** | **≈ 8 GB**, leaving about half of the 16 GB for the OS, browser and IDE |
 
 These are design estimates. Measured peak RSS is reported in the Milestone 4 evaluation (NFR-3).
+
+## Upload disk usage and cleanup (PR 2.1)
+
+Each upload passes through two temporary copies before it is stored (accepted for M2; no custom multipart parser):
+
+1. **Starlette spool.** The multipart file part goes to a `SpooledTemporaryFile`: in memory up to 1 MiB, then in the **system** temp dir. On macOS and Linux this file is unlinked as soon as it is created, so it never appears in a directory listing. The OS frees its space when the descriptor closes, including when the process is killed. It is bounded by the request body cap: `max_upload_bytes` + 64 KiB.
+2. **App staging copy.** `var/tmp/<32 hex>.part`, mode 0600, created with `O_EXCL | O_NOFOLLOW`. It holds at most `max_upload_bytes`. It is moved atomically into `var/storage/objects/` or deleted.
+
+**Peak transient disk use** is about 2 × 25 MiB ≈ 50 MiB per in-flight upload, plus the stored object once it is accepted. For N concurrent uploads it is about N × 50 MiB. The app does not cap the number of concurrent uploads: Uvicorn's default is unlimited, and FastAPI's thread pool (40 threads) only bounds the staging step. That is acceptable for the single-user, localhost-only model, but it is a known limitation; see the M2 handover.
+
+| Event | Spool (system tmp) | `var/tmp/*.part` | Stored object | DB rows |
+|---|---|---|---|---|
+| Rejected file (type, size, archive, image) | freed at request end | deleted in `finally` | none | none |
+| Body over cap mid-stream | freed (unlinked file) | never created | none | none |
+| Client disconnect mid-upload | freed | never created (the handler does not run) | none | none |
+| Failure after the object was stored | freed | deleted | deleted if this request created it, while the DB write lock is still held | rolled back |
+| Process killed or crashed | freed by the OS | removed by the startup sweep | may remain unreferenced (see below) | uncommitted, so absent |
+
+**Startup sweep scope.** It removes only entries named `^[0-9a-f]{32}\.part$` directly inside `var/tmp`. It skips directories (for example future `job-*` scratch dirs) and unlinks a symlink itself, never its target. It does not recurse and never leaves `var/tmp`. Run only one app instance per data dir: the sweep assumes it owns `var/tmp`.
+
+**Known limitation:** a hard kill between the object move and the DB commit can leave one unreferenced object. A later upload of the same bytes reuses it. There is no orphan-object garbage collector in M2.
+
+## DOCX container limits
+
+Before `zipfile` parses the archive, the end-of-central-directory record must show ≤ `docx_max_zip_entries` entries, a central directory ≤ 1 MiB, and no ZIP64. After parsing, the entry count is checked again, along with per-entry compression ratio, total uncompressed size and duplicate entry names. Every entry is then probed for a nested ZIP signature.
+
+**Unsupported: DOCX files with embedded ZIP-based objects.** Embedded spreadsheets (`word/embeddings/*.xlsx`), other embedded Office documents, and any other ZIP-based attachment are rejected with `archive_limits_exceeded` (`limit: nested_archive`). This is deliberate (SECURITY T4) and is not weakened. Remove the embedded object or save as PDF before uploading.

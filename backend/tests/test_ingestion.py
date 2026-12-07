@@ -264,7 +264,7 @@ def test_startup_sweeps_stale_temp_files(migrated: Settings) -> None:
 
     tmp = migrated.data_dir / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
-    (tmp / "dead.part").write_bytes(b"partial")
+    (tmp / f"{'d' * 32}.part").write_bytes(b"partial")
     with TestClient(create_app(migrated)):
         assert list(tmp.iterdir()) == []
 

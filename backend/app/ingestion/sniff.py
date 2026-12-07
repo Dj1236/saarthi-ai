@@ -21,6 +21,13 @@ PDF_MAGIC = b"%PDF-"
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 JPEG_MAGIC = b"\xff\xd8\xff"
 ZIP_MAGIC = b"PK\x03\x04"
+# Local header, empty-archive EOCD, spanned-archive marker: any of these starts a nested ZIP.
+ZIP_SIGNATURES = (ZIP_MAGIC, b"PK\x05\x06", b"PK\x07\x08")
+EOCD_SIG = b"PK\x05\x06"
+EOCD_LEN = 22
+ZIP64_LOCATOR_SIG = b"PK\x06\x07"
+# Real DOCX central directories are a few KiB; this bounds zipfile's parse cost.
+MAX_CENTRAL_DIRECTORY_BYTES = 1024 * 1024
 
 DOCX_MAIN = b"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
 DOCM_MAIN = b"application/vnd.ms-word.document.macroEnabled.main+xml"
@@ -53,18 +60,44 @@ def _unsupported(reason: str) -> AppError:
     return AppError("unsupported_file_type", "File type is not supported.", 415, {"reason": reason})
 
 
+def _too_complex(limit: str) -> AppError:
+    return AppError(
+        "archive_limits_exceeded", "Document archive is too complex.", 422, {"limit": limit}
+    )
+
+
+def _precheck_central_directory(path: Path, limits: Limits) -> None:
+    """Bound the work zipfile does before our own checks run.
+
+    zipfile parses the whole central directory on open, so the entry limit must be read
+    from the end record first. Mirrors zipfile's own end-record search.
+    """
+    with path.open("rb") as f:
+        size = f.seek(0, 2)
+        f.seek(max(0, size - EOCD_LEN - 0xFFFF))
+        tail = f.read()
+    at = len(tail) - EOCD_LEN if tail[-EOCD_LEN:].startswith(EOCD_SIG) else tail.rfind(EOCD_SIG)
+    if at < 0 or len(tail) - at < EOCD_LEN:
+        raise _unsupported("malformed_zip")
+    if at >= 20 and tail[at - 20 : at - 16] == ZIP64_LOCATOR_SIG:
+        raise _too_complex("zip64")
+    entries = int.from_bytes(tail[at + 10 : at + 12], "little")
+    cd_size = int.from_bytes(tail[at + 12 : at + 16], "little")
+    if entries > limits.docx_max_zip_entries:
+        raise _too_complex("entries")
+    if cd_size > MAX_CENTRAL_DIRECTORY_BYTES:
+        raise _too_complex("central_directory_size")
+
+
 def _check_docx(path: Path, limits: Limits) -> None:
     """Validate the ZIP container before any XML is parsed (zip bombs, macros)."""
+    _precheck_central_directory(path, limits)
     try:
         with zipfile.ZipFile(path) as zf:
             infos = zf.infolist()
+            # Re-checked after parsing: the end record's count is attacker-controlled.
             if len(infos) > limits.docx_max_zip_entries:
-                raise AppError(
-                    "archive_limits_exceeded",
-                    "Document archive is too complex.",
-                    422,
-                    {"limit": "entries"},
-                )
+                raise _too_complex("entries")
             total = 0
             for info in infos:
                 total += info.file_size
@@ -72,30 +105,18 @@ def _check_docx(path: Path, limits: Limits) -> None:
                     info.compress_size == 0
                     or info.file_size / info.compress_size > limits.docx_max_compression_ratio
                 ):
-                    raise AppError(
-                        "archive_limits_exceeded",
-                        "Document archive is too complex.",
-                        422,
-                        {"limit": "compression_ratio"},
-                    )
+                    raise _too_complex("compression_ratio")
             if total > limits.docx_max_uncompressed_bytes:
-                raise AppError(
-                    "archive_limits_exceeded",
-                    "Document archive is too complex.",
-                    422,
-                    {"limit": "uncompressed_size"},
-                )
+                raise _too_complex("uncompressed_size")
+            names = [info.filename.lower() for info in infos]
+            if len(set(names)) != len(names):
+                # Two parts with one name: a checker and a parser could read different ones.
+                raise _unsupported("duplicate_entries")
             for info in infos:
                 # Nested archives are refused outright: they could hide a second bomb layer.
                 with zf.open(info) as member:
-                    if member.read(len(ZIP_MAGIC)) == ZIP_MAGIC:
-                        raise AppError(
-                            "archive_limits_exceeded",
-                            "Document archive is too complex.",
-                            422,
-                            {"limit": "nested_archive"},
-                        )
-            names = {info.filename.lower() for info in infos}
+                    if member.read(len(ZIP_MAGIC)).startswith(ZIP_SIGNATURES):
+                        raise _too_complex("nested_archive")
             if any(n.endswith("vbaproject.bin") for n in names):
                 raise AppError(
                     "macro_enabled_document", "Macro-enabled documents are not accepted.", 415
@@ -122,7 +143,8 @@ def _check_image(path: Path, expected_format: str, limits: Limits) -> None:
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         try:
-            with Image.open(path) as img:
+            # formats=: only the sniffed plugin may parse it, never Pillow's full plugin list.
+            with Image.open(path, formats=[expected_format]) as img:
                 width, height, fmt = img.width, img.height, img.format
         except (Image.DecompressionBombError, Image.DecompressionBombWarning):
             raise AppError("image_too_large", "Image dimensions exceed the limit.", 422) from None
@@ -139,8 +161,7 @@ def _check_image(path: Path, expected_format: str, limits: Limits) -> None:
         )
 
 
-def _is_text(path: Path) -> bool:
-    data = path.read_bytes()
+def _is_text(data: bytes) -> bool:
     if data.startswith(UTF16_BOMS):
         try:
             text = data.decode("utf-16")
@@ -178,13 +199,13 @@ def sniff(path: Path, extension: str, limits: Limits) -> FileKind:
             raise AppError("extension_mismatch", "File content does not match its extension.", 415)
         _check_docx(path, limits)
         kind = DOCX
-    elif _is_text(path):
+    elif _is_text(data := path.read_bytes()):
         if extension != "txt":
             raise _unsupported("text_content_with_binary_extension")
         return TXT
     else:
         # NUL bytes mean binary content, not a mis-encoded text file (AC-2.1.2).
-        if extension == "txt" and b"\x00" not in path.read_bytes():
+        if extension == "txt" and b"\x00" not in data:
             raise AppError("invalid_encoding", "Text files must be UTF-8 or UTF-16 with BOM.", 422)
         raise _unsupported("unrecognised_content")
 

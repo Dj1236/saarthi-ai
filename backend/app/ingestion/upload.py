@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import unicodedata
 import uuid
 from pathlib import Path
@@ -38,9 +39,11 @@ def stage_upload(source: BinaryIO, tmp_dir: Path, max_bytes: int) -> tuple[Path,
     path = tmp_dir / f"{uuid.uuid4().hex}.part"
     digest = hashlib.sha256()
     size = 0
+    # O_EXCL + O_NOFOLLOW: never reuse or follow anything already at this path. Opened
+    # before the try so a failure here never unlinks a file this call did not create.
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
     try:
-        with path.open("xb") as out:
-            path.chmod(0o600)
+        with os.fdopen(fd, "wb") as out:
             while chunk := source.read(CHUNK):
                 size += len(chunk)
                 if size > max_bytes:
