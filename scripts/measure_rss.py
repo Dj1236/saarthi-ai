@@ -146,7 +146,7 @@ def inputs(limits: Limits) -> list[tuple[str, str, str, bytes]]:
             "application/pdf",
             (DATA / "hi-letter.scan-degraded.pdf").read_bytes(),
         ),
-        ("pdf-scan-a4-300dpi-10-pages", "pdf", "application/pdf", _a4_scan_pdf(10)),
+        ("pdf-scan-a4-300dpi-50-pages", "pdf", "application/pdf", _a4_scan_pdf(50)),
         ("png-gu", "png", "image/png", (DATA / "gu-form.png").read_bytes()),
         ("jpeg-en+hi", "jpg", "image/jpeg", (DATA / "en-hi-invoice.jpg").read_bytes()),
         ("png-40mp-limit", "png", "image/png", _large_png(limits)),
