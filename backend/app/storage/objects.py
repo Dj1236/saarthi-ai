@@ -11,13 +11,16 @@ from pathlib import Path
 
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 _TEMP_NAME = re.compile(r"[0-9a-f]{32}\.part")
+_RUN_ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+_PREVIEW = re.compile(r"page-[1-9][0-9]{0,5}\.png")
 
 
 class ObjectStore:
     def __init__(self, data_dir: Path) -> None:
         self.objects = data_dir / "storage" / "objects"
         self.tmp = data_dir / "tmp"
-        for d in (self.objects, self.tmp):
+        self.derived = data_dir / "storage" / "derived"
+        for d in (self.objects, self.tmp, self.derived):
             d.mkdir(mode=0o700, parents=True, exist_ok=True)
 
     @staticmethod
@@ -45,6 +48,15 @@ class ObjectStore:
         os.replace(temp_path, target)
         target.chmod(0o600)
         return True
+
+    def derived_dir(self, run_id: str) -> Path:
+        """Per-run derived files (page previews, D5). Run IDs are UUIDs, validated here."""
+        if not _RUN_ID.fullmatch(run_id):
+            raise ValueError("invalid run id")
+        return self.derived / run_id
+
+    def preview_path(self, run_id: str, page_number: int) -> Path:
+        return self.derived_dir(run_id) / f"page-{int(page_number)}.png"
 
     def sweep_tmp(self) -> int:
         """Remove upload leftovers (e.g. from a killed process). Returns files removed.
