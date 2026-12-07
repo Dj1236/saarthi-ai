@@ -206,6 +206,7 @@ def test_failure_does_not_delete_an_object_it_did_not_create(
     assert len(stored_objects(cfg)) == 1
 
 
+@pytest.mark.leaves_tmp
 def test_restart_sweep_touches_only_app_temp_files(migrated: Settings, tmp_path: Path) -> None:
     from app.main import create_app
 

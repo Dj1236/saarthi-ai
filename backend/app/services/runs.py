@@ -84,7 +84,6 @@ def reprocess(session: Session, settings: Settings, version_id: str) -> RunOut:
     """Queue a new run for a version. Earlier runs are never modified (AC-2.2.7)."""
     if session.get(DocumentVersion, version_id) is None:
         raise AppError("not_found", "Version not found.", 404)
-    check_queue_capacity(session, settings)
     latest = session.scalar(
         select(func.max(ProcessingRun.run_number)).where(
             ProcessingRun.document_version_id == version_id
@@ -99,7 +98,12 @@ def reprocess(session: Session, settings: Settings, version_id: str) -> RunOut:
     )
     session.add(run)
     try:
+        session.flush()  # takes the write lock, so the capacity check below is race-free
+        check_queue_capacity(session, settings, including_new=1)
         session.commit()
+    except AppError:
+        session.rollback()
+        raise
     except IntegrityError:
         session.rollback()
         raise AppError("conflict", "Another run was queued at the same time; retry.", 409) from None

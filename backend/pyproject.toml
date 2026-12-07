@@ -53,6 +53,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers --strict-config"
 filterwarnings = ["error"]
+markers = ["leaves_tmp: the test plants files in var/tmp on purpose (skips the cleanup check)"]
 
 [tool.coverage.run]
 source = ["app"]

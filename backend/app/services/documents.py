@@ -122,11 +122,13 @@ def _queue_run(session: Session, settings: Settings, version: DocumentVersion) -
     return run
 
 
-def check_queue_capacity(session: Session, settings: Settings) -> None:
+def check_queue_capacity(session: Session, settings: Settings, *, including_new: int = 0) -> None:
+    """Call while holding the DB write lock (after an INSERT), or concurrent requests can
+    all pass. ``including_new``: runs this transaction has already added to the count."""
     pending = session.scalar(
         select(func.count()).select_from(ProcessingRun).where(ProcessingRun.status.not_in(TERMINAL))
     )
-    if (pending or 0) >= settings.limits.max_queued_jobs:
+    if (pending or 0) - including_new >= settings.limits.max_queued_jobs:
         raise AppError("queue_full", "Processing queue is full; try again later.", 503)
 
 
@@ -187,7 +189,6 @@ def ingest(
             if target is not None:
                 raise _identical_version(existing)
             return _duplicate_result(session, existing)
-        check_queue_capacity(session, settings)
         if target is None:
             target = Document(display_name=display_name)
             session.add(target)
@@ -219,6 +220,9 @@ def ingest(
             if document_id is not None:
                 raise _identical_version(existing) from None
             return _duplicate_result(session, existing)
+        # Checked under the write lock taken by the INSERT above, so concurrent uploads
+        # cannot all see the same count and overshoot the cap (found by the PR 2.7 soak).
+        check_queue_capacity(session, settings)
         if store.put(temp_path, sha256):
             created_object = store.path_for(version.storage_key)
         run = _queue_run(session, settings, version)
