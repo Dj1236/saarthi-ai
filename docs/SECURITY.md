@@ -26,7 +26,7 @@ Status: **DRAFT — awaiting review**.
 | T13 | PII disclosure | Logs never contain document text, field values or entity values (logging filter + test); sensitive entities masked in the API unless `reveal=true`; `var/` gitignored; fixtures are synthetic | Log-capture test after processing a PII fixture |
 | T14 | Unsafe error messages | Error envelope with safe messages; stack traces only in server logs with the request ID; 500 returns `internal_error` + request ID | Forced exception test |
 | T15 | Secret leakage | No secrets needed in V1; `.env` gitignored; CI has no secrets | Optional gitleaks check in CI |
-| T16 | Resource exhaustion through many uploads | Worker concurrency bound; queue depth visible on `/api/stats`; per-run timeout. Rate limiting is unnecessary on localhost, which is documented | — |
+| T16 | Resource exhaustion through many uploads | At most `max_concurrent_uploads` (4) uploads in flight, enforced before the body is read (429 `too_many_uploads`); queue cap `max_queued_jobs` (503 `queue_full`); worker concurrency bound; per-run timeout; orphaned objects reclaimed at startup. Rate limiting is unnecessary on localhost, which is documented | — |
 | T17 | Dependency vulnerabilities | Lockfiles; `pip-audit` and `npm audit --audit-level=high` in CI | CI |
 | T18 | Stored file served back as active content | Download endpoint uses `attachment` + `nosniff` + the sniffed MIME; page images are re-rendered PNGs, never the original bytes | Header assertions |
 | T19 | DNS rebinding: a malicious web page rebinds its domain to 127.0.0.1 and talks to the unauthenticated API as same-origin | The request middleware allows only `127.0.0.1`/`localhost` Host headers (configurable `allowed_hosts`) | Foreign `Host` → 400 `invalid_host` |

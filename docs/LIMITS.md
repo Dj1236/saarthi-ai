@@ -41,7 +41,14 @@ Each upload passes through two temporary copies before it is stored (accepted fo
 1. **Starlette spool.** The multipart file part goes to a `SpooledTemporaryFile`: in memory up to 1 MiB, then in the **system** temp dir. On macOS and Linux this file is unlinked as soon as it is created, so it never appears in a directory listing. The OS frees its space when the descriptor closes, including when the process is killed. It is bounded by the request body cap: `max_upload_bytes` + 64 KiB.
 2. **App staging copy.** `var/tmp/<32 hex>.part`, mode 0600, created with `O_EXCL | O_NOFOLLOW`. It holds at most `max_upload_bytes`. It is moved atomically into `var/storage/objects/` or deleted.
 
-**Peak transient disk use** is about 2 × 25 MiB ≈ 50 MiB per in-flight upload, plus the stored object once it is accepted. For N concurrent uploads it is about N × 50 MiB. The app does not cap the number of concurrent uploads: Uvicorn's default is unlimited, and FastAPI's thread pool (40 threads) only bounds the staging step. That is acceptable for the single-user, localhost-only model, but it is a known limitation; see the M2 handover.
+**Peak transient disk use** is about 2 × 25 MiB ≈ 50 MiB per in-flight upload, plus the stored object once it is accepted.
+
+**Simultaneous-upload cap (PR 2.7):**
+- `max_concurrent_uploads` defaults to 4, and must be between 1 and 64.
+- The request middleware checks it **before the body is read**. An extra upload gets `429 too_many_uploads` and uses no disk.
+- So the peak transient upload disk use is about 4 × 50 MiB = **200 MiB**.
+- The slot is released in a `finally` block: on success, error, body over the cap, client disconnect and cancellation (all tested).
+- The cap covers `POST /api/documents` and `POST /api/documents/{id}/versions`.
 
 | Event | Spool (system tmp) | `var/tmp/*.part` | Stored object | DB rows |
 |---|---|---|---|---|
@@ -53,7 +60,11 @@ Each upload passes through two temporary copies before it is stored (accepted fo
 
 **Startup sweep scope.** It removes only entries named `^[0-9a-f]{32}\.part$` directly inside `var/tmp`. It skips directories (for example future `job-*` scratch dirs) and unlinks a symlink itself, never its target. It does not recurse and never leaves `var/tmp`. Run only one app instance per data dir: the sweep assumes it owns `var/tmp`.
 
-**Known limitation:** a hard kill between the object move and the DB commit can leave one unreferenced object. A later upload of the same bytes reuses it. There is no orphan-object garbage collector in M2.
+**Orphaned objects (PR 2.7):** a hard kill between the object move and the DB commit can leave an object that no row references. They are cleaned up at every startup:
+- **Which files:** objects that no `document_versions.storage_key` references and that are older than `orphan_grace_seconds` (default 3600, minimum 60) are deleted.
+- **Lock:** the check runs while holding SQLite's write lock. Uploads hold that lock from their INSERT, through the object move, until commit, so an in-flight upload's object is never mistaken for an orphan (tested with an upload paused between the move and the commit).
+- **What it never touches:** only `objects/<2 hex>/<64 hex>` regular files are candidates. Symlinks (to objects or shard dirs), other names and directories are skipped and never followed. `var/tmp` is not touched.
+- **Failures:** a failure is logged as `orphan_reconcile_failed` and never blocks startup. Per-file errors are counted.
 
 ## DOCX container limits
 
@@ -82,7 +93,7 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 - PDFs that need a user password → `encrypted_pdf`. PDFs encrypted with an **empty** user password (owner restrictions only) open normally and carry the run warning `pdf_encrypted_empty_user_password`.
 - Pages are processed one at a time and closed (`page.close()`) to bound memory.
 - Previews (D5) are rendered at 100 DPI in the child and scaled down so they never exceed `max_image_pixels` or `max_image_side_px`; scaling adds a `preview_downscaled` page warning. They are stored under `var/storage/derived/<run id>/page-<n>.png`. The parent adopts only `page-<n>.png` regular files.
-- OCR routing: a page with fewer than 20 native characters **and** an image, or a native-text quality below 0.8, is marked `needs_ocr`. Quality is the share of characters that are not `(cid:N)`, private-use or U+FFFD. Native text is always kept.
+- OCR routing: a page with fewer than 20 native characters **and** an image, or a native-text quality below 0.8, is marked `needs_ocr`. Quality is the share of characters that are not `(cid:N)`, private-use, U+FFFD or control characters. Any control character (for example U+0000 from unmapped glyphs) routes the page to OCR on its own; see docs/evaluation, finding 1. Native text is always kept.
 
 ## OCR (PR 2.5)
 
