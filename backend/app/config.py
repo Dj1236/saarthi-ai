@@ -37,6 +37,8 @@ class Limits(BaseModel):
 
     # Ingestion
     max_upload_bytes: int = Field(default=25 * MIB, gt=0)
+    # Bounds transient upload disk use to about this many x 2 x max_upload_bytes (LIMITS.md).
+    max_concurrent_uploads: int = Field(default=4, gt=0, le=64)
     max_pdf_pages: int = Field(default=300, gt=0)
     max_image_pixels: int = Field(default=40_000_000, gt=0)
     max_image_side_px: int = Field(default=10_000, gt=0)
@@ -59,6 +61,8 @@ class Limits(BaseModel):
     job_timeout_per_ocr_page_seconds: int = Field(default=15, gt=0)
     job_timeout_max_seconds: int = Field(default=1_800, gt=0)
     job_max_attempts: int = Field(default=2, ge=1, le=5)
+    # Stored objects no DB row references, older than this, are removed at startup.
+    orphan_grace_seconds: int = Field(default=3600, ge=60)
     child_memory_limit_bytes: int = Field(default=2 * 1024 * MIB, gt=0)
 
     # Extraction schemas

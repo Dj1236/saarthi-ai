@@ -98,6 +98,15 @@ def run_sample(truth: dict[str, Any], variant: str, languages: tuple[str, ...]) 
     )
     char_e, char_n = char_errors(prediction, reference)
     word_e, word_n = word_errors(prediction, reference)
+    extra: dict[str, Any] = {}
+    if variant == "native_pdf" and page.ocr_status == "done":
+        # The page was routed to OCR as well: measure the OCR text the app also stores.
+        ocr_text = "\n".join(
+            b.original_text for b in page.blocks if b.extraction_method == "ocr_tesseract"
+        )
+        ocr_e, _ = char_errors(ocr_text, reference)
+        ocr_we, _ = word_errors(ocr_text, reference)
+        extra = {"routed_ocr_char_edits": ocr_e, "routed_ocr_word_edits": ocr_we}
     return {
         **row,
         "error": None,
@@ -113,6 +122,7 @@ def run_sample(truth: dict[str, Any], variant: str, languages: tuple[str, ...]) 
         "cer": rate(char_e, char_n),
         "wer": rate(word_e, word_n),
         "prediction": prediction,
+        **extra,
     }
 
 
@@ -126,6 +136,9 @@ def aggregate(samples: list[dict[str, Any]]) -> list[dict[str, Any]]:
         ok = [r for r in rows if r["error"] is None]
         chars = sum(r["ref_chars"] for r in ok)
         words = sum(r["ref_words"] for r in ok)
+        routed = [r for r in ok if "routed_ocr_char_edits" in r]
+        routed_chars = sum(r["ref_chars"] for r in routed)
+        routed_words = sum(r["ref_words"] for r in routed)
         out.append(
             {
                 "language": language,
@@ -136,6 +149,16 @@ def aggregate(samples: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "cer": round(sum(r["char_edits"] for r in ok) / chars, 4) if chars else None,
                 "wer": round(sum(r["word_edits"] for r in ok) / words, 4) if words else None,
                 "routed_to_ocr": sum(1 for r in ok if r["needs_ocr"]),
+                "routed_ocr_cer": round(
+                    sum(r["routed_ocr_char_edits"] for r in routed) / routed_chars, 4
+                )
+                if routed_chars
+                else None,
+                "routed_ocr_wer": round(
+                    sum(r["routed_ocr_word_edits"] for r in routed) / routed_words, 4
+                )
+                if routed_words
+                else None,
                 "median_seconds": round(statistics.median(r["seconds"] for r in rows), 3),
                 "max_seconds": round(max(r["seconds"] for r in rows), 3),
             }
@@ -169,6 +192,25 @@ def render_summary(results: dict[str, Any]) -> str:
             f"| {_pct(a['cer'])} | {_pct(a['wer'])} | {a['routed_to_ocr']} "
             f"| {a['median_seconds']:.2f} | {a['max_seconds']:.2f} |"
         )
+    routed = [
+        a
+        for a in results["aggregates"]
+        if a["variant"] == "native_pdf" and a.get("routed_ocr_cer") is not None
+    ]
+    if routed:
+        lines += [
+            "",
+            "Native PDFs whose pages were routed to OCR: the OCR text stored next to the "
+            "native text (combined OCR languages).",
+            "",
+            "| Language | Routed / n | Native CER | OCR CER | Native WER | OCR WER |",
+            "|---|---|---|---|---|---|",
+        ]
+        lines += [
+            f"| {a['language']} | {a['routed_to_ocr']}/{a['n']} | {_pct(a['cer'])} "
+            f"| {_pct(a['routed_ocr_cer'])} | {_pct(a['wer'])} | {_pct(a['routed_ocr_wer'])} |"
+            for a in routed
+        ]
     return "\n".join(lines) + "\n"
 
 

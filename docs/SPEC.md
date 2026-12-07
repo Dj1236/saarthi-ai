@@ -276,7 +276,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
 
 ## 7. Error codes (stable contract)
 
-- **Upload:** `file_too_large`, `empty_file`, `unsupported_file_type`, `extension_mismatch`, `invalid_encoding`, `macro_enabled_document`, `archive_limits_exceeded`, `image_too_large`, `malformed_image` (the image header cannot be read).
+- **Upload:** `file_too_large`, `empty_file`, `unsupported_file_type`, `extension_mismatch`, `invalid_encoding`, `macro_enabled_document`, `archive_limits_exceeded`, `image_too_large`, `malformed_image` (the image header cannot be read), `too_many_uploads` (429: `max_concurrent_uploads` uploads already in progress).
 - **Processing:**
   - PDF: `encrypted_pdf`, `malformed_pdf`, `too_many_pages`.
   - DOCX and images: `malformed_docx`, `malformed_image`, `image_too_large` (checked again when pixels are decoded).

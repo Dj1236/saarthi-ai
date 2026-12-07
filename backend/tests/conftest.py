@@ -7,18 +7,21 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.config import Settings
+from app.config import Limits, Settings
 from app.db import migrate
 from app.db.session import database_url, make_engine
 from app.main import create_app
 
 
 @pytest.fixture
-def settings(tmp_path: Path) -> Settings:
+def settings(tmp_path: Path, request: pytest.FixtureRequest) -> Settings:
+    """Indirect parametrisation passes Limits overrides: ``{"max_concurrent_uploads": 8}``."""
+    overrides = getattr(request, "param", None)
     return Settings(  # type: ignore[call-arg]
         data_dir=tmp_path / "var",
         allowed_hosts=["127.0.0.1", "localhost", "testserver"],
         worker_enabled=False,  # worker tests opt in (tests/test_worker.py)
+        limits=Limits(**overrides) if overrides else Limits(),
         _env_file=None,
     )
 

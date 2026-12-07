@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import threading
 import time
 import uuid
 
@@ -32,6 +33,8 @@ _DOCS_CSP = (
 
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+# Upload endpoints: new document, and new version of a document.
+_UPLOAD_PATH = re.compile(r"/api/documents(/[^/]+/versions)?/?")
 
 
 class BodyTooLargeError(StarletteHTTPException):
@@ -47,11 +50,29 @@ class RequestContextMiddleware:
         allowed_hosts: list[str],
         max_body_bytes: int,
         allowed_origins: list[str] | None = None,
+        max_concurrent_uploads: int | None = None,
     ) -> None:
         self.app = app
         self.allowed_hosts = frozenset(allowed_hosts)
         self.max_body_bytes = max_body_bytes
         self.allowed_origins = frozenset(allowed_origins or ())
+        self.max_concurrent_uploads = max_concurrent_uploads
+        self.active_uploads = 0
+        self._uploads_lock = threading.Lock()
+
+    def _acquire_upload(self) -> bool:
+        with self._uploads_lock:
+            if (
+                self.max_concurrent_uploads is not None
+                and self.active_uploads >= self.max_concurrent_uploads
+            ):
+                return False
+            self.active_uploads += 1
+            return True
+
+    def _release_upload(self) -> None:
+        with self._uploads_lock:
+            self.active_uploads -= 1
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -127,8 +148,21 @@ class RequestContextMiddleware:
                 and origin.decode("latin-1") not in self.allowed_origins | {f"http://{host_header}"}
             ):
                 await send_error(403, "forbidden_origin", "Cross-origin request not allowed.")
+            elif (
+                # Simultaneous-upload cap (T16): taken before the body is read, so each
+                # admitted upload is bounded by the body cap and rejected ones use no disk.
+                is_upload := scope["method"] == "POST" and bool(_UPLOAD_PATH.fullmatch(path))
+            ) and not self._acquire_upload():
+                await send_error(
+                    429, "too_many_uploads", "Too many uploads in progress; try again shortly."
+                )
             else:
-                await self.app(scope, receive_limited, send_wrapper)
+                try:
+                    await self.app(scope, receive_limited, send_wrapper)
+                finally:
+                    # Runs on success, error, client disconnect and task cancellation.
+                    if is_upload:
+                        self._release_upload()
         except BodyTooLargeError:
             if not started:
                 await send_error(413, "file_too_large", "Request body exceeds the size limit.")
