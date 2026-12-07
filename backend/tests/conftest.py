@@ -45,3 +45,17 @@ def session(migrated: Settings) -> Iterator[Session]:
     with sessionmaker(engine, expire_on_commit=False)() as s:
         yield s
     engine.dispose()
+
+
+@pytest.fixture(autouse=True)
+def _temp_dir_left_clean(request: pytest.FixtureRequest) -> Iterator[None]:
+    """PR 2.7: after every test that used an app data dir, ``var/tmp`` must be empty
+    (upload staging files and job scratch dirs are always cleaned up). Tests that plant
+    temp files on purpose opt out with ``@pytest.mark.leaves_tmp``."""
+    if "settings" not in request.fixturenames or request.node.get_closest_marker("leaves_tmp"):
+        yield
+        return
+    tmp = request.getfixturevalue("settings").data_dir / "tmp"  # captured before teardown
+    yield
+    if tmp.is_dir():
+        assert sorted(p.name for p in tmp.iterdir()) == [], "temp files left in var/tmp"

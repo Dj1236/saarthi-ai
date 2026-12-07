@@ -115,6 +115,7 @@ def test_symlinks_and_foreign_entries_are_never_followed_or_deleted(
     assert (store.objects / "cc" / ("c" * 64)).is_symlink()
 
 
+@pytest.mark.leaves_tmp
 def test_active_upload_temp_files_are_untouched(
     migrated: Settings, sessions: sessionmaker[Session]
 ) -> None:
@@ -393,3 +394,37 @@ def test_upload_cap_end_to_end(
     assert first["version"]["sha256"]
     assert upload(client, b"third")["duplicate"] is False  # slot released
     assert list((migrated.data_dir / "tmp").iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "settings", [{"max_queued_jobs": 7, "max_concurrent_uploads": 8}], indirect=True
+)
+def test_queue_cap_holds_under_concurrent_reprocess(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Found by the soak: the capacity check must run under the write lock. Six different
+    versions, so the per-version run-number constraint cannot mask the race; a short
+    pause after the check widens the race window so a regression shows up reliably."""
+    from app.services import runs as runs_svc
+
+    real_check = runs_svc.check_queue_capacity
+
+    def slow_check(*args: Any, **kwargs: Any) -> None:
+        real_check(*args, **kwargs)
+        time.sleep(0.1)
+
+    monkeypatch.setattr(runs_svc, "check_queue_capacity", slow_check)
+    versions = [upload(client, f"doc {i}".encode())["version"]["id"] for i in range(6)]
+    barrier = threading.Barrier(6)  # 6 pending, cap 7: exactly one reprocess fits
+    codes: list[int] = []
+
+    def go(version_id: str) -> None:
+        barrier.wait()
+        codes.append(client.post(f"/api/versions/{version_id}/runs").status_code)
+
+    threads = [threading.Thread(target=go, args=(v,)) for v in versions]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert sorted(codes) == [202] + [503] * 5
