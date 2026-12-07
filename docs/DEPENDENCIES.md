@@ -7,9 +7,9 @@ no licence metadata are rejected by `scripts/licenses.py --check` in CI. Dual-li
 packages pass if any option is acceptable. Non-package assets (OCR engine, trained
 data, local models, browsers) are covered in [THIRD-PARTY-ASSETS.md](THIRD-PARTY-ASSETS.md).
 
-## Python (backend): runtime (22 packages)
+## Python (backend): runtime (24 packages)
 
-Licences: Apache-2.0: 2, BSD-3-Clause: 6, MIT: 12, MIT-CMU: 1, PSF-2.0: 1
+Licences: Apache-2.0: 2, BSD-3-Clause: 7, MIT: 13, MIT-CMU: 1, PSF-2.0: 1
 
 | Package | Version | Licence |
 |---|---|---|
@@ -21,6 +21,7 @@ Licences: Apache-2.0: 2, BSD-3-Clause: 6, MIT: 12, MIT-CMU: 1, PSF-2.0: 1
 | fastapi | 0.165.2 | MIT |
 | h11 | 0.16.0 | MIT |
 | idna | 3.21 | BSD-3-Clause |
+| lxml | 6.2.1 | BSD-3-Clause |
 | mako | 1.4.3 | MIT |
 | markupsafe | 3.0.4 | BSD-3-Clause |
 | opentelemetry-api | 1.46.1 | Apache-2.0 |
@@ -28,6 +29,7 @@ Licences: Apache-2.0: 2, BSD-3-Clause: 6, MIT: 12, MIT-CMU: 1, PSF-2.0: 1
 | pydantic | 2.14.4 | MIT |
 | pydantic-core | 2.50.5 | MIT |
 | pydantic-settings | 2.16.4 | MIT |
+| python-docx | 1.2.0 | MIT |
 | python-dotenv | 1.2.4 | BSD-3-Clause |
 | python-multipart | 0.0.34 | Apache-2.0 |
 | sqlalchemy | 2.1.10 | MIT |

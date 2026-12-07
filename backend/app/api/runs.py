@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, status
+from fastapi import APIRouter, Depends, Path, Request, status
 from sqlalchemy.orm import Session
 
 from app.config import Settings
@@ -38,3 +38,15 @@ def reprocess(version_id: str, request: Request, session: SessionDep) -> svc.Run
 @router.get("/documents/{document_id}/runs")
 def list_runs(document_id: str, session: SessionDep) -> list[svc.RunOut]:
     return svc.list_runs(session, document_id)
+
+
+@router.get("/runs/{run_id}/pages")
+def list_pages(run_id: str, session: SessionDep) -> list[svc.PageOut]:
+    return svc.list_pages(session, run_id)
+
+
+@router.get("/runs/{run_id}/pages/{page_number}")
+def get_page(
+    run_id: str, page_number: Annotated[int, Path(ge=1)], session: SessionDep
+) -> svc.PageDetail:
+    return svc.get_page(session, run_id, page_number)

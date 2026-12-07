@@ -38,5 +38,13 @@ class PipelineError(Exception):
 
 
 def process(spec: JobSpec, report: Report) -> dict[str, Any]:
-    """Default pipeline. Parsers are registered in PR 2.3; until then nothing can parse."""
-    raise PipelineError("parser_unavailable")
+    """Default pipeline: pick the parser for the sniffed format and parse."""
+    from app.parsers.registry import parser_for  # child-only import
+
+    parser = parser_for(spec)
+    if parser is None:
+        raise PipelineError("parser_unavailable")
+    document = parser.parse(spec, report)
+    if document.char_count() > spec.limits.max_extracted_chars_per_document:
+        raise PipelineError("text_limit_exceeded")
+    return document.model_dump(mode="json")

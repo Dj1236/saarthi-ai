@@ -12,8 +12,9 @@ from sqlalchemy.orm import Session
 
 from app import __version__
 from app.config import Settings
-from app.db.models import Document, DocumentVersion, ProcessingRun
-from app.enums import RunStatus
+from app.db.models import Block, Document, DocumentVersion, Page, ProcessingRun
+from app.domain import ParsedDocument
+from app.enums import BlockSource, BlockType, OcrStatus, RunStatus, TextSource
 from app.errors import AppError
 from app.orchestration import queue
 from app.services.documents import check_queue_capacity
@@ -101,3 +102,133 @@ def reprocess(session: Session, settings: Settings, version_id: str) -> RunOut:
         session.rollback()
         raise AppError("conflict", "Another run was queued at the same time; retry.", 409) from None
     return _out(session, run)
+
+
+# --- Persistence (runs in the worker thread, inside the run's single transaction) --------
+
+NORMALIZER = "identity@m2"
+_OCR_PROBLEMS = {OcrStatus.UNAVAILABLE, OcrStatus.FAILED, OcrStatus.SKIPPED_LIMIT}
+
+
+def persist_result(
+    session: Session, run: ProcessingRun, result: dict[str, Any]
+) -> tuple[RunStatus, str | None]:
+    """Store pages and blocks and decide the final status. The caller commits once, so a
+    failure anywhere leaves no pages (AC-2.3.4). The child's output is validated again
+    here: the parent never trusts data that crossed the process boundary."""
+    doc = ParsedDocument.model_validate(result)
+    run.components = {
+        "parser": {"name": doc.parser, "version": doc.parser_version},
+        "normalizer": NORMALIZER,
+        "normalization_applied": False,  # D4: original text is stored unchanged
+    }
+    run.page_count = len(doc.pages)
+    run.warnings = [
+        *doc.warnings,
+        *([{"code": "metadata", **doc.metadata}] if doc.metadata else []),
+    ]
+    for parsed in doc.pages:
+        page = Page(
+            run_id=run.id,
+            page_number=parsed.page_number,
+            width=parsed.width,
+            height=parsed.height,
+            unit=parsed.unit,
+            text_source=parsed.text_source,
+            ocr_status=parsed.ocr_status,
+            native_text_quality=parsed.native_text_quality,
+            warnings=parsed.warnings,
+        )
+        session.add(page)
+        session.flush()
+        session.add_all(
+            Block(
+                page_id=page.id,
+                run_id=run.id,
+                sequence=i,
+                block_type=b.block_type,
+                original_text=b.original_text,
+                normalized_text=b.original_text,
+                bbox=b.bbox,
+                source_location=b.source_location,
+                extraction_method=b.extraction_method,
+                confidence=b.confidence,
+                table_data=b.table_data,
+            )
+            for i, b in enumerate(parsed.blocks)
+        )
+    session.flush()
+    has_text = any(p.blocks for p in doc.pages)
+    problems = [p.ocr_status for p in doc.pages if p.ocr_status in _OCR_PROBLEMS]
+    if problems and not has_text:
+        code = "ocr_unavailable" if OcrStatus.UNAVAILABLE in problems else "ocr_failed"
+        return RunStatus.FAILED, code
+    if problems:
+        return RunStatus.PARTIALLY_COMPLETED, None
+    return RunStatus.COMPLETED, None
+
+
+# --- Pages API ------------------------------------------------------------------------------
+
+
+class PageOut(BaseModel):
+    page_number: int
+    width: float | None
+    height: float | None
+    unit: str | None
+    text_source: TextSource
+    ocr_status: OcrStatus
+    native_text_quality: float | None
+    warnings: list[dict[str, Any]]
+    block_count: int
+
+
+class BlockOut(BaseModel):
+    id: str
+    sequence: int
+    block_type: BlockType
+    original_text: str
+    normalized_text: str
+    bbox: list[float] | None
+    source_location: dict[str, Any]
+    extraction_method: BlockSource
+    confidence: float | None
+    table_data: list[list[str | None]] | None
+    language: str | None
+    script: str | None
+
+
+class PageDetail(PageOut):
+    blocks: list[BlockOut]
+
+
+def _page_out(session: Session, page: Page) -> PageOut:
+    count = session.scalar(select(func.count()).select_from(Block).where(Block.page_id == page.id))
+    return PageOut(
+        **{k: getattr(page, k) for k in PageOut.model_fields if k != "block_count"},
+        block_count=count or 0,
+    )
+
+
+def list_pages(session: Session, run_id: str) -> list[PageOut]:
+    _get(session, run_id)
+    pages = session.scalars(
+        select(Page).where(Page.run_id == run_id).order_by(Page.page_number)
+    ).all()
+    return [_page_out(session, p) for p in pages]
+
+
+def get_page(session: Session, run_id: str, page_number: int) -> PageDetail:
+    _get(session, run_id)
+    page = session.scalars(
+        select(Page).where(Page.run_id == run_id, Page.page_number == page_number)
+    ).first()
+    if page is None:
+        raise AppError("not_found", "Page not found.", 404)
+    blocks = session.scalars(
+        select(Block).where(Block.page_id == page.id).order_by(Block.sequence)
+    ).all()
+    return PageDetail(
+        **_page_out(session, page).model_dump(),
+        blocks=[BlockOut.model_validate(b, from_attributes=True) for b in blocks],
+    )

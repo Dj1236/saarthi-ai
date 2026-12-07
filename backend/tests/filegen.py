@@ -82,3 +82,31 @@ def plain_zip() -> bytes:
 
 def polyglot_pdf_zip() -> bytes:
     return MINI_PDF + plain_zip()
+
+
+RELS = (
+    '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/'
+    'package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/'
+    'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'
+)
+RAW_CT = (
+    '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/'
+    'package/2006/content-types"><Default Extension="rels" ContentType="application/'
+    'vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" '
+    'ContentType="application/xml"/><Override PartName="/word/document.xml" '
+    f'ContentType="{DOCX_MAIN}"/></Types>'
+)
+
+
+def raw_docx(body_xml: str, prolog: str = "") -> bytes:
+    """A minimal package python-docx can open, with a hand-written body (may be invalid)."""
+    ns = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", RAW_CT)
+        zf.writestr("_rels/.rels", RELS)
+        zf.writestr(
+            "word/document.xml",
+            f'{prolog}<w:document xmlns:w="{ns}"><w:body>{body_xml}</w:body></w:document>',
+        )
+    return buf.getvalue()

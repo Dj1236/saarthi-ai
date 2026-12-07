@@ -32,6 +32,7 @@ from app.orchestration import queue
 from app.orchestration.states import TERMINAL, IllegalTransitionError, check_transition
 from app.orchestration.worker import Worker
 from app.services import documents as docs
+from tests import fake_pipelines
 
 FAKES = "tests.fake_pipelines"
 
@@ -454,11 +455,11 @@ def test_runs_not_claimed_when_worker_disabled(client: TestClient, session: Sess
 @pytest.mark.parametrize(
     ("pipeline", "expected"),
     [
-        (f"{FAKES}:ok", ("result", {})),
+        (f"{FAKES}:ok", ("result", fake_pipelines._doc())),
         (f"{FAKES}:deterministic", ("error", {"code": "encrypted_pdf"})),
         (f"{FAKES}:out_of_memory", ("error", {"code": "memory_limit_exceeded"})),
         (f"{FAKES}:raises", ("error", {"code": "parser_error", "exception": "ValueError"})),
-        ("app.pipeline:process", ("error", {"code": "parser_unavailable"})),
+        ("app.pipeline:process", ("error", {"code": "parser_unavailable"})),  # ".bin"
     ],
 )
 def test_child_reports_each_outcome(
@@ -474,8 +475,8 @@ def test_child_reports_each_outcome(
     spec = JobSpec(
         "r",
         tmp_path,
-        "txt",
-        "text/plain",
+        "bin",
+        "application/octet-stream",
         tmp_path,
         Limits(worker_concurrency=1, ocr_threads_per_job=1),
         ("eng",),
