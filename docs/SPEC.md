@@ -276,14 +276,14 @@ Normalisation and language stages enrich this into the persisted form. The secon
 
 ## 7. Error codes (stable contract)
 
-- **Upload:** `file_too_large`, `empty_file`, `unsupported_file_type`, `extension_mismatch`, `invalid_encoding`, `macro_enabled_document`, `archive_limits_exceeded`, `image_too_large`.
+- **Upload:** `file_too_large`, `empty_file`, `unsupported_file_type`, `extension_mismatch`, `invalid_encoding`, `macro_enabled_document`, `archive_limits_exceeded`, `image_too_large`, `malformed_image` (the image header cannot be read).
 - **Processing:**
   - PDF: `encrypted_pdf`, `malformed_pdf`, `too_many_pages`.
   - DOCX and images: `malformed_docx`, `malformed_image`.
   - OCR: `ocr_unavailable`, `ocr_failed`.
   - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`, `queue_full`.
 - **Extraction:** `invalid_schema`, `run_not_ready`, `provider_unavailable`, `provider_output_invalid`.
-- **Generic:** `not_found`, `invalid_host`, `validation_error`, `conflict`, `internal_error`.
+- **Generic:** `not_found`, `invalid_host`, `forbidden_origin`, `validation_error`, `conflict`, `internal_error`.
 
 ---
 

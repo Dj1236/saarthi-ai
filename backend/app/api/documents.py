@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, File, Query, Request, Response, UploadFile, status
+from fastapi.responses import FileResponse
+from sqlalchemy.orm import Session
+
+from app.config import Settings
+from app.db.session import get_session
+from app.enums import RunStatus
+from app.services import documents as svc
+
+router = APIRouter(prefix="/documents", tags=["documents"])
+SessionDep = Annotated[Session, Depends(get_session)]
+
+
+def _settings(request: Request) -> Settings:
+    settings: Settings = request.app.state.settings
+    return settings
+
+
+SettingsDep = Annotated[Settings, Depends(_settings)]
+
+
+@router.post(
+    "",
+    status_code=status.HTTP_201_CREATED,
+    responses={200: {"description": "Duplicate: identical bytes already stored"}},
+)
+def upload_document(
+    file: Annotated[UploadFile, File()],
+    response: Response,
+    session: SessionDep,
+    settings: SettingsDep,
+) -> svc.UploadResult:
+    result = svc.ingest(session, settings, file.file, file.filename, file.content_type)
+    if result.duplicate:
+        response.status_code = status.HTTP_200_OK
+    return result
+
+
+@router.get("")
+def list_documents(
+    session: SessionDep,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    type: Annotated[str | None, Query(pattern="^(pdf|docx|txt|png|jpg|jpeg)$")] = None,
+    status: RunStatus | None = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 25,
+    cursor: Annotated[str | None, Query(max_length=200)] = None,
+) -> svc.DocumentPage:
+    return svc.list_documents(
+        session, q=q, file_type=type, status=status, limit=limit, cursor=cursor
+    )
+
+
+@router.get("/{document_id}")
+def get_document(document_id: str, session: SessionDep) -> svc.DocumentOut:
+    return svc.get_document(session, document_id)
+
+
+@router.post("/{document_id}/versions", status_code=status.HTTP_201_CREATED)
+def upload_version(
+    document_id: str,
+    file: Annotated[UploadFile, File()],
+    session: SessionDep,
+    settings: SettingsDep,
+) -> svc.UploadResult:
+    return svc.ingest(
+        session, settings, file.file, file.filename, file.content_type, document_id=document_id
+    )
+
+
+@router.get("/{document_id}/file", response_class=FileResponse)
+def download_original(
+    document_id: str,
+    session: SessionDep,
+    settings: SettingsDep,
+    version: Annotated[int | None, Query(ge=1)] = None,
+) -> FileResponse:
+    path, found = svc.original_file(session, settings, document_id, version)
+    return FileResponse(
+        path,
+        media_type=found.detected_mime,
+        filename=found.original_filename,
+        content_disposition_type="attachment",
+    )

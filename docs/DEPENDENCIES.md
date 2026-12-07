@@ -7,9 +7,9 @@ no licence metadata are rejected by `scripts/licenses.py --check` in CI. Dual-li
 packages pass if any option is acceptable. Non-package assets (OCR engine, trained
 data, local models, browsers) are covered in [THIRD-PARTY-ASSETS.md](THIRD-PARTY-ASSETS.md).
 
-## Python (backend): runtime (20 packages)
+## Python (backend): runtime (22 packages)
 
-Licences: Apache-2.0: 1, BSD-3-Clause: 6, MIT: 12, PSF-2.0: 1
+Licences: Apache-2.0: 2, BSD-3-Clause: 6, MIT: 12, MIT-CMU: 1, PSF-2.0: 1
 
 | Package | Version | Licence |
 |---|---|---|
@@ -24,10 +24,12 @@ Licences: Apache-2.0: 1, BSD-3-Clause: 6, MIT: 12, PSF-2.0: 1
 | mako | 1.4.3 | MIT |
 | markupsafe | 3.0.4 | BSD-3-Clause |
 | opentelemetry-api | 1.46.1 | Apache-2.0 |
+| pillow | 13.0.0 | MIT-CMU |
 | pydantic | 2.14.4 | MIT |
 | pydantic-core | 2.50.5 | MIT |
 | pydantic-settings | 2.16.4 | MIT |
 | python-dotenv | 1.2.4 | BSD-3-Clause |
+| python-multipart | 0.0.34 | Apache-2.0 |
 | sqlalchemy | 2.1.10 | MIT |
 | starlette | 1.10.0 | BSD-3-Clause |
 | typing-extensions | 4.16.0 | PSF-2.0 |

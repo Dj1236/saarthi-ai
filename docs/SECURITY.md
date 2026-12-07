@@ -14,7 +14,7 @@ Status: **DRAFT — awaiting review**.
 | T1 | Path traversal through the filename | The filename is never used in a path. Storage key = sha256, and paths are built only from `[0-9a-f]`. The display name is stripped of path separators and control characters | `../../etc/passwd`, `..\\x.pdf`, NUL in the name |
 | T2 | MIME and extension spoofing | Content sniffing decides the type; the extension must match; the client MIME is ignored for decisions | PDF→`.png`, HTML→`.pdf`, EXE→`.txt`, polyglot PDF/ZIP |
 | T3 | Oversized upload / disk exhaustion | Streaming size cap (25 MB) aborts mid-stream; the temp file is deleted | 26 MB stream; truncated stream |
-| T4 | Decompression / zip bombs (DOCX) | Before python-docx opens the file, `zipfile` checks entry count, total uncompressed size, per-entry ratio and nested archives | Generated bomb fixture |
+| T4 | Decompression / zip bombs (DOCX) | Before `zipfile` parses the archive, the end record must show ≤ `docx_max_zip_entries` entries, a central directory ≤ 1 MiB and no ZIP64. Then `zipfile` checks entry count again, total uncompressed size, per-entry ratio, duplicate names and nested archives (any ZIP signature). DOCX files with embedded ZIP-based objects are unsupported (LIMITS.md) | Generated bomb, understated-count, ZIP64, nested, duplicate-name and encrypted-member fixtures |
 | T5 | Image bombs | Pillow `MAX_IMAGE_PIXELS` = 40 MP (DecompressionBombError becomes `image_too_large`); max side 10 000 px; checked before decode | 50 MP PNG, header-only huge dimensions |
 | T6 | Malformed or hostile PDF (parser crash, infinite loop, memory blow-up) | Parse runs in a child process with a timeout; page limit 300; on Linux, RLIMIT_AS caps child memory (macOS ignores it, which is documented); encrypted PDFs are rejected | Truncated PDF, encrypted PDF, 301-page PDF, fake hanging parser |
 | T7 | Macros and embedded content | `.docm` content types rejected; macro parts (`vbaProject.bin`) rejected; embedded objects are never extracted or executed; PDF JavaScript and attachments are ignored (text only) | `.docm` renamed `.docx`; DOCX with `vbaProject.bin` |
@@ -30,6 +30,7 @@ Status: **DRAFT — awaiting review**.
 | T17 | Dependency vulnerabilities | Lockfiles; `pip-audit` and `npm audit --audit-level=high` in CI | CI |
 | T18 | Stored file served back as active content | Download endpoint uses `attachment` + `nosniff` + the sniffed MIME; page images are re-rendered PNGs, never the original bytes | Header assertions |
 | T19 | DNS rebinding: a malicious web page rebinds its domain to 127.0.0.1 and talks to the unauthenticated API as same-origin | The request middleware allows only `127.0.0.1`/`localhost` Host headers (configurable `allowed_hosts`) | Foreign `Host` → 400 `invalid_host` |
+| T20 | Cross-site request forgery: any page open in the browser sends a multipart `POST` (a CORS "simple request", no preflight) to the local API | For non-safe methods, the request middleware rejects a present `Origin` that is neither in `cors_origins` nor the request's own host. A missing `Origin` (non-browser clients) is allowed | Foreign or `null` Origin on `POST` → 403 `forbidden_origin`, nothing stored |
 
 ## Residual risks (accepted for V1, disclosed)
 - Native parsers (pdfminer, pdfium, libtesseract) can still have memory-safety bugs. Process isolation limits the damage, but it is not a sandbox.

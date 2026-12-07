@@ -16,7 +16,8 @@ def database_url(data_dir: Path) -> str:
 def make_engine(data_dir: Path) -> Engine:
     # Owner-only: the data dir holds uploaded documents and extracted personal data.
     data_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-    engine = create_engine(database_url(data_dir))
+    # hide_parameters: SQL errors would otherwise log filenames and other user values.
+    engine = create_engine(database_url(data_dir), hide_parameters=True)
 
     @event.listens_for(engine, "connect")
     def _sqlite_pragmas(dbapi_conn: Any, _: Any) -> None:
