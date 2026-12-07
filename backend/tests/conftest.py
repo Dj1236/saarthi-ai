@@ -18,6 +18,7 @@ def settings(tmp_path: Path) -> Settings:
     return Settings(  # type: ignore[call-arg]
         data_dir=tmp_path / "var",
         allowed_hosts=["127.0.0.1", "localhost", "testserver"],
+        worker_enabled=False,  # worker tests opt in (tests/test_worker.py)
         _env_file=None,
     )
 

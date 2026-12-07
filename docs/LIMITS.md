@@ -60,3 +60,17 @@ Each upload passes through two temporary copies before it is stored (accepted fo
 Before `zipfile` parses the archive, the end-of-central-directory record must show ≤ `docx_max_zip_entries` entries, a central directory ≤ 1 MiB, and no ZIP64. After parsing, the entry count is checked again, along with per-entry compression ratio, total uncompressed size and duplicate entry names. Every entry is then probed for a nested ZIP signature.
 
 **Unsupported: DOCX files with embedded ZIP-based objects.** Embedded spreadsheets (`word/embeddings/*.xlsx`), other embedded Office documents, and any other ZIP-based attachment are rejected with `archive_limits_exceeded` (`limit: nested_archive`). This is deliberate (SECURITY T4) and is not weakened. Remove the embedded object or save as PDF before uploading.
+
+## Job execution (PR 2.2)
+
+- **Isolation:** each run executes in a `multiprocessing` **spawn** child: a fresh interpreter with no inherited DB handles or threads. The API process only waits on a pipe and writes short DB transactions.
+- **At most `worker_concurrency` children** exist at once: one per worker thread. This is measured in `test_concurrency_never_exceeds_limit`.
+- **Deadline:** `job_timeout_seconds(ocr_pages)`. It starts at `job_timeout_base_seconds` and is extended when the child reports its OCR page count, capped at `job_timeout_max_seconds`. On expiry the child gets SIGTERM, then SIGKILL after 2 s, and is always reaped.
+- **Retries:** a timeout or crash is retried while `attempts < job_max_attempts`. Deterministic error codes (for example `encrypted_pdf` and `parser_error`) are final.
+- **Cancellation** is checked every 0.5 s while a child runs; the child is killed. A queued run is cancelled at once.
+- **Shutdown** kills running children and requeues their runs without spending an attempt.
+- **Abandoned children:** a child polls its parent PID every second and exits if the parent has died, for example after SIGKILL of the API. This is tested in `test_orphaned_child_exits_when_its_parent_dies`.
+- **Restart recovery:** runs left active are requeued, or failed with `worker_crashed` once their attempts are used up. Stale `var/tmp/job-<uuid>` scratch dirs are removed; only that exact name pattern is touched, and symlinks are never followed.
+- **Scratch:** `var/tmp/job-<run id>` (mode 0700) is created by the parent and removed in `finally` after success, failure, timeout, cancel or shutdown.
+- **Memory:** `RLIMIT_AS = child_memory_limit_bytes` is set in the child on Linux; the Linux CI job tests it. **macOS does not enforce it**, so the timeout, page limits and pixel limits are the only backstops there.
+- **Known limitation:** a child killed by SIGKILL cannot report anything. Its run is retried as `worker_crashed`, and no result can be recovered from a killed child.

@@ -97,6 +97,8 @@ class Settings(BaseSettings):
     # Host-header allowlist: blocks DNS-rebinding attacks on the unauthenticated local API.
     allowed_hosts: list[str] = ["127.0.0.1", "localhost"]
     log_level: str = "INFO"
+    # Background processing worker. Tests that inspect queued runs turn it off.
+    worker_enabled: bool = True
 
     tesseract_cmd: str = "tesseract"
     tessdata_prefix: Path | None = None

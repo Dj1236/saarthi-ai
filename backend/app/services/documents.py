@@ -122,7 +122,7 @@ def _queue_run(session: Session, settings: Settings, version: DocumentVersion) -
     return run
 
 
-def _check_queue_capacity(session: Session, settings: Settings) -> None:
+def check_queue_capacity(session: Session, settings: Settings) -> None:
     pending = session.scalar(
         select(func.count()).select_from(ProcessingRun).where(ProcessingRun.status.not_in(TERMINAL))
     )
@@ -187,7 +187,7 @@ def ingest(
             if target is not None:
                 raise _identical_version(existing)
             return _duplicate_result(session, existing)
-        _check_queue_capacity(session, settings)
+        check_queue_capacity(session, settings)
         if target is None:
             target = Document(display_name=display_name)
             session.add(target)
