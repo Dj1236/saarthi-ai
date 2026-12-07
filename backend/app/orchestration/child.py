@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib
 import os
+import signal
 import sys
 import threading
 import time
@@ -23,7 +24,9 @@ def _watch_parent(parent_pid: int) -> None:
     while True:
         time.sleep(PARENT_CHECK_SECONDS)
         if os.getppid() != parent_pid:
-            os._exit(70)  # orphaned: the worker that would collect our result is gone
+            # Orphaned: the worker that would collect our result is gone. Take any OCR
+            # subprocess (same process group) down too.
+            os.killpg(os.getpgrp(), signal.SIGKILL)
 
 
 def _limit_memory(limit_bytes: int) -> None:
@@ -41,6 +44,9 @@ def _resolve(path: str) -> Any:
 
 
 def child_main(conn: Connection, pipeline: str, spec: JobSpec, parent_pid: int) -> None:
+    # Own process group: the parent kills the whole group, so a Tesseract subprocess
+    # never outlives a timed-out, cancelled or crashed job.
+    os.setpgid(0, 0)
     threading.Thread(target=_watch_parent, args=(parent_pid,), daemon=True).start()
     os.environ["OMP_THREAD_LIMIT"] = str(spec.limits.ocr_threads_per_job)
     try:

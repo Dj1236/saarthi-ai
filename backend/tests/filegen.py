@@ -125,8 +125,9 @@ def make_pdf(
 ) -> bytes:
     """Hand-built PDF (Helvetica text, grey image 'scans', table grids). SYNTHETIC.
 
-    Page dict keys: ``paragraphs`` (list of list of lines), ``image`` (True for a
-    full-page raster with no text layer), ``table`` (rows of cell strings).
+    Page dict keys: ``paragraphs`` (list of list of lines), ``image`` (True for a blank
+    grey raster, or encoded image bytes to embed as a 'scan' with no text layer),
+    ``table`` (rows of cell strings).
     """
     objects: list[bytes] = []
 
@@ -152,18 +153,28 @@ def make_pdf(
                     x, yy = 72 + c * cw, top - (r + 1) * rh
                     ops.append(f"{x} {yy} {cw} {rh} re S")
                     ops.append(f"BT /F1 10 Tf {x + 4} {yy + 6} Td ({_esc(cell)}) Tj ET")
-        if spec.get("image"):
-            pixels = zlib.compress(bytes([180]) * (200 * 100))
+        if picture := spec.get("image"):
+            w, h, raw = 200, 100, bytes([180]) * (200 * 100)
+            if isinstance(picture, bytes):
+                with Image.open(io.BytesIO(picture)) as src:
+                    gray = src.convert("L")
+                w, h, raw = gray.width, gray.height, gray.tobytes()
+            pixels = zlib.compress(raw)
             img = add(
-                b"<< /Type /XObject /Subtype /Image /Width 200 /Height 100 /ColorSpace "
-                b"/DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length "
+                f"<< /Type /XObject /Subtype /Image /Width {w} /Height {h} /ColorSpace "
+                "/DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length ".encode()
                 + str(len(pixels)).encode()
                 + b" >>\nstream\n"
                 + pixels
                 + b"\nendstream"
             )
             resources += f" /XObject << /Im1 {img} 0 R >>"
-            ops.append(f"q {size[0] - 144} 0 0 {size[1] - 144} 72 72 cm /Im1 Do Q")
+            if isinstance(picture, bytes):  # keep the aspect ratio, top of the page
+                dw = size[0] - 144
+                dh = dw * h / w
+                ops.append(f"q {dw} 0 0 {dh:.2f} 72 {size[1] - 72 - dh:.2f} cm /Im1 Do Q")
+            else:
+                ops.append(f"q {size[0] - 144} 0 0 {size[1] - 144} 72 72 cm /Im1 Do Q")
         content = "\n".join(ops).encode("latin-1")
         stream = add(b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream")
         page_ids.append(

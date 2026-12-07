@@ -47,6 +47,8 @@ class Limits(BaseModel):
     # Processing
     max_ocr_pages_per_document: int = Field(default=100, gt=0)
     ocr_render_dpi: int = Field(default=300, ge=72, le=600)
+    # One Tesseract call (one page); a page over it gets ocr_status=failed (AC-2.5.4).
+    ocr_page_timeout_seconds: int = Field(default=60, gt=0)
     ocr_threads_per_job: int = Field(default_factory=_default_ocr_threads, gt=0)
     max_extracted_chars_per_document: int = Field(default=5_000_000, gt=0)
 

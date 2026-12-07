@@ -73,6 +73,7 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 - **Restart recovery:** runs left active are requeued, or failed with `worker_crashed` once their attempts are used up. Stale `var/tmp/job-<uuid>` scratch dirs are removed; only that exact name pattern is touched, and symlinks are never followed.
 - **Scratch:** `var/tmp/job-<run id>` (mode 0700) is created by the parent and removed in `finally` after success, failure, timeout, cancel or shutdown.
 - **Memory:** `RLIMIT_AS = child_memory_limit_bytes` is set in the child on Linux; the Linux CI job tests it. **macOS does not enforce it**, so the timeout, page limits and pixel limits are the only backstops there.
+- **Process group:** the child calls `setpgid(0, 0)`, and the parent signals the whole group, so an OCR subprocess dies with its job (timeout, cancel, shutdown or orphaned child). Tested in `test_job_kill_also_kills_ocr_subprocess`.
 - **Known limitation:** a child killed by SIGKILL cannot report anything. Its run is retried as `worker_crashed`, and no result can be recovered from a killed child.
 
 ## PDF parsing (PR 2.4)
@@ -81,4 +82,16 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 - PDFs that need a user password → `encrypted_pdf`. PDFs encrypted with an **empty** user password (owner restrictions only) open normally and carry the run warning `pdf_encrypted_empty_user_password`.
 - Pages are processed one at a time and closed (`page.close()`) to bound memory.
 - Previews (D5) are rendered at 100 DPI in the child and scaled down so they never exceed `max_image_pixels` or `max_image_side_px`; scaling adds a `preview_downscaled` page warning. They are stored under `var/storage/derived/<run id>/page-<n>.png`. The parent adopts only `page-<n>.png` regular files.
-- OCR routing: a page with fewer than 20 native characters **and** an image, or a native-text quality below 0.8, is marked `needs_ocr`. Quality is the share of characters that are not `(cid:N)`, private-use or U+FFFD. Native text is always kept. Until PR 2.5 lands, such pages are `ocr_status=unavailable`, and the run is `partially_completed`.
+- OCR routing: a page with fewer than 20 native characters **and** an image, or a native-text quality below 0.8, is marked `needs_ocr`. Quality is the share of characters that are not `(cid:N)`, private-use or U+FFFD. Native text is always kept.
+
+## OCR (PR 2.5)
+
+- **Invocation (D1):** `tesseract stdin stdout -l <langs> --psm 3 [--dpi N] tsv`, with fixed argv and no shell. The page is sent as PNG bytes on stdin, and TSV is read from stdout, so no temp files are written. Language names must match `[A-Za-z0-9_]{1,32}`.
+- **Per page:** `ocr_page_timeout_seconds` (60). On expiry the process is killed and the page gets `ocr_status=failed` with warning `ocr_failed` (`reason=timeout`); the other pages continue. Output is capped at 16 MiB (`failed` if larger). stderr is discarded.
+- **Threads:** `OMP_THREAD_LIMIT=ocr_threads_per_job`.
+- **Budget:** at most `max_ocr_pages_per_document` (100) pages are OCRed; later pages get `skipped_limit` and warning `ocr_page_limit`. Each OCR page is reported to the parent, which extends the job deadline by `job_timeout_per_ocr_page_seconds`.
+- **Scanned PDF pages** are rendered in grayscale at `ocr_render_dpi` (300), scaled down to stay within `max_image_pixels` and `max_image_side_px`. OCR boxes are converted to PDF points.
+- **Images (PNG, JPEG):** the pixel limits are checked again before decoding (decompression-bomb warnings are errors), EXIF orientation is applied, and the preview is at most 2000 px on its longest side.
+- **Languages:** the configured `ocr_languages` are probed once per document. Missing packs give the run warning `ocr_languages_missing`. If none are installed, or the binary is missing, pages are `unavailable`, and the run is `partially_completed`, or `failed` with `ocr_unavailable` if there is no text at all.
+- **Measured (Apple M5, Tesseract 5.5.5):** a dense synthetic A4 page of 45 lines at 300 DPI (2550×3301 px) took 0.81 s with `eng` and 1.16 s with `eng+hin+guj`. `OMP_THREAD_LIMIT` 1 vs 2 made no difference for this build. This is one synthetic page, not a benchmark; PR 2.6 measures latency across the evaluation set.
+

@@ -279,7 +279,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
 - **Upload:** `file_too_large`, `empty_file`, `unsupported_file_type`, `extension_mismatch`, `invalid_encoding`, `macro_enabled_document`, `archive_limits_exceeded`, `image_too_large`, `malformed_image` (the image header cannot be read).
 - **Processing:**
   - PDF: `encrypted_pdf`, `malformed_pdf`, `too_many_pages`.
-  - DOCX and images: `malformed_docx`, `malformed_image`.
+  - DOCX and images: `malformed_docx`, `malformed_image`, `image_too_large` (checked again when pixels are decoded).
   - Any format: `text_limit_exceeded` (more than `max_extracted_chars_per_document` characters).
   - OCR: `ocr_unavailable`, `ocr_failed`.
   - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`, `queue_full`, `memory_limit_exceeded` (child hit `RLIMIT_AS`; Linux only), `parser_error` (a parser raised an unexpected exception; only its type is logged), `parser_unavailable` (no parser for the format).

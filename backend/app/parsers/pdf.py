@@ -7,11 +7,15 @@ are routed to OCR.
 
 from __future__ import annotations
 
+import io
+import math
 from importlib.metadata import version as pkg_version
 from typing import Any
 
+from app.config import Limits
 from app.domain import ParsedBlock, ParsedDocument, ParsedPage, warning
 from app.enums import BlockSource, BlockType, OcrStatus, TextSource
+from app.parsers.ocr import PageOcr
 from app.parsers.quality import needs_ocr, text_quality
 from app.pipeline import JobSpec, PipelineError, Report
 
@@ -43,17 +47,30 @@ def _open(spec: JobSpec) -> Any:
     return doc
 
 
-def _render_preview(pdfium_page: Any, spec: JobSpec, number: int) -> tuple[str | None, bool]:
-    width, height = pdfium_page.get_size()
-    scale = PREVIEW_DPI / 72
-    limits = spec.limits
+def _scale_for(pdfium_page: Any, dpi: int, limits: Limits) -> float:
+    """Render scale for ``dpi``, reduced so the bitmap stays within the pixel limits."""
+    width, height = (float(v) for v in pdfium_page.get_size())
+    scale = dpi / 72
     px_w, px_h = width * scale, height * scale
-    shrink = min(
+    return scale * min(
         1.0,
         limits.max_image_side_px / max(px_w, px_h, 1),
-        (limits.max_image_pixels / max(px_w * px_h, 1)) ** 0.5,
+        math.sqrt(limits.max_image_pixels / max(px_w * px_h, 1)),
     )
-    image = pdfium_page.render(scale=scale * shrink).to_pil()
+
+
+def _render_for_ocr(pdfium_page: Any, limits: Limits) -> tuple[bytes, float, int]:
+    scale = _scale_for(pdfium_page, limits.ocr_render_dpi, limits)
+    image = pdfium_page.render(scale=scale, grayscale=True).to_pil()
+    buf = io.BytesIO()
+    image.save(buf, "PNG")
+    return buf.getvalue(), 1 / scale, round(scale * 72)  # pixels -> pt
+
+
+def _render_preview(pdfium_page: Any, spec: JobSpec, number: int) -> tuple[str | None, bool]:
+    scale = _scale_for(pdfium_page, PREVIEW_DPI, spec.limits)
+    shrink = scale / (PREVIEW_DPI / 72)
+    image = pdfium_page.render(scale=scale).to_pil()
     out = spec.scratch_dir / "derived"
     out.mkdir(exist_ok=True)
     image.save(out / preview_name(number), "PNG")
@@ -134,6 +151,7 @@ class PdfParser:
         from pdfminer.pdfdocument import PDFPasswordIncorrect
 
         pdfium_doc = _open(spec)
+        ocr = PageOcr(spec, report)
         pages: list[ParsedPage] = []
         doc_warnings: list[dict[str, Any]] = []
         try:
@@ -152,7 +170,7 @@ class PdfParser:
                     if k in ("Title", "Author", "Producer") and isinstance(v, str | bytes)
                 }
                 for index, plumber_page in enumerate(plumber.pages):
-                    pages.append(self._page(spec, plumber_page, pdfium_doc[index], index + 1))
+                    pages.append(self._page(spec, ocr, plumber_page, pdfium_doc[index], index + 1))
                     plumber_page.close()  # bound memory: pdfplumber caches per page
         finally:
             pdfium_doc.close()
@@ -165,10 +183,12 @@ class PdfParser:
             ),
             metadata=metadata,
             pages=pages,
-            warnings=doc_warnings,
+            warnings=doc_warnings + ocr.warnings,
         )
 
-    def _page(self, spec: JobSpec, plumber_page: Any, pdfium_page: Any, number: int) -> ParsedPage:
+    def _page(
+        self, spec: JobSpec, ocr: PageOcr, plumber_page: Any, pdfium_page: Any, number: int
+    ) -> ParsedPage:
         page_warnings: list[dict[str, Any]] = []
         try:
             blocks, text, has_images = _parse_page(plumber_page, number)
@@ -176,30 +196,44 @@ class PdfParser:
             page_warnings.append(warning("page_parse_failed", exception=type(exc).__name__))
             blocks, text, has_images = [], "", True
         image_ref = None
-        try:
-            image_ref, downscaled = _render_preview(pdfium_page, spec, number)
-            if downscaled:
-                page_warnings.append(warning("preview_downscaled"))
-        except Exception as exc:  # noqa: BLE001
-            page_warnings.append(warning("preview_failed", exception=type(exc).__name__))
-        finally:
-            pdfium_page.close()
-        ocr = needs_ocr(text, has_images) or any(
+        wants_ocr = needs_ocr(text, has_images) or any(
             w["code"] == "page_parse_failed" for w in page_warnings
         )
-        if not blocks and not has_images:
+        ocr_blocks: list[ParsedBlock] = []
+        ocr_status = OcrStatus.NOT_NEEDED
+        try:
+            if wants_ocr:
+                ocr_blocks, ocr_status, ocr_warnings = ocr.page(
+                    number, lambda: _render_for_ocr(pdfium_page, spec.limits)
+                )
+                page_warnings.extend(ocr_warnings)
+            try:
+                image_ref, downscaled = _render_preview(pdfium_page, spec, number)
+                if downscaled:
+                    page_warnings.append(warning("preview_downscaled"))
+            except Exception as exc:  # noqa: BLE001
+                page_warnings.append(warning("preview_failed", exception=type(exc).__name__))
+        finally:
+            pdfium_page.close()
+        if not blocks and not ocr_blocks and not has_images:
             page_warnings.append(warning("no_text"))
+        # Native text is kept next to OCR text; extraction_method tells them apart.
+        source = {
+            (True, True): TextSource.MIXED,
+            (True, False): TextSource.NATIVE,
+            (False, True): TextSource.OCR,
+            (False, False): TextSource.NONE,
+        }[(bool(blocks), bool(ocr_blocks))]
         return ParsedPage(
             page_number=number,
             width=float(plumber_page.width),
             height=float(plumber_page.height),
             unit="pt",
-            text_source=TextSource.NATIVE if blocks else TextSource.NONE,
-            # OCR arrives in PR 2.5; until then a page that needs it is honestly unavailable.
-            ocr_status=OcrStatus.UNAVAILABLE if ocr else OcrStatus.NOT_NEEDED,
-            needs_ocr=ocr,
+            text_source=source,
+            ocr_status=ocr_status,
+            needs_ocr=wants_ocr,
             native_text_quality=text_quality(text),
-            blocks=blocks,
+            blocks=blocks + ocr_blocks,
             warnings=page_warnings,
             image_ref=image_ref,
         )

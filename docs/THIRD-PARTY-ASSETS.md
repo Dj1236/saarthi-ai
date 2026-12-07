@@ -27,14 +27,18 @@ fa69658614b4946a9afae8853d67e0689838803dfa3d12c2e35ec53ee6f8df34  guj.traineddat
 
 **Installed is not the same as supported.** Hindi and Gujarati OCR quality is measured on representative documents in Milestones 2–3 (EVALUATION-PLAN). `/api/health` only reports that the data files are present.
 
-## Fonts (fixture generation only; committed in PR 2.6, not used at runtime)
+## Fonts (fixture generation only; committed in PR 2.5, not used at runtime)
 
 | Asset | Release | Licence | How verified |
 |---|---|---|---|
 | Noto Sans Devanagari | `NotoSansDevanagari-v2.007` (github.com/notofonts/devanagari) | OFL-1.1 | GitHub licence API → `OFL-1.1`; `OFL.txt`: "Copyright 2022 The Noto Project Authors" |
 | Noto Sans Gujarati | `NotoSansGujarati-v2.106` (github.com/notofonts/gujarati) | OFL-1.1 | GitHub licence API → `OFL-1.1`; `OFL.txt`: "Copyright 2022 The Noto Project Authors" |
 
-The font files and `OFL.txt` copies will be committed together under `data/fonts/`.
+The font files and their licence texts are committed together under `data/fonts/` (`OFL-NotoSansDevanagari.txt`, `OFL-NotoSansGujarati.txt`), downloaded from `github.com/notofonts/notofonts.github.io` (hinted TTF). The version strings in the files say `Version 2.007` and `Version 2.106`. SHA-256:
+- `NotoSansDevanagari-Regular.ttf`: `4e3c66638958c3e2ab5d37f47a8deb89fffeb7be9985c665a519bbc7ba762313`
+- `NotoSansGujarati-Regular.ttf`: `9b5a7aaeeb649a2e75a49d8b006a1f87db1b61c0df3b001609f4e0725d88dbf6`
+
+They render the SYNTHETIC OCR test images in `backend/tests/fixtures/ocr/` (`scripts/fixtures/ocr_fixtures.mjs`).
 
 ## Local language model (optional, disabled by default)
 
