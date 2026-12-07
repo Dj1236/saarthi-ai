@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel
@@ -18,6 +19,7 @@ from app.enums import BlockSource, BlockType, OcrStatus, RunStatus, TextSource
 from app.errors import AppError
 from app.orchestration import queue
 from app.services.documents import check_queue_capacity
+from app.storage.objects import ObjectStore
 
 
 class RunOut(BaseModel):
@@ -181,6 +183,7 @@ class PageOut(BaseModel):
     native_text_quality: float | None
     warnings: list[dict[str, Any]]
     block_count: int
+    has_image: bool
 
 
 class BlockOut(BaseModel):
@@ -202,23 +205,30 @@ class PageDetail(PageOut):
     blocks: list[BlockOut]
 
 
-def _page_out(session: Session, page: Page) -> PageOut:
+def _page_out(session: Session, page: Page, preview: Path | None = None) -> PageOut:
     count = session.scalar(select(func.count()).select_from(Block).where(Block.page_id == page.id))
     return PageOut(
-        **{k: getattr(page, k) for k in PageOut.model_fields if k != "block_count"},
+        **{
+            k: getattr(page, k)
+            for k in PageOut.model_fields
+            if k not in ("block_count", "has_image")
+        },
         block_count=count or 0,
+        has_image=preview.is_file() if preview else False,
     )
 
 
-def list_pages(session: Session, run_id: str) -> list[PageOut]:
+def list_pages(session: Session, settings: Settings, run_id: str) -> list[PageOut]:
+    store = ObjectStore(settings.data_dir)
     _get(session, run_id)
     pages = session.scalars(
         select(Page).where(Page.run_id == run_id).order_by(Page.page_number)
     ).all()
-    return [_page_out(session, p) for p in pages]
+    return [_page_out(session, p, store.preview_path(run_id, p.page_number)) for p in pages]
 
 
-def get_page(session: Session, run_id: str, page_number: int) -> PageDetail:
+def get_page(session: Session, settings: Settings, run_id: str, page_number: int) -> PageDetail:
+    store = ObjectStore(settings.data_dir)
     _get(session, run_id)
     page = session.scalars(
         select(Page).where(Page.run_id == run_id, Page.page_number == page_number)
@@ -229,6 +239,14 @@ def get_page(session: Session, run_id: str, page_number: int) -> PageDetail:
         select(Block).where(Block.page_id == page.id).order_by(Block.sequence)
     ).all()
     return PageDetail(
-        **_page_out(session, page).model_dump(),
+        **_page_out(session, page, store.preview_path(run_id, page_number)).model_dump(),
         blocks=[BlockOut.model_validate(b, from_attributes=True) for b in blocks],
     )
+
+
+def page_image(session: Session, settings: Settings, run_id: str, page_number: int) -> Path:
+    get_page(session, settings, run_id, page_number)  # 404s for unknown run or page
+    path = ObjectStore(settings.data_dir).preview_path(run_id, page_number)
+    if not path.is_file():
+        raise AppError("not_found", "No preview for this page.", 404)
+    return path

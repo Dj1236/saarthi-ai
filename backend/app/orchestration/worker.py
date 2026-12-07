@@ -7,11 +7,13 @@ happens in the child (SPEC FR-JOB-2, FR-PAR-6, NFR-6).
 from __future__ import annotations
 
 import logging
+import os
 import re
 import shutil
 import threading
 import time
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy.orm import Session, sessionmaker
@@ -24,7 +26,7 @@ from app.orchestration.runner import Outcome, run_child
 from app.orchestration.states import ACTIVE, check_transition
 from app.pipeline import JobSpec
 from app.services.runs import persist_result
-from app.storage.objects import ObjectStore
+from app.storage.objects import _PREVIEW, ObjectStore
 
 log = logging.getLogger("saarthi.worker")
 
@@ -151,9 +153,28 @@ class Worker:
                 stopping=self._stop.is_set,
                 on_progress=lambda p: self._progress(run_id, p),
             )
-            self._finish(run_id, outcome, time.perf_counter() - t0)
+            if outcome.kind == "result":
+                self._adopt_previews(run_id, scratch)
+            try:
+                self._finish(run_id, outcome, time.perf_counter() - t0)
+            except BaseException:
+                shutil.rmtree(self._store.derived_dir(run_id), ignore_errors=True)
+                raise
         finally:
             shutil.rmtree(scratch, ignore_errors=True)
+
+    def _adopt_previews(self, run_id: str, scratch: Path) -> None:
+        """Move child-rendered previews (D5) out of scratch. Only ``page-<n>.png`` regular
+        files are taken; anything else the child left is discarded with the scratch dir."""
+        source = scratch / "derived"
+        if not source.is_dir() or source.is_symlink():
+            return
+        target = self._store.derived_dir(run_id)
+        target.mkdir(mode=0o700, exist_ok=True)
+        for entry in os.scandir(source):
+            if _PREVIEW.fullmatch(entry.name) and entry.is_file(follow_symlinks=False):
+                os.replace(entry.path, target / entry.name)
+                (target / entry.name).chmod(0o600)
 
     def _cancel_checker(self, run_id: str) -> Callable[[], bool]:
         last = 0.0

@@ -7,9 +7,9 @@ no licence metadata are rejected by `scripts/licenses.py --check` in CI. Dual-li
 packages pass if any option is acceptable. Non-package assets (OCR engine, trained
 data, local models, browsers) are covered in [THIRD-PARTY-ASSETS.md](THIRD-PARTY-ASSETS.md).
 
-## Python (backend): runtime (24 packages)
+## Python (backend): runtime (31 packages)
 
-Licences: Apache-2.0: 2, BSD-3-Clause: 7, MIT: 13, MIT-CMU: 1, PSF-2.0: 1
+Licences: Apache-2.0: 2, Apache-2.0 OR BSD-3-Clause: 1, BSD-3-Clause: 8, BSD-3-Clause, Apache-2.0, dependency licenses: 1, MIT: 16, MIT-0: 1, MIT-CMU: 1, PSF-2.0: 1
 
 | Package | Version | Licence |
 |---|---|---|
@@ -17,7 +17,10 @@ Licences: Apache-2.0: 2, BSD-3-Clause: 7, MIT: 13, MIT-CMU: 1, PSF-2.0: 1
 | annotated-doc | 0.0.7 | MIT |
 | annotated-types | 0.8.0 | MIT |
 | anyio | 4.16.0 | MIT |
+| cffi | 2.1.1 | MIT-0 |
+| charset-normalizer | 3.5.3 | MIT |
 | click | 8.5.1 | BSD-3-Clause |
+| cryptography | 51.0.1 | Apache-2.0 OR BSD-3-Clause |
 | fastapi | 0.165.2 | MIT |
 | h11 | 0.16.0 | MIT |
 | idna | 3.21 | BSD-3-Clause |
@@ -25,10 +28,14 @@ Licences: Apache-2.0: 2, BSD-3-Clause: 7, MIT: 13, MIT-CMU: 1, PSF-2.0: 1
 | mako | 1.4.3 | MIT |
 | markupsafe | 3.0.4 | BSD-3-Clause |
 | opentelemetry-api | 1.46.1 | Apache-2.0 |
+| pdfminer-six | 20260107 | MIT |
+| pdfplumber | 0.11.11 | MIT |
 | pillow | 13.0.0 | MIT-CMU |
+| pycparser | 3.12 | BSD-3-Clause |
 | pydantic | 2.14.4 | MIT |
 | pydantic-core | 2.50.5 | MIT |
 | pydantic-settings | 2.16.4 | MIT |
+| pypdfium2 | 5.15.2 | BSD-3-Clause, Apache-2.0, dependency licenses |
 | python-docx | 1.2.0 | MIT |
 | python-dotenv | 1.2.4 | BSD-3-Clause |
 | python-multipart | 0.0.34 | Apache-2.0 |
@@ -38,9 +45,9 @@ Licences: Apache-2.0: 2, BSD-3-Clause: 7, MIT: 13, MIT-CMU: 1, PSF-2.0: 1
 | typing-inspection | 0.4.5 | MIT |
 | uvicorn | 0.55.0 | BSD-3-Clause |
 
-## Python (backend): dev (41 packages)
+## Python (backend): dev (40 packages)
 
-Licences: Apache-2.0: 10, Apache-2.0 OR BSD-2-Clause: 1, BSD-2-Clause: 2, BSD-3-Clause: 2, MIT: 23, MPL-2.0: 2, PSF-2.0: 1
+Licences: Apache-2.0: 10, Apache-2.0 OR BSD-2-Clause: 1, BSD-2-Clause: 2, BSD-3-Clause: 2, MIT: 22, MPL-2.0: 2, PSF-2.0: 1
 
 | Package | Version | Licence |
 |---|---|---|
@@ -48,7 +55,6 @@ Licences: Apache-2.0: 10, Apache-2.0 OR BSD-2-Clause: 1, BSD-2-Clause: 2, BSD-3-
 | boolean-py | 5.0 | BSD-2-Clause |
 | cachecontrol | 0.15.0 | Apache-2.0 |
 | certifi | 2026.11.20 | MPL-2.0 |
-| charset-normalizer | 3.5.3 | MIT |
 | coverage | 7.18.0 | Apache-2.0 |
 | cyclonedx-python-lib | 11.14.0 | Apache-2.0 |
 | defusedxml | 0.7.1 | PSF-2.0 |

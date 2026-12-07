@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Request, status
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.config import Settings
@@ -41,12 +42,21 @@ def list_runs(document_id: str, session: SessionDep) -> list[svc.RunOut]:
 
 
 @router.get("/runs/{run_id}/pages")
-def list_pages(run_id: str, session: SessionDep) -> list[svc.PageOut]:
-    return svc.list_pages(session, run_id)
+def list_pages(run_id: str, request: Request, session: SessionDep) -> list[svc.PageOut]:
+    return svc.list_pages(session, request.app.state.settings, run_id)
 
 
 @router.get("/runs/{run_id}/pages/{page_number}")
 def get_page(
-    run_id: str, page_number: Annotated[int, Path(ge=1)], session: SessionDep
+    run_id: str, page_number: Annotated[int, Path(ge=1)], request: Request, session: SessionDep
 ) -> svc.PageDetail:
-    return svc.get_page(session, run_id, page_number)
+    return svc.get_page(session, request.app.state.settings, run_id, page_number)
+
+
+@router.get("/runs/{run_id}/pages/{page_number}/image", response_class=FileResponse)
+def page_image(
+    run_id: str, page_number: Annotated[int, Path(ge=1)], request: Request, session: SessionDep
+) -> FileResponse:
+    """A PNG rendered in the worker child (D5); the API never parses documents."""
+    path = svc.page_image(session, request.app.state.settings, run_id, page_number)
+    return FileResponse(path, media_type="image/png")

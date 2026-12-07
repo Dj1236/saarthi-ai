@@ -178,6 +178,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/runs/{run_id}/pages/{page_number}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Page Image
+         * @description A PNG rendered in the worker child (D5); the API never parses documents.
+         */
+        get: operations["page_image_api_runs__run_id__pages__page_number__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/stats": {
         parameters: {
             query?: never;
@@ -373,6 +393,8 @@ export interface components {
             block_count: number;
             /** Blocks */
             blocks: components["schemas"]["BlockOut"][];
+            /** Has Image */
+            has_image: boolean;
             /** Height */
             height: number | null;
             /** Native Text Quality */
@@ -394,6 +416,8 @@ export interface components {
         PageOut: {
             /** Block Count */
             block_count: number;
+            /** Has Image */
+            has_image: boolean;
             /** Height */
             height: number | null;
             /** Native Text Quality */
@@ -899,6 +923,36 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PageDetail"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    page_image_api_runs__run_id__pages__page_number__image_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+                page_number: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

@@ -74,3 +74,11 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 - **Scratch:** `var/tmp/job-<run id>` (mode 0700) is created by the parent and removed in `finally` after success, failure, timeout, cancel or shutdown.
 - **Memory:** `RLIMIT_AS = child_memory_limit_bytes` is set in the child on Linux; the Linux CI job tests it. **macOS does not enforce it**, so the timeout, page limits and pixel limits are the only backstops there.
 - **Known limitation:** a child killed by SIGKILL cannot report anything. Its run is retried as `worker_crashed`, and no result can be recovered from a killed child.
+
+## PDF parsing (PR 2.4)
+
+- `max_pdf_pages` (300) is checked from the PDFium page count **before** any page is parsed.
+- PDFs that need a user password → `encrypted_pdf`. PDFs encrypted with an **empty** user password (owner restrictions only) open normally and carry the run warning `pdf_encrypted_empty_user_password`.
+- Pages are processed one at a time and closed (`page.close()`) to bound memory.
+- Previews (D5) are rendered at 100 DPI in the child and scaled down so they never exceed `max_image_pixels` or `max_image_side_px`; scaling adds a `preview_downscaled` page warning. They are stored under `var/storage/derived/<run id>/page-<n>.png`. The parent adopts only `page-<n>.png` regular files.
+- OCR routing: a page with fewer than 20 native characters **and** an image, or a native-text quality below 0.8, is marked `needs_ocr`. Quality is the share of characters that are not `(cid:N)`, private-use or U+FFFD. Native text is always kept. Until PR 2.5 lands, such pages are `ocr_status=unavailable`, and the run is `partially_completed`.
