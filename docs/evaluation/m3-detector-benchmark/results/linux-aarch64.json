@@ -1,0 +1,166 @@
+{
+ "synthetic": true,
+ "platform": {
+  "machine": "aarch64",
+  "system": "Linux",
+  "release": "6.8.0-117-generic",
+  "python": "3.12.16",
+  "cpu_count": 2,
+  "libc": [
+   "glibc",
+   "2.41"
+  ]
+ },
+ "versions": {
+  "py3langid": "0.4.0",
+  "numpy": "2.5.5"
+ },
+ "rlimit_as_bytes": 2147483648,
+ "single_process_runs": [
+  {
+   "baseline": {
+    "VmPeak": 24532,
+    "VmSize": 24468,
+    "VmHWM": 17352,
+    "VmRSS": 17352,
+    "Threads": 1
+   },
+   "loaded": {
+    "VmPeak": 438008,
+    "VmSize": 407856,
+    "VmHWM": 136336,
+    "VmRSS": 106344,
+    "Threads": 2
+   },
+   "end": {
+    "VmPeak": 438008,
+    "VmSize": 408880,
+    "VmHWM": 136336,
+    "VmRSS": 107148,
+    "Threads": 2
+   },
+   "load_s": 0.2551,
+   "rank_ms": {
+    "n": 2000,
+    "median": 0.0298,
+    "p99": 0.0438,
+    "max": 0.0786
+   },
+   "block_ms": {
+    "n": 2000,
+    "median": 0.0411,
+    "p99": 0.0573,
+    "max": 0.1252
+   },
+   "doc_50_pages": {
+    "blocks": 2000,
+    "chars": 83391,
+    "seconds": 0.0413
+   },
+   "added_loaded_mib": 86.9,
+   "added_peak_mib": 116.2
+  },
+  {
+   "baseline": {
+    "VmPeak": 24532,
+    "VmSize": 24468,
+    "VmHWM": 17360,
+    "VmRSS": 17360,
+    "Threads": 1
+   },
+   "loaded": {
+    "VmPeak": 438000,
+    "VmSize": 407844,
+    "VmHWM": 136324,
+    "VmRSS": 106332,
+    "Threads": 2
+   },
+   "end": {
+    "VmPeak": 438000,
+    "VmSize": 408868,
+    "VmHWM": 136324,
+    "VmRSS": 107136,
+    "Threads": 2
+   },
+   "load_s": 0.2516,
+   "rank_ms": {
+    "n": 2000,
+    "median": 0.0297,
+    "p99": 0.0425,
+    "max": 0.0826
+   },
+   "block_ms": {
+    "n": 2000,
+    "median": 0.0411,
+    "p99": 0.0573,
+    "max": 0.1043
+   },
+   "doc_50_pages": {
+    "blocks": 2000,
+    "chars": 83391,
+    "seconds": 0.0412
+   },
+   "added_loaded_mib": 86.9,
+   "added_peak_mib": 116.2
+  },
+  {
+   "baseline": {
+    "VmPeak": 24532,
+    "VmSize": 24468,
+    "VmHWM": 17356,
+    "VmRSS": 17356,
+    "Threads": 1
+   },
+   "loaded": {
+    "VmPeak": 438000,
+    "VmSize": 407844,
+    "VmHWM": 136320,
+    "VmRSS": 106332,
+    "Threads": 2
+   },
+   "end": {
+    "VmPeak": 438000,
+    "VmSize": 408868,
+    "VmHWM": 136320,
+    "VmRSS": 107136,
+    "Threads": 2
+   },
+   "load_s": 0.2597,
+   "rank_ms": {
+    "n": 2000,
+    "median": 0.0301,
+    "p99": 0.0462,
+    "max": 0.8585
+   },
+   "block_ms": {
+    "n": 2000,
+    "median": 0.0414,
+    "p99": 0.0615,
+    "max": 0.6966
+   },
+   "doc_50_pages": {
+    "blocks": 2000,
+    "chars": 83391,
+    "seconds": 0.0415
+   },
+   "added_loaded_mib": 86.9,
+   "added_peak_mib": 116.2
+  }
+ ],
+ "two_concurrent_processes": {
+  "rss_kib": [
+   106868,
+   106868
+  ],
+  "pss_kib": [
+   97657,
+   97655
+  ],
+  "sum_rss_mib": 208.7,
+  "sum_pss_mib": 190.7,
+  "added_hwm_mib_each": [
+   116.0,
+   116.0
+  ]
+ }
+}

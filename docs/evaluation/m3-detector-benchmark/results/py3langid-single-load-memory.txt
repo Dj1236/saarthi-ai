@@ -1,0 +1,9 @@
+full: baseline 18.7 loaded 152.5 (+133.8) peak 153.1 (+134.4) load 0.236s
+full: baseline 18.7 loaded 152.5 (+133.8) peak 153.0 (+134.4) load 0.239s
+full: baseline 18.7 loaded 152.5 (+133.8) peak 153.0 (+134.3) load 0.234s
+all5: baseline 18.7 loaded 152.5 (+133.8) peak 152.8 (+134.1) load 0.238s
+all5: baseline 18.7 loaded 152.5 (+133.8) peak 153.0 (+134.3) load 0.238s
+all5: baseline 18.7 loaded 152.5 (+133.8) peak 152.8 (+134.1) load 0.238s
+deva: baseline 18.7 loaded 152.5 (+133.8) peak 152.8 (+134.1) load 0.235s
+deva: baseline 18.7 loaded 152.5 (+133.8) peak 152.9 (+134.2) load 0.237s
+deva: baseline 18.7 loaded 152.5 (+133.8) peak 152.9 (+134.2) load 0.239s

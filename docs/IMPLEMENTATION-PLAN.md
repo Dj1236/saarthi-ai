@@ -43,7 +43,7 @@ Workflow: one feature branch per PR, small diffs, and tests in the same PR as th
 | PR | Content |
 |---|---|
 | 3.1 | Normalisation (script-aware rules, header/footer tagging) + Hypothesis property tests |
-| 3.2 | Script profiler + lingua detection (block, page and document distributions) |
+| 3.2 | Script profiler + language detection (block, page and document distributions); detector and PR sequence superseded by [M3-PLAN.md](M3-PLAN.md) |
 | 3.3 | Multilingual fixture generator (`scripts/gen_fixtures.py`: HTML → PDF via Playwright, DOCX via python-docx, scanned variants via rasterise + noise) and EN/HI/GU/mixed test suite |
 | 3.4 | Re-processing and versioning endpoints and tests; `content_hash` similarity flag |
 

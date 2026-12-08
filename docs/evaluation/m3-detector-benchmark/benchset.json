@@ -1,0 +1,566 @@
+{
+ "synthetic": true,
+ "note": "SYNTHETIC language-ID candidate-selection set. Written by the AI assistant; NOT independently\nverified by a native speaker. Labels: expected language, or a category expectation.",
+ "rows": [
+  {
+   "cat": "long",
+   "text": "The invoice must be paid within thirty days of the delivery date.",
+   "expect": "en",
+   "id": 0
+  },
+  {
+   "cat": "long",
+   "text": "Please submit the signed application form at the district office.",
+   "expect": "en",
+   "id": 1
+  },
+  {
+   "cat": "long",
+   "text": "Our quarterly report shows steady growth in rural healthcare services.",
+   "expect": "en",
+   "id": 2
+  },
+  {
+   "cat": "long",
+   "text": "The committee will review all pending complaints before the next meeting.",
+   "expect": "en",
+   "id": 3
+  },
+  {
+   "cat": "long",
+   "text": "Customers can download their account statement from the official portal.",
+   "expect": "en",
+   "id": 4
+  },
+  {
+   "cat": "long",
+   "text": "This agreement remains valid until either party gives written notice.",
+   "expect": "en",
+   "id": 5
+  },
+  {
+   "cat": "long",
+   "text": "Students should bring their identity card to the examination hall.",
+   "expect": "en",
+   "id": 6
+  },
+  {
+   "cat": "long",
+   "text": "The water supply will be interrupted on Sunday for routine maintenance.",
+   "expect": "en",
+   "id": 7
+  },
+  {
+   "cat": "long",
+   "text": "कृपया आवेदन पत्र के साथ अपना पहचान पत्र जमा करें।",
+   "expect": "hi",
+   "id": 8
+  },
+  {
+   "cat": "long",
+   "text": "इस महीने की बिजली का बिल अगले सप्ताह तक भरना होगा।",
+   "expect": "hi",
+   "id": 9
+  },
+  {
+   "cat": "long",
+   "text": "हमारी कंपनी ग्रामीण क्षेत्रों में स्वास्थ्य सेवाएं प्रदान करती है।",
+   "expect": "hi",
+   "id": 10
+  },
+  {
+   "cat": "long",
+   "text": "बैठक में सभी लंबित शिकायतों पर विचार किया जाएगा।",
+   "expect": "hi",
+   "id": 11
+  },
+  {
+   "cat": "long",
+   "text": "मैं कल सुबह दस बजे दफ्तर पहुंच जाऊंगा।",
+   "expect": "hi",
+   "id": 12
+  },
+  {
+   "cat": "long",
+   "text": "बच्चों को परीक्षा भवन में मोबाइल फोन ले जाने की अनुमति नहीं है।",
+   "expect": "hi",
+   "id": 13
+  },
+  {
+   "cat": "long",
+   "text": "रविवार को रखरखाव के कारण पानी की आपूर्ति बंद रहेगी।",
+   "expect": "hi",
+   "id": 14
+  },
+  {
+   "cat": "long",
+   "text": "यह अनुबंध तब तक मान्य रहेगा जब तक कोई पक्ष लिखित सूचना नहीं देता।",
+   "expect": "hi",
+   "id": 15
+  },
+  {
+   "cat": "long",
+   "text": "कृपया अर्जासोबत आपले ओळखपत्र जमा करावे.",
+   "expect": "mr",
+   "id": 16
+  },
+  {
+   "cat": "long",
+   "text": "या महिन्याचे वीज बिल पुढच्या आठवड्यापर्यंत भरावे लागेल.",
+   "expect": "mr",
+   "id": 17
+  },
+  {
+   "cat": "long",
+   "text": "आमची कंपनी ग्रामीण भागात आरोग्य सेवा पुरवते.",
+   "expect": "mr",
+   "id": 18
+  },
+  {
+   "cat": "long",
+   "text": "बैठकीत सर्व प्रलंबित तक्रारींवर विचार केला जाईल.",
+   "expect": "mr",
+   "id": 19
+  },
+  {
+   "cat": "long",
+   "text": "मी उद्या सकाळी दहा वाजता कार्यालयात पोहोचेन.",
+   "expect": "mr",
+   "id": 20
+  },
+  {
+   "cat": "long",
+   "text": "विद्यार्थ्यांना परीक्षा केंद्रात मोबाईल फोन नेण्याची परवानगी नाही.",
+   "expect": "mr",
+   "id": 21
+  },
+  {
+   "cat": "long",
+   "text": "रविवारी देखभालीमुळे पाणीपुरवठा बंद राहील.",
+   "expect": "mr",
+   "id": 22
+  },
+  {
+   "cat": "long",
+   "text": "हा करार कोणत्याही पक्षाने लेखी सूचना देईपर्यंत वैध राहील.",
+   "expect": "mr",
+   "id": 23
+  },
+  {
+   "cat": "long",
+   "text": "कृपया निवेदनसँग आफ्नो परिचयपत्र पेश गर्नुहोस्।",
+   "expect": "ne",
+   "id": 24
+  },
+  {
+   "cat": "long",
+   "text": "यो महिनाको बिजुलीको बिल अर्को हप्तासम्म तिर्नुपर्नेछ।",
+   "expect": "ne",
+   "id": 25
+  },
+  {
+   "cat": "long",
+   "text": "हाम्रो कम्पनीले ग्रामीण क्षेत्रमा स्वास्थ्य सेवा प्रदान गर्छ।",
+   "expect": "ne",
+   "id": 26
+  },
+  {
+   "cat": "long",
+   "text": "बैठकमा सबै बाँकी उजुरीहरूमाथि छलफल गरिनेछ।",
+   "expect": "ne",
+   "id": 27
+  },
+  {
+   "cat": "long",
+   "text": "म भोलि बिहान दस बजे कार्यालय पुग्नेछु।",
+   "expect": "ne",
+   "id": 28
+  },
+  {
+   "cat": "long",
+   "text": "विद्यार्थीहरूलाई परीक्षा भवनमा मोबाइल फोन लैजान अनुमति छैन।",
+   "expect": "ne",
+   "id": 29
+  },
+  {
+   "cat": "long",
+   "text": "आइतबार मर्मतसम्भारका कारण खानेपानी आपूर्ति बन्द हुनेछ।",
+   "expect": "ne",
+   "id": 30
+  },
+  {
+   "cat": "long",
+   "text": "यो सम्झौता कुनै पक्षले लिखित सूचना नदिएसम्म मान्य रहनेछ।",
+   "expect": "ne",
+   "id": 31
+  },
+  {
+   "cat": "long",
+   "text": "કૃપા કરીને અરજી સાથે તમારું ઓળખપત્ર જમા કરો.",
+   "expect": "gu",
+   "id": 32
+  },
+  {
+   "cat": "long",
+   "text": "આ મહિનાનું વીજળી બિલ આવતા અઠવાડિયા સુધીમાં ભરવાનું રહેશે.",
+   "expect": "gu",
+   "id": 33
+  },
+  {
+   "cat": "long",
+   "text": "અમારી કંપની ગ્રામીણ વિસ્તારોમાં આરોગ્ય સેવાઓ પૂરી પાડે છે.",
+   "expect": "gu",
+   "id": 34
+  },
+  {
+   "cat": "long",
+   "text": "બેઠકમાં તમામ બાકી ફરિયાદો પર વિચાર કરવામાં આવશે.",
+   "expect": "gu",
+   "id": 35
+  },
+  {
+   "cat": "long",
+   "text": "હું કાલે સવારે દસ વાગ્યે ઓફિસ પહોંચી જઈશ.",
+   "expect": "gu",
+   "id": 36
+  },
+  {
+   "cat": "long",
+   "text": "વિદ્યાર્થીઓને પરીક્ષા ખંડમાં મોબાઇલ ફોન લઈ જવાની પરવાનગી નથી.",
+   "expect": "gu",
+   "id": 37
+  },
+  {
+   "cat": "long",
+   "text": "રવિવારે જાળવણીને કારણે પાણી પુરવઠો બંધ રહેશે.",
+   "expect": "gu",
+   "id": 38
+  },
+  {
+   "cat": "long",
+   "text": "આ કરાર કોઈ પક્ષ લેખિત સૂચના ન આપે ત્યાં સુધી માન્ય રહેશે.",
+   "expect": "gu",
+   "id": 39
+  },
+  {
+   "cat": "short",
+   "text": "Total amount",
+   "expect": "en",
+   "id": 40
+  },
+  {
+   "cat": "short",
+   "text": "Paid",
+   "expect": "en",
+   "id": 41
+  },
+  {
+   "cat": "short",
+   "text": "Thank you",
+   "expect": "en",
+   "id": 42
+  },
+  {
+   "cat": "short",
+   "text": "Invoice No.",
+   "expect": "en",
+   "id": 43
+  },
+  {
+   "cat": "short",
+   "text": "कुल राशि",
+   "expect": "hi",
+   "id": 44
+  },
+  {
+   "cat": "short",
+   "text": "मेरा नाम",
+   "expect": "hi",
+   "id": 45
+  },
+  {
+   "cat": "short",
+   "text": "यह है",
+   "expect": "hi",
+   "id": 46
+  },
+  {
+   "cat": "short",
+   "text": "नहीं है",
+   "expect": "hi",
+   "id": 47
+  },
+  {
+   "cat": "short",
+   "text": "एकूण रक्कम",
+   "expect": "mr",
+   "id": 48
+  },
+  {
+   "cat": "short",
+   "text": "माझे नाव",
+   "expect": "mr",
+   "id": 49
+  },
+  {
+   "cat": "short",
+   "text": "आहे का",
+   "expect": "mr",
+   "id": 50
+  },
+  {
+   "cat": "short",
+   "text": "नाही आहे",
+   "expect": "mr",
+   "id": 51
+  },
+  {
+   "cat": "short",
+   "text": "जम्मा रकम",
+   "expect": "ne",
+   "id": 52
+  },
+  {
+   "cat": "short",
+   "text": "मेरो नाम",
+   "expect": "ne",
+   "id": 53
+  },
+  {
+   "cat": "short",
+   "text": "छ कि छैन",
+   "expect": "ne",
+   "id": 54
+  },
+  {
+   "cat": "short",
+   "text": "छैन",
+   "expect": "ne",
+   "id": 55
+  },
+  {
+   "cat": "short",
+   "text": "કુલ રકમ",
+   "expect": "gu",
+   "id": 56
+  },
+  {
+   "cat": "short",
+   "text": "આભાર",
+   "expect": "gu",
+   "id": 57
+  },
+  {
+   "cat": "short",
+   "text": "મારું નામ",
+   "expect": "gu",
+   "id": 58
+  },
+  {
+   "cat": "short",
+   "text": "નથી",
+   "expect": "gu",
+   "id": 59
+  },
+  {
+   "cat": "ambiguous",
+   "text": "भारत सरकार",
+   "expect": "hi|mr|ne",
+   "id": 60
+  },
+  {
+   "cat": "ambiguous",
+   "text": "नमस्कार",
+   "expect": "hi|mr|ne",
+   "id": 61
+  },
+  {
+   "cat": "ambiguous",
+   "text": "राष्ट्रीय विद्यालय",
+   "expect": "hi|mr|ne",
+   "id": 62
+  },
+  {
+   "cat": "ambiguous",
+   "text": "प्रमाणपत्र",
+   "expect": "hi|mr|ne",
+   "id": 63
+  },
+  {
+   "cat": "ambiguous",
+   "text": "दिनांक",
+   "expect": "hi|mr|ne",
+   "id": 64
+  },
+  {
+   "cat": "ambiguous",
+   "text": "विषय",
+   "expect": "hi|mr|ne",
+   "id": 65
+  },
+  {
+   "cat": "mixed",
+   "text": "Please send the invoice कल तक ज़रूर भेज दीजिए।",
+   "expect": "en+hi",
+   "id": 66
+  },
+  {
+   "cat": "mixed",
+   "text": "मीटिंग का agenda attach कर दिया है, please review.",
+   "expect": "hi+en",
+   "id": 67
+  },
+  {
+   "cat": "mixed",
+   "text": "Total amount payable કુલ ચૂકવવાપાત્ર રકમ છે.",
+   "expect": "en+gu",
+   "id": 68
+  },
+  {
+   "cat": "mixed",
+   "text": "કૃપા કરીને invoice ની copy મોકલો.",
+   "expect": "gu+en",
+   "id": 69
+  },
+  {
+   "cat": "mixed",
+   "text": "Please submit the form आज संध्याकाळपर्यंत अर्ज जमा करा.",
+   "expect": "en+mr",
+   "id": 70
+  },
+  {
+   "cat": "mixed",
+   "text": "Please submit the form आज बेलुकासम्म निवेदन पेश गर्नुहोस्।",
+   "expect": "en+ne",
+   "id": 71
+  },
+  {
+   "cat": "mixed",
+   "text": "कृपया बिल भेजें और કૃપા કરીને બિલ મોકલો.",
+   "expect": "hi+gu",
+   "id": 72
+  },
+  {
+   "cat": "mixed",
+   "text": "The meeting is scheduled for Monday. बैठक सोमवार को सुबह दस बजे होगी।",
+   "expect": "en+hi",
+   "id": 73
+  },
+  {
+   "cat": "digits",
+   "text": "12345",
+   "expect": "und",
+   "id": 74
+  },
+  {
+   "cat": "digits",
+   "text": "०१२३४५",
+   "expect": "und",
+   "id": 75
+  },
+  {
+   "cat": "digits",
+   "text": "૧૨૩૪૫",
+   "expect": "und",
+   "id": 76
+  },
+  {
+   "cat": "digits",
+   "text": "15/08/2024",
+   "expect": "und",
+   "id": 77
+  },
+  {
+   "cat": "digits",
+   "text": "₹ 1,25,000.00",
+   "expect": "und",
+   "id": 78
+  },
+  {
+   "cat": "out_of_set",
+   "text": "অনুগ্রহ করে আবেদনপত্রের সাথে পরিচয়পত্র জমা দিন।",
+   "expect": "und",
+   "true_lang": "bn",
+   "id": 79
+  },
+  {
+   "cat": "out_of_set",
+   "text": "এই মাসের বিদ্যুৎ বিল আগামী সপ্তাহের মধ্যে পরিশোধ করতে হবে।",
+   "expect": "und",
+   "true_lang": "bn",
+   "id": 80
+  },
+  {
+   "cat": "out_of_set",
+   "text": "আমাদের কোম্পানি গ্রামীণ এলাকায় স্বাস্থ্যসেবা প্রদান করে।",
+   "expect": "und",
+   "true_lang": "bn",
+   "id": 81
+  },
+  {
+   "cat": "out_of_set",
+   "text": "সভায় সমস্ত অমীমাংসিত অভিযোগ বিবেচনা করা হবে।",
+   "expect": "und",
+   "true_lang": "bn",
+   "id": 82
+  },
+  {
+   "cat": "out_of_set",
+   "text": "தயவுசெய்து விண்ணப்பத்துடன் உங்கள் அடையாள அட்டையை சமர்ப்பிக்கவும்.",
+   "expect": "und",
+   "true_lang": "ta",
+   "id": 83
+  },
+  {
+   "cat": "out_of_set",
+   "text": "இந்த மாத மின்சார கட்டணத்தை அடுத்த வாரத்திற்குள் செலுத்த வேண்டும்.",
+   "expect": "und",
+   "true_lang": "ta",
+   "id": 84
+  },
+  {
+   "cat": "out_of_set",
+   "text": "எங்கள் நிறுவனம் கிராமப்புறங்களில் சுகாதார சேவைகளை வழங்குகிறது.",
+   "expect": "und",
+   "true_lang": "ta",
+   "id": 85
+  },
+  {
+   "cat": "out_of_set",
+   "text": "கூட்டத்தில் நிலுவையில் உள்ள அனைத்து புகார்களும் பரிசீலிக்கப்படும்.",
+   "expect": "und",
+   "true_lang": "ta",
+   "id": 86
+  },
+  {
+   "cat": "corrupted",
+   "text": "इस\u0000मह\u0000ने\u0000की\u0000बि\u0000ली\u0000का\u0000बि\u0000 अ\u0000ले\u0000सप\u0000ता\u0000 त\u0000 भ\u0000ना\u0000हो\u0000ा।",
+   "expect": "und",
+   "id": 87
+  },
+  {
+   "cat": "corrupted",
+   "text": "આ \u0000હિ\u0000ાન\u0000ં \u0000ીજ\u0000ી \u0000િલ\u0000આવ\u0000ા \u0000ઠવ\u0000ડિ\u0000ા \u0000ુધ\u0000મા\u0000 ભ\u0000વા\u0000ું\u0000રહ\u0000શે\u0000",
+   "expect": "und",
+   "id": 88
+  },
+  {
+   "cat": "corrupted",
+   "text": "à¤à¥à¤ªà¤¯à¤¾ à¤à¤µà¥à¤¦à¤¨ à¤ªà¤¤à¥à¤° à¤à¥ à¤¸à¤¾à¤¥ à¤à¤ªà¤¨à¤¾ à¤ªà¤¹à¤à¤¾à¤¨ à¤ªà¤¤à¥à¤° à¤à¤®à¤¾ à¤à¤°à¥à¤à¥¤",
+   "expect": "und",
+   "id": 89
+  },
+  {
+   "cat": "corrupted",
+   "text": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+   "expect": "und",
+   "id": 90
+  },
+  {
+   "cat": "corrupted",
+   "text": "@@##$$%%^^&&**",
+   "expect": "und",
+   "id": 91
+  }
+ ]
+}
