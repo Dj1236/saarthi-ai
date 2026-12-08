@@ -66,21 +66,18 @@ _LP = _class(_LATIN + "".join(chr(c) for c in range(0x21, 0x7F) if not chr(c).is
 # Anchored at the start of a run and possessive, so long runs without a tab stay linear.
 _TAB_RUN = re.compile(f"(?<![{_HSPACE}])[{_HSPACE_NO_TAB}]*+\t[{_HSPACE}]*+")
 _SPACE_RUN = re.compile(f"[{_HSPACE_NO_TAB}]{{2,}}")  # no tab: runs of 2+ become one space
+# Every character removal_class() removes (\t and \n are kept; \r is gone by then).
+_REMOVABLE = re.compile(
+    "[\x00-\x08\x0b-\x1f\x7f-\x9f\u00ad\ufeff\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]"
+)
 _DEHYPHEN = re.compile(f"(?<={_L})-\n(?={_L})")
 _REFLOW = re.compile(f"(?<={_LP})\n(?={_LP})")
 
 
 def normalize(original: str) -> Normalized:
     text = original.replace("\r\n", "\n").replace("\r", "\n")
-    removed: Counter[str] = Counter()
-    kept: list[str] = []
-    for ch in text:
-        cls = removal_class(ch)
-        if cls is None:
-            kept.append(ch)
-        else:
-            removed[cls] += 1
-    text = unicodedata.normalize("NFC", "".join(kept))
+    removed = Counter(removal_class(c) or "" for c in _REMOVABLE.findall(text))
+    text = unicodedata.normalize("NFC", _REMOVABLE.sub("", text))
     # A run containing a tab becomes one tab; other runs of 2+ become one space; singles stay.
     text = _SPACE_RUN.sub(" ", _TAB_RUN.sub("\t", text))
     text = _EDGE.sub("", text)
