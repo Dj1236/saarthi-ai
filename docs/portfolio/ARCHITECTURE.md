@@ -80,15 +80,15 @@ stateDiagram-v2
     normalizing --> failed: OCR problem, no text
     parsing --> failed: error code, internal error, or timeout/crash with no attempts left
     ocr_processing --> failed: error code, internal error, or timeout/crash with no attempts left
-    parsing --> queued: timeout/crash with attempts left, shutdown, or restart recovery
-    ocr_processing --> queued: timeout/crash with attempts left, shutdown, or restart recovery
+    parsing --> queued: timeout/crash with attempts left, shutdown without a cancel request, or restart recovery
+    ocr_processing --> queued: timeout/crash with attempts left, shutdown without a cancel request, or restart recovery
     parsing --> cancelled
     ocr_processing --> cancelled
 ```
 
-- **Permitted transitions:** the table in `orchestration/states.py`. From an active stage it allows moving forward, ending in any terminal state, or going back to `queued` for a retry. From `queued` it allows only `validating`, `cancelled` and `failed`.
+- **Permitted transitions:** the table in `orchestration/states.py`. From an active stage it allows moving forward, ending in any terminal state, or going back to `queued` for a retry. From `queued` it allows only `validating` and `cancelled`.
 - **Checked transitions:** every move the worker makes goes through `check_transition`. Claiming (`queue.claim`), cancelling a queued run (`queue.request_cancel`) and restart recovery (`queue.recover`) write the status directly in SQL, guarded by `WHERE` clauses, so the table does not check them.
-- **Exercised transitions:** the diagram shows only moves the code makes. The table permits `queued → failed`, but no code path takes it: a queued run is only claimed or cancelled, and restart recovery and the worker's internal-error handler act only on in-progress runs.
+- **Exercised transitions:** the diagram shows only moves the code makes. A queued run is only claimed or cancelled; restart recovery and the worker's internal-error handler act only on in-progress runs. The table used to permit `queued → failed`, which nothing used; it was removed and a test now rejects it.
 - `validating` is committed when a run is claimed. Restart recovery and the internal-error handler can therefore also end a `validating` run: requeued, `failed` (`worker_crashed` or `internal_error`) or `cancelled`. Those three edges are left out of the diagram for readability.
 - `normalizing` is passed through only while results are persisted; real normalisation is M3.
 - `detecting_language` and `extracting_entities` exist in the schema for M3/M4. They are never entered in M2.

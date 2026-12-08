@@ -141,6 +141,7 @@ def test_legal_transitions(current: RunStatus, target: RunStatus) -> None:
     [
         (RunStatus.QUEUED, RunStatus.PARSING),  # must be claimed first
         (RunStatus.QUEUED, RunStatus.COMPLETED),
+        (RunStatus.QUEUED, RunStatus.FAILED),  # a queued run is only claimed or cancelled
         (RunStatus.NORMALIZING, RunStatus.PARSING),  # never backwards
         (RunStatus.OCR_PROCESSING, RunStatus.VALIDATING),
         *[(t, RunStatus.QUEUED) for t in TERMINAL],  # terminal is final
@@ -377,6 +378,61 @@ def test_shutdown_kills_child_and_requeues_without_spending_an_attempt(
     run = session.get_one(ProcessingRun, run_id)
     assert (run.status, run.attempts) == (RunStatus.QUEUED, 0)
     assert list((migrated.data_dir / "tmp").iterdir()) == []
+
+
+def test_cancel_then_shutdown_before_cancel_check_ends_cancelled(
+    migrated: Settings, record: Path, session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Cancel requested, then shutdown before the worker's 0.5 s cancel poll sees it. The
+    runner checks ``stopping`` first, so the outcome is ``shutdown``. That used to requeue the
+    run with ``cancel_requested`` still set: claim skips such runs and recovery ignores queued
+    ones, so it stayed queued for ever."""
+    monkeypatch.setattr(Worker, "_cancel_checker", lambda self, run_id: lambda: False)
+    app = create_app(
+        worker_settings(migrated, job_timeout_base_seconds=60), pipeline=f"{FAKES}:pid_then_hang"
+    )
+    with TestClient(app) as client:
+        run_id = upload(client)
+        pid = int(
+            wait_for(
+                lambda: (
+                    (record / f"{run_id}.pid").exists() and (record / f"{run_id}.pid").read_text()
+                )
+            )
+        )
+        assert client.post(f"/api/runs/{run_id}/cancel").status_code == 202
+    assert not pid_alive(pid)
+    run = session.get_one(ProcessingRun, run_id)
+    assert (run.status, run.error_code, run.attempts) == (RunStatus.CANCELLED, "cancelled", 1)
+    # After a restart nothing is left to claim or recover.
+    assert queue.recover(session) == {"requeued": 0, "failed": 0, "cancelled": 0}
+    assert queue.claim(session) is None
+
+
+def test_cancel_requested_twice_on_running_job(
+    run_app: Callable[..., TestClient], record: Path
+) -> None:
+    client = run_app("pid_then_hang", job_timeout_base_seconds=60)
+    run_id = upload(client)
+    wait_for(lambda: (record / f"{run_id}.pid").exists())
+    assert client.post(f"/api/runs/{run_id}/cancel").status_code == 202
+    assert client.post(f"/api/runs/{run_id}/cancel").status_code in (202, 409)
+    run = wait_terminal(client, run_id)
+    assert (run["status"], run["error_code"]) == ("cancelled", "cancelled")
+    assert client.post(f"/api/runs/{run_id}/cancel").status_code == 409
+
+
+def test_cancel_requested_before_restart_ends_cancelled(
+    migrated: Settings, session: Session
+) -> None:
+    """A run left in progress with a cancel request is cancelled at restart, not rerun."""
+    run = queued_run(session, migrated, b"cancel then restart")
+    run.status, run.attempts, run.cancel_requested = RunStatus.PARSING, 1, True
+    session.commit()
+    app = create_app(worker_settings(migrated), pipeline=f"{FAKES}:ok")
+    with TestClient(app) as client:
+        body = wait_terminal(client, run.id)
+    assert (body["status"], body["error_code"], body["attempts"]) == ("cancelled", "cancelled", 1)
 
 
 def test_db_failure_while_recording_result_fails_run_safely(

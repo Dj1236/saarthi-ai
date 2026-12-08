@@ -135,7 +135,7 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 - **Deadline:** `job_timeout_seconds(ocr_pages)`. It starts at `job_timeout_base_seconds` and is extended when the child reports its OCR page count, capped at `job_timeout_max_seconds`. On expiry the child gets SIGTERM, then SIGKILL after 2 s, and is always reaped.
 - **Retries:** a timeout or crash is retried while `attempts < job_max_attempts`. Deterministic error codes (for example `encrypted_pdf` and `parser_error`) are final.
 - **Cancellation** is checked every 0.5 s while a child runs; the child is killed. A queued run is cancelled at once.
-- **Shutdown** kills running children and requeues their runs without spending an attempt.
+- **Shutdown** kills running children and requeues their runs without spending an attempt. A run with a pending cancel request ends `cancelled` instead.
 - **Abandoned children:** a child polls its parent PID every second and exits if the parent has died, for example after SIGKILL of the API. This is tested in `test_orphaned_child_exits_when_its_parent_dies`.
 - **Restart recovery:** runs left active are requeued, or failed with `worker_crashed` once their attempts are used up. Stale `var/tmp/job-<uuid>` scratch dirs are removed; only that exact name pattern is touched, and symlinks are never followed.
 - **Scratch:** `var/tmp/job-<run id>` (mode 0700) is created by the parent and removed in `finally` after success, failure, timeout, cancel or shutdown.
