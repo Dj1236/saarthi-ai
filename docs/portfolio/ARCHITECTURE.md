@@ -1,6 +1,6 @@
 # Saarthi AI: architecture (as built at the end of M2)
 
-This is the interview-level walkthrough. The maintained reference is [docs/ARCHITECTURE.md](../ARCHITECTURE.md); limits and measurements are in [docs/LIMITS.md](../LIMITS.md). Module paths are relative to `backend/app/`. The code was written with AI coding assistance under the author's direction and review (see PROJECT-SUMMARY).
+This is the interview-level walkthrough. The maintained reference is [docs/ARCHITECTURE.md](../ARCHITECTURE.md); limits and measurements are in [docs/LIMITS.md](../LIMITS.md). Module paths are relative to `backend/app/`. The code was written with AI coding assistance under the author's specification and direction; the author reviewed the acceptance evidence (see PROJECT-SUMMARY).
 
 ## 1. Shape: a modular monolith
 
@@ -78,15 +78,17 @@ stateDiagram-v2
     normalizing --> completed
     normalizing --> partially_completed: OCR problem, some text kept
     normalizing --> failed: OCR problem, no text
-    parsing --> failed: deterministic error code
-    ocr_processing --> failed: deterministic error code
-    parsing --> queued: timeout/crash with attempts left, or shutdown
-    ocr_processing --> queued: timeout/crash with attempts left, or shutdown
+    parsing --> failed: error code, internal error, or timeout/crash with no attempts left
+    ocr_processing --> failed: error code, internal error, or timeout/crash with no attempts left
+    parsing --> queued: timeout/crash with attempts left, shutdown, or restart recovery
+    ocr_processing --> queued: timeout/crash with attempts left, shutdown, or restart recovery
     parsing --> cancelled
     ocr_processing --> cancelled
 ```
 
-- The state machine (`orchestration/states.py`) allows moving forward, moving to any terminal state, or going back to `queued` for a retry. Every move is checked.
+- The state machine (`orchestration/states.py`) checks every move. From an active stage it allows moving forward, ending in any terminal state, or going back to `queued` for a retry. From `queued` it allows only `validating`, `cancelled` and `failed`.
+- The diagram shows the moves the code makes. The table permits `queued → failed`, but no code path takes it: a queued run is only claimed (`queue.claim`) or cancelled (`queue.request_cancel`), and restart recovery and the worker's internal-error handler act only on active runs.
+- `validating` is committed when a run is claimed. Restart recovery and the internal-error handler can therefore also end a `validating` run: requeued, `failed` (`worker_crashed` or `internal_error`) or `cancelled`. Those three edges are left out of the diagram for readability.
 - `normalizing` is passed through only while results are persisted; real normalisation is M3.
 - `detecting_language` and `extracting_entities` exist in the schema for M3/M4. They are never entered in M2.
 

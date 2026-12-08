@@ -2,7 +2,7 @@
 
 These questions and answers are about **this** implementation, at commit `1c5e1ec`. Claims point to code (`backend/app/...`) or to committed evidence. Each answer is the honest one, including where the design falls short.
 
-**AI assistance.** This project was built with AI coding assistance (Claude Code), under my specification, direction and review. Be ready to say so plainly. I defined the requirements, specification and constraints. The assistant proposed the M2 plan and its architecture decisions (D1–D6), and I approved them. I authorised it to merge M2 PRs on its own once CI was green and the change stayed in scope; GitHub shows no formal PR reviews, so do not claim any. I reviewed the acceptance evidence and the outcomes, and required evidence for every claim. I should not claim to have typed every line or to have originated every design. What I can defend is why each decision fits, and each answer below.
+**AI assistance.** This project was built with AI coding assistance (Claude Code), under my specification, direction and review. Be ready to say so plainly. I defined the requirements, specification and constraints. The assistant proposed the M2 plan and its architecture decisions (D1–D6), and I approved them. I authorised it to merge M2 PRs on its own once CI was green and the change stayed in scope; GitHub shows no formal PR reviews, so do not claim any. The "Review log" comments on PRs #7–#13 were written and posted by the assistant under my account; they are not reviews by me. I reviewed the acceptance evidence and the outcomes, and required evidence for every claim. I should not claim to have typed every line or to have originated every design. What I can defend is why each decision fits, and each answer below.
 
 ---
 
@@ -93,7 +93,7 @@ pytesseract writes temp files and shells out to the same CLI anyway. Calling it 
 - Native blocks are always kept, and OCR blocks are added. The page's `text_source` is `native`, `ocr`, `mixed` or `none`.
 
 *Follow-up: "Where did the control-character rule come from?"*
-From my own evaluation.
+From the project's OCR evaluation.
 - Chromium-made Hindi and Gujarati PDFs map some glyphs to U+0000. Their native text had a CER of about 30%, yet scored 1.0 on the original quality check, so 0 of 16 pages were routed to OCR.
 - After the fix, all 12 Indic and mixed pages are routed. OCR CER on those pages is 0.3–3.0%, compared with 29.6–45.1% for their native text.
 - Both runs are committed: `docs/evaluation/results/2026-12-07-5439fc9.json` before and `2ef22a1` after.
@@ -179,7 +179,7 @@ An object is a candidate only if no `document_versions.storage_key` references i
 
 ## Trade-offs and limitations
 
-**Trade-offs I chose:**
+**Trade-offs accepted (proposed by the assistant, approved by me):**
 - Every file is written to disk twice: Starlette's spool, then our staging file. A custom multipart parser was not worth it.
 - DOCX files with embedded ZIP objects are rejected outright, which is safer than partial support.
 - Garbled native text is kept next to the OCR text. Nothing is thrown away, at the cost of the consumer having to choose.
@@ -190,7 +190,7 @@ An object is a candidate only if no `document_versions.storage_key` references i
 - No extraction, entities or product UI (M4).
 - In native PDF text, mixed-script lines come back as two lines.
 - The OCR evaluation is synthetic only.
-- Memory was measured on one machine.
+- Memory was measured on one machine, for the job child and Tesseract only; the API process was not measured.
 - Single instance, localhost only.
 
 *Follow-up: "What would you do next?"*
