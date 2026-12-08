@@ -45,9 +45,9 @@ Licences: Apache-2.0: 2, Apache-2.0 OR BSD-3-Clause: 1, BSD-3-Clause: 8, BSD-3-C
 | typing-inspection | 0.4.5 | MIT |
 | uvicorn | 0.55.0 | BSD-3-Clause |
 
-## Python (backend): dev (40 packages)
+## Python (backend): dev (41 packages)
 
-Licences: Apache-2.0: 10, Apache-2.0 OR BSD-2-Clause: 1, BSD-2-Clause: 2, BSD-3-Clause: 2, MIT: 22, MPL-2.0: 2, PSF-2.0: 1
+Licences: Apache-2.0: 10, Apache-2.0 OR BSD-2-Clause: 1, BSD-2-Clause: 2, BSD-3-Clause: 2, MIT: 22, MPL-2.0: 3, PSF-2.0: 1
 
 | Package | Version | Licence |
 |---|---|---|
@@ -61,6 +61,7 @@ Licences: Apache-2.0: 10, Apache-2.0 OR BSD-2-Clause: 1, BSD-2-Clause: 2, BSD-3-
 | filelock | 4.3.3 | MIT |
 | httpcore2 | 2.18.0 | BSD-3-Clause |
 | httpx2 | 2.18.0 | BSD-3-Clause |
+| hypothesis | 6.170.33 | MPL-2.0 |
 | iniconfig | 2.3.1 | MIT |
 | librt | 0.17.0 | MIT |
 | license-expression | 30.4.4 | Apache-2.0 |
