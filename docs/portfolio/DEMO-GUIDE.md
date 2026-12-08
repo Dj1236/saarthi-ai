@@ -17,10 +17,12 @@ The demo is through the REST API. The product UI arrives in M4; the M1 dashboard
 ## 2. Fresh setup
 
 ```sh
-git clone <your access to the private repo> saarthi-ai && cd saarthi-ai
+gh repo clone Dj1236/saarthi-ai && cd saarthi-ai
 scripts/setup.sh                   # locked installs + database migrations
 scripts/setup.sh --with-browsers   # optional: also Playwright Chromium, for e2e tests and dataset regeneration
 ```
+
+The repository is private: cloning needs a GitHub account with access to it, signed in to the `gh` CLI (`gh auth login`).
 
 The script warns, without failing, if Tesseract or a language pack is missing.
 
@@ -48,9 +50,9 @@ curl -s http://127.0.0.1:8000/api/stats
 ```sh
 API=http://127.0.0.1:8000/api
 D=data/evaluation/ocr
-json() { python3 -c "import sys,json; d=json.load(sys.stdin); print(eval('d'+sys.argv[1]))" "$1"; }
-upload() { curl -s -F "file=@$1" $API/documents | json '["document"]["latest_run"]["id"]'; }  # also works for duplicates
-wait_run() { while :; do s=$(curl -s $API/runs/$1 | json '["status"]'); case $s in completed|partially_completed|failed|cancelled) echo $s; return;; esac; sleep 0.5; done; }
+json() { python3 -c "import sys,json,functools; print(functools.reduce(lambda d,k: d[k], sys.argv[1:], json.load(sys.stdin)))" "$@"; }  # json KEY...: value at that key path
+upload() { curl -s -F "file=@$1" $API/documents | json document latest_run id; }  # also works for duplicates
+wait_run() { while :; do s=$(curl -s $API/runs/$1 | json status); case $s in completed|partially_completed|failed|cancelled) echo $s; return;; esac; sleep 0.5; done; }
 ```
 
 **Step 1: a scanned Hindi PDF, processed by OCR.**

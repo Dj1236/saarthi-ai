@@ -3,32 +3,27 @@
 **Rules for using these:**
 - Every number below comes from a committed file or a CI run, listed under "Evidence" at the end.
 - Claim only what is listed here. The project is **not deployed**, has **no users or customers**, and its OCR figures come from **synthetic** documents.
-- It was built with **AI coding assistance (Claude Code) under my specification, direction and review**. Say so if asked, and do not describe it as hand-written line by line. A suitable phrasing for a résumé or cover letter:
-  > Designed and directed the build of Saarthi AI with an AI coding assistant: I wrote the specification and constraints, made and recorded the architecture decisions, reviewed every PR, and required test and CI evidence for each claim.
+- It was built with **AI coding assistance (Claude Code) under my specification, direction and review**. Say so if asked, and do not describe it as hand-written line by line. GitHub records no formal PR reviews, so do not claim any. A suitable phrasing for a résumé or cover letter:
+  > Defined the specification for a local-first multilingual document-ingestion platform, approved its architecture and implementation plan, directed AI-assisted development (Claude Code), and reviewed the acceptance evidence.
 
-## Version 1: concise
+**Positioning.** Present Saarthi AI M1/M2 as a **document-AI ingestion and evaluation foundation**: ingestion, parsing, OCR, provenance, isolated processing and a measured OCR evaluation.
+- The AI work is the multilingual OCR evaluation and the evidence-driven routing it led to. Lead with that.
+- It is **not** an LLM application. It has no LLM-based document understanding, no trained model, no RAG and no grounded Q&A.
+- M3 (normalisation, language detection) and M4 (structured extraction, entities, document UI) are not started.
 
-- Built a local-first, ₹0 document-ingestion platform for English, Hindi and Gujarati PDFs, scans, Word files and images. It uses FastAPI, SQLite/Alembic and Tesseract OCR, and records page-level provenance for every text block.
+## Version 1: concise (recommended)
+
+- Built a reproducible multilingual OCR evaluation (CER/WER, 144 synthetic samples) for English, Hindi and Gujarati. It found garbled Hindi and Gujarati PDF text layers (glyphs mapped to U+0000; 29.6–45.1% CER) and drove a routing fix; OCR on those pages scored 0.3–3.0% CER.
+- Directed the AI-assisted build of a local-first, ₹0 document-ingestion platform for PDFs, scans, Word files and images (FastAPI, SQLite/Alembic, Tesseract OCR), recording page-level provenance for every text block.
 - Isolated all parsing and OCR in killable child processes, with timeouts, retries, cancellation and crash recovery. Verified end to end on a fresh clone with 178 / 178 functional API checks.
-- Built a reproducible synthetic OCR evaluation (144 samples). It exposed garbled Hindi and Gujarati PDF text layers (29.6–45.1% CER) and drove a routing fix; OCR on those pages scored 0.3–3.0% CER.
 - Kept quality high: 328 backend tests at 95.94% coverage, strict mypy, and 5 CI jobs including a fresh-setup job, a licence-policy check and Playwright end-to-end tests.
 
 ## Version 2: detailed technical
 
-- **Architecture:** designed a modular monolith: FastAPI + SQLAlchemy 2 on SQLite (WAL), Alembic migrations, a content-addressed file store, and a durable SQLite job queue with an atomic claim. No broker and no paid services.
-- **Isolation:** ran parsers in `multiprocessing` spawn children, each in its own process group.
-  - The parent kills the whole group on timeout, cancel or shutdown.
-  - Children exit by themselves if the API dies.
-  - Results cross a pipe as JSON and are re-validated with Pydantic before one atomic database transaction.
-- **OCR:** integrated the Tesseract 5 CLI directly instead of pytesseract. Fixed argv with no shell, PNG on stdin and TSV on stdout, so no temp files; per-page kill timer, a 16 MiB output cap and `OMP_THREAD_LIMIT` per process. Kept word boxes and Tesseract's own confidences, with `null` where Tesseract reports none.
-- **Parsers:** wrote TXT, DOCX (XXE-safe, body order and tables), PDF (pdfplumber + pypdfium2, page by page, native-text quality scoring) and PNG/JPEG (EXIF orientation, decompression-bomb guards) parsers. All feed one canonical page/block model with format-specific `source_location`.
-- **Upload security:** streaming size cap, content-based type detection, ZIP-bomb and image-bomb checks before decompression, macro-file rejection, and storage by hash (no path traversal). A cap on simultaneous uploads answers `429` before reading the body.
-- **Concurrency bugs found and fixed:**
-  - A soak test caught a queue-cap race: 12 runs accepted against a cap of 10. Moved the check under SQLite's write lock.
-  - The acceptance gate caught a retry race on the job scratch directory with 2 workers. Fixed it, with regression tests that fail without each fix.
-- **Startup reconciliation:** deletes unreferenced stored files older than a grace period, under the database write lock, so uploads in flight are never touched.
-- **Evaluation:** CER and WER with our own Levenshtein implementation, NFC-normalised and micro-averaged. 16 synthetic documents in 5 variants give 144 samples, and the dataset regenerates byte-identically from a seed.
-- **Memory:** measured peak RSS with kernel high-water marks inside the real job child. At most 442 MiB over 50 runs on synthetic inputs, and 239 MiB for a 50-page 300 DPI scan. Measured on one Apple M5.
+- **OCR evaluation:** directed a synthetic, seed-reproducible CER/WER benchmark (144 samples, NFC, micro-averaged) that exposed garbled Indic PDF text layers missed by the quality check; routed those pages to OCR (29.6–45.1% → 0.3–3.0% CER).
+- **Secure ingestion:** directed the implementation of streaming uploads with content-based type detection, ZIP- and image-bomb checks, macro rejection and hash-addressed storage, feeding TXT, DOCX, PDF and image parsers into one page/block model with per-block provenance.
+- **Process isolation:** ran all parsing and Tesseract OCR in spawn children with process-group kill, timeouts, cancellation and crash recovery; results are re-validated and saved in one SQLite transaction.
+- **Verification:** soak and acceptance testing caught two concurrency races (queue cap, retry scratch directory), each fixed with a regression test; 328 tests at 95.94% coverage, and peak memory of at most 442 MiB, measured on synthetic inputs on one Apple M5.
 
 ## Version 3: impact-oriented
 
@@ -58,7 +53,7 @@
 
 | Claim | Source |
 |---|---|
-| 328 backend tests passed, 0 skipped; coverage 95.94%; 5 CI jobs green | GitHub Actions run 47957043219 on `main` `1c5e1ec` |
+| 328 backend tests passed, 0 skipped; coverage 95.94%; 5 CI jobs green | GitHub Actions run 47957043219 on `main` `1c5e1ec`; `docs/acceptance/M2-ACCEPTANCE.md` §5 is the durable record, as Actions logs expire |
 | 178 / 178 functional checks on a fresh clone | `docs/acceptance/m2-functional-2026-12-08-1c5e1ec.log`, `docs/acceptance/M2-ACCEPTANCE.md` |
 | 144 samples, 0 failures; native 29.6–45.1% vs OCR 0.3–3.0% CER; 0 of 16 routed before the fix | `docs/evaluation/results/2026-12-07-5439fc9.json`, `2026-12-07-2ef22a1.json`, `2026-12-08-1c5e1ec.json`; `docs/evaluation/README.md` |
 | Byte-identical dataset regeneration | `docs/acceptance/M2-ACCEPTANCE.md` §4 |
