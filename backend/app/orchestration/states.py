@@ -37,7 +37,7 @@ def _allowed(current: RunStatus) -> frozenset[RunStatus]:
     later = STAGES[STAGES.index(current) + 1 :]
     if current is RunStatus.QUEUED:
         # A queued run is either claimed (validating) or cancelled before it starts.
-        return frozenset({RunStatus.VALIDATING, RunStatus.CANCELLED, RunStatus.FAILED})
+        return frozenset({RunStatus.VALIDATING, RunStatus.CANCELLED})
     return frozenset(later) | TERMINAL | {RunStatus.QUEUED}
 
 
