@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import multiprocessing as mp
 import os
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -220,6 +221,30 @@ def test_hanging_parser_times_out_retries_once_then_fails(
         2,
         "processing_timeout",
     )
+
+
+@pytest.mark.parametrize(
+    ("pipeline", "code"), [("hang", "processing_timeout"), ("crash", "worker_crashed")]
+)
+def test_retry_claimed_by_another_worker_gets_a_clean_scratch_dir(
+    run_app: Callable[..., TestClient],
+    monkeypatch: pytest.MonkeyPatch,
+    pipeline: str,
+    code: str,
+) -> None:
+    """Found by the M2 final gate: with 2 workers, the requeued retry could be claimed before
+    the first worker removed ``job-<run id>``. The retry's mkdir then failed and the run ended
+    as ``internal_error`` instead of being retried. A slow rmtree widens that window."""
+    real_rmtree = shutil.rmtree
+
+    def slow_rmtree(path: Any, *args: Any, **kwargs: Any) -> None:
+        time.sleep(0.3)
+        real_rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(shutil, "rmtree", slow_rmtree)
+    client = run_app(pipeline, job_timeout_base_seconds=1, worker_concurrency=2)
+    run = wait_terminal(client, upload(client))
+    assert (run["status"], run["attempts"], run["error_code"]) == ("failed", 2, code)
 
 
 def test_crashing_child_is_worker_crashed_and_api_stays_up(

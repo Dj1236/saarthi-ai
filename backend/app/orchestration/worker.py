@@ -157,13 +157,15 @@ class Worker:
             )
             if outcome.kind == "result":
                 self._adopt_previews(run_id, scratch)
-            try:
-                self._finish(run_id, outcome, time.perf_counter() - t0)
-            except BaseException:
-                shutil.rmtree(self._store.derived_dir(run_id), ignore_errors=True)
-                raise
         finally:
+            # Before _finish: a retry it requeues can be claimed at once by another worker
+            # thread, which creates this same scratch path.
             shutil.rmtree(scratch, ignore_errors=True)
+        try:
+            self._finish(run_id, outcome, time.perf_counter() - t0)
+        except BaseException:
+            shutil.rmtree(self._store.derived_dir(run_id), ignore_errors=True)
+            raise
 
     def _adopt_previews(self, run_id: str, scratch: Path) -> None:
         """Move child-rendered previews (D5) out of scratch. Only ``page-<n>.png`` regular
