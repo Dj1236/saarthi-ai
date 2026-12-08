@@ -130,8 +130,8 @@ It writes `docs/measurements/rss-<date>-<sha>.json`.
 ## 6. Tests
 
 ```sh
-cd backend  && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest --cov
-cd frontend && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e
+(cd backend  && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest --cov)
+(cd frontend && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e)
 ```
 
 **At `1c5e1ec`:** 327 backend tests passed and 1 was skipped on macOS (328 passed, none skipped, on Linux CI). 10 Vitest tests and 2 Playwright tests passed.
