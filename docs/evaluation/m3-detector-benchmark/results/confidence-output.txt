@@ -1,0 +1,57 @@
+1. Scores over the active candidate set sum to 1 (sum of rank())
+   full: 1.000000   restricted: 1.000000
+   full: 1.000000   restricted: 1.000000
+   full: 1.000000   restricted: 1.000000
+2. Input with no n-gram features gives a uniform score
+   '': full ('sr', 0.014084506779909134) (142 model columns, 140 labels; 'sr' folds 2 columns: 2/142 = 0.014085); restricted ('hi', 0.3333333432674408)
+   '   ': full ('sr', 0.014084506779909134) (142 model columns, 140 labels; 'sr' folds 2 columns: 2/142 = 0.014085); restricted ('hi', 0.3333333432674408)
+3. Restricting the candidate set renormalises, so the same text scores higher
+   truth hi  restricted hi 0.7534  full-model score of hi 0.6949  full top hi
+   truth hi  restricted hi 0.9173  full-model score of hi 0.9113  full top hi
+   truth hi  restricted hi 0.9275  full-model score of hi 0.8367  full top hi
+   truth hi  restricted hi 0.9773  full-model score of hi 0.9070  full top hi
+   truth hi  restricted hi 0.9683  full-model score of hi 0.9525  full top hi
+   truth hi  restricted hi 0.9901  full-model score of hi 0.9867  full top hi
+   truth hi  restricted hi 0.7934  full-model score of hi 0.7254  full top hi
+   truth hi  restricted hi 0.8927  full-model score of hi 0.8759  full top hi
+   truth mr  restricted mr 0.8690  full-model score of mr 0.6379  full top mr
+   truth mr  restricted mr 0.9135  full-model score of mr 0.6342  full top mr
+   truth mr  restricted mr 0.8114  full-model score of mr 0.4909  full top mr
+   truth mr  restricted mr 0.6634  full-model score of mr 0.5351  full top mr
+   truth mr  restricted mr 0.9008  full-model score of mr 0.6109  full top mr
+   truth mr  restricted mr 0.9249  full-model score of mr 0.7640  full top mr
+   truth mr  restricted mr 0.8902  full-model score of mr 0.6477  full top mr
+   truth mr  restricted mr 0.7572  full-model score of mr 0.7022  full top mr
+   truth ne  restricted ne 0.8585  full-model score of ne 0.7847  full top ne
+   truth ne  restricted ne 0.9684  full-model score of ne 0.9543  full top ne
+   truth ne  restricted ne 0.9013  full-model score of ne 0.7814  full top ne
+   truth ne  restricted ne 0.9617  full-model score of ne 0.9610  full top ne
+   truth ne  restricted ne 0.6736  full-model score of ne 0.6348  full top ne
+   truth ne  restricted ne 0.8788  full-model score of ne 0.8617  full top ne
+   truth ne  restricted ne 0.8219  full-model score of ne 0.7976  full top ne
+   truth ne  restricted ne 0.8859  full-model score of ne 0.8787  full top ne
+4. Score against length: prefixes of the long hi/mr/ne sentences by letter count
+   <=    5 letters: correct 13/24  score min 0.381 median 0.459 max 0.959
+   <=   10 letters: correct 16/24  score min 0.373 median 0.584 max 0.969
+   <=   15 letters: correct 19/24  score min 0.367 median 0.692 max 0.963
+   <=   20 letters: correct 23/24  score min 0.406 median 0.701 max 0.936
+   <=   25 letters: correct 22/24  score min 0.426 median 0.741 max 0.959
+   <=   30 letters: correct 24/24  score min 0.573 median 0.790 max 0.968
+   <=   40 letters: correct 24/24  score min 0.571 median 0.811 max 0.977
+   <= 1000 letters: correct 24/24  score min 0.663 median 0.893 max 0.990
+5. Accuracy above and below a threshold, over all prefixes in 4 (n = 192; not a calibration study)
+   threshold 0.4: >= has 160/179 correct; < has 5/13 correct
+   threshold 0.5: >= has 148/155 correct; < has 17/37 correct
+   threshold 0.6: >= has 130/130 correct; < has 35/62 correct
+   threshold 0.7: >= has 106/106 correct; < has 59/86 correct
+   threshold 0.8: >= has 74/74 correct; < has 91/118 correct
+   threshold 0.9: >= has 30/30 correct; < has 135/162 correct
+   the same, prefixes of >= 20 letters only
+   threshold 0.4: >= has 117/120 correct; < has 0/0 correct
+   threshold 0.5: >= has 112/113 correct; < has 5/7 correct
+   threshold 0.6: >= has 103/103 correct; < has 14/17 correct
+   threshold 0.7: >= has 84/84 correct; < has 33/36 correct
+6. Repeatability: 1000 calls on one input return the same float
+   distinct values: 1
+7. Input handling inside py3langid: all-uppercase text is lowercased; text is NFC-normalised
+   'THE INVOICE MUST BE PAID WITHIN THIRTY DAYS' -> ('en', 0.9883058071136475)

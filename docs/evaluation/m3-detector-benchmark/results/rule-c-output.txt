@@ -1,0 +1,53 @@
+  BAD 66 mixed expect=en+hi note= -> en conf=0.90191251039505 [('en', 0.5405)] mixed=False script=Latn skipped=False
+  BAD 67 mixed expect=hi+en note= -> en conf=None [('en', 0.6)] mixed=False script=Latn skipped=False
+  OK  68 mixed expect=en+gu note= -> gu conf=None [('gu', 0.5135), ('en', 0.4865)] mixed=True script=Gujr skipped=False
+  OK  69 mixed expect=gu+en note= -> gu conf=None [('gu', 0.5926), ('en', 0.4074)] mixed=True script=Gujr skipped=False
+  OK  70 mixed expect=en+mr note= -> mr conf=0.9189 [('mr', 0.587), ('en', 0.413)] mixed=True script=Deva skipped=False
+  OK  71 mixed expect=en+ne note= -> ne conf=0.7865 [('ne', 0.6122), ('en', 0.3878)] mixed=True script=Deva skipped=False
+  BAD 72 mixed expect=hi+gu note= -> gu conf=None [('gu', 0.5312)] mixed=False script=Gujr skipped=False
+  OK  73 mixed expect=en+hi note= -> en conf=0.9533284902572632 [('en', 0.5455), ('hi', 0.4545)] mixed=True script=Latn skipped=False
+  OK  s16 unsupported_devanagari expect=und note=sa -> und conf=None [] mixed=False script=Deva skipped=False
+  OK  s17 unsupported_devanagari expect=und note=gom -> und conf=None [] mixed=False script=Deva skipped=False
+  BAD s18 unsupported_devanagari expect=und note=bho -> hi conf=0.9472 [('hi', 1.0)] mixed=False script=Deva skipped=False
+  OK  s19 mixed_unsupported expect=en+unassigned note=en+bn, English majority -> en conf=0.9933290481567383 [('en', 0.7746)] mixed=False script=Latn skipped=False
+  OK  s20 mixed_unsupported expect=und note=en+ta, Tamil majority -> und conf=None [('en', 0.3485)] mixed=False script=Taml skipped=False
+  OK  s21 mojibake expect=und note=hi UTF-8 read as cp1252 -> und conf=None [] mixed=False script=Latn skipped=False
+  OK  s22 mojibake expect=und note=gu UTF-8 read as cp1252 -> und conf=None [] mixed=False script=Latn skipped=False
+  OK  s23 mojibake expect=und note=en UTF-16 read as latin-1 (NULs) -> und conf=None [] mixed=False script=Latn skipped=True
+
+== correct by category
+  long                     40/40
+  short                    20/20
+  ambiguous                6/6
+  mixed                    5/8
+  digits                   5/5
+  out_of_set               8/8
+  corrupted                5/5
+  empty                    4/4
+  digits_symbols           4/4
+  unsupported_script       5/5
+  unsupported_latin        3/3
+  unsupported_devanagari   2/3
+  mixed_unsupported        2/2
+  mojibake                 3/3
+  control                  3/3
+  replacement_char         1/1
+
+== confusion matrix (rows = truth, cols = predicted), n = 110 single-label rows
+  truth    en    hi    gu    mr    ne   und
+     en     8     0     0     0     0     4
+     hi     0     9     0     0     0     4
+     gu     0     0     8     0     0     4
+     mr     0     0     0     8     0     4
+     ne     0     0     0     0     8     4
+    und     0     1     0     0     0    48
+
+== per language (precision = correct / predicted, recall = correct / truth)
+  en: precision 8/8  recall 8/12
+  hi: precision 9/10  recall 9/13
+  gu: precision 8/8  recall 8/12
+  mr: precision 8/8  recall 8/12
+  ne: precision 8/8  recall 8/12
+
+== supported-truth rows: 61; answered (not und) 41; abstained 20; accuracy among answered 41/41
+== und-truth rows: 49; correctly und 48; wrongly given a supported label 1

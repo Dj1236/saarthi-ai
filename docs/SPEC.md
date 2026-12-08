@@ -11,7 +11,7 @@ Saarthi AI is a local-first, multilingual document intelligence platform. It tur
 | Item | Finding | Consequence |
 |---|---|---|
 | OS / CPU | macOS 27.2.1, Apple Silicon arm64, 10 cores, 16 GB RAM | CPU-only pipeline is fine. No CUDA. |
-| Python | 3.13.15 (system), 3.12.14 available; `uv` 0.12.5 | Target **Python 3.12** (lingua requires ≥3.12; widest wheel coverage). `uv` for env + lockfile. |
+| Python | 3.13.15 (system), 3.12.14 available; `uv` 0.12.5 | Target **Python 3.12** (widest wheel coverage). `uv` for env + lockfile. |
 | Node | Node 26.5.0, npm 11.17.0, bun 1.4.4 | Use **npm** (`package-lock.json`) for the widest CI reproducibility. |
 | OCR | `tesseract` **not installed**; Homebrew formula 5.5.5 (Apache-2.0) available | Needs an approved install (see IMPLEMENTATION-PLAN §0). |
 | Local LLM | Ollama 0.40.16 with `qwen3:4b-instruct-2507-q4_K_M`, `qwen3:8b`, `qwen2.5:1.5b` already pulled | Optional LLM extraction can run with **no new download**. |
@@ -43,7 +43,7 @@ A single local operator, such as an analyst or developer. They upload documents,
 ## 3. Scope
 
 ### 3.1 First half (this assignment)
-Ingestion, validation, storage, versioning, parsing (PDF/DOCX/TXT/PNG/JPEG), OCR, normalisation, canonical document model, language detection (EN/HI/GU and mixed), configurable schema-driven extraction with evidence, deterministic entity extraction, a DB-backed job runner, a REST API, a React inspection UI, a synthetic evaluation set, tests and CI.
+Ingestion, validation, storage, versioning, parsing (PDF/DOCX/TXT/PNG/JPEG), OCR, normalisation, canonical document model, language detection (EN/HI/GU/MR/NE and mixed), configurable schema-driven extraction with evidence, deterministic entity extraction, a DB-backed job runner, a REST API, a React inspection UI, a synthetic evaluation set, tests and CI.
 
 ### 3.2 Second half (designed for, NOT built now)
 RAG pipeline, embeddings and vector store, hybrid/semantic search, grounded Q&A, multi-hop reasoning, citation-verification engine, agent workflows, model-serving infrastructure, benchmark dashboard, cloud deployment, V1 release. Integration points are listed in ARCHITECTURE.md §10.
@@ -96,25 +96,49 @@ IDs are referenced by tests and acceptance criteria.
 - **FR-OCR-5** OCR text is stored as original text. It is never translated.
 
 ### 4.4 Normalisation (FR-NORM)
-- **FR-NORM-1** `normalized_text` = Unicode NFC, then:
-  - Strip C0/C1 control characters except `\n` and `\t`.
-  - Remove soft hyphens (U+00AD) and BOMs.
-  - Collapse runs of horizontal whitespace.
+- **FR-NORM-1** `normalized_text` = line endings unified to `\n`, Unicode NFC, then:
+  - Strip C0/C1 control characters except `\n` and `\t`, and DEL.
+  - Remove soft hyphens (U+00AD), BOMs (U+FEFF) and bidirectional control characters.
+  - Collapse runs of horizontal whitespace. A single NBSP or narrow NBSP is kept.
   - Trim lines.
-- **FR-NORM-2** Never removed or altered: ZWJ/ZWNJ (U+200D/U+200C), nukta, virama, matras, danda/double danda, Indic digits, diacritics and punctuation.
+
+  The exact character table is in M3-PLAN §4. `original_text` is never changed.
+- **FR-NORM-2** Never removed: ZWJ/ZWNJ (U+200D/U+200C), ZWSP (U+200B), nukta, virama, matras, danda/double danda, Indic digits, diacritics and punctuation. *(Amended 2026-12-08: canonical equivalence.)*
+  - NFC may change how these are encoded, but only where Unicode canonical equivalence requires it:
+    - U+0958–U+095F are composition exclusions, so NFC stores each as its base consonant followed by nukta U+093C.
+    - Sequences of combining marks are put in canonical order.
+  - `normalized_text` therefore stays canonically equivalent to `original_text`, apart from the FR-NORM-1 removals and whitespace rules. Tests assert canonical equivalence for these characters, not identical code points.
+  - The Unicode version used is recorded on the run (FR-VER-3).
 - **FR-NORM-3** Line-end de-hyphenation and paragraph reflow apply only to Latin-script runs.
 - **FR-NORM-4** Repeated header/footer detection applies to PDFs with 3 or more pages. A line repeated at the same position on at least 60% of pages is tagged `block_type=header|footer`. It is kept, not deleted.
 - **FR-NORM-5** Comparison helpers (search and evidence matching) use NFKC + casefold + whitespace folding at query time only. This form is never stored as the normalised text.
 
 ### 4.5 Language (FR-LANG)
+*(Amended 2026-12-08: lingua was replaced, because it has no Nepali and its wheel exceeds the 150 MB limit. The detector choice, its measurements and the exact algorithm are in M3-PLAN §5 and `docs/evaluation/m3-detector-benchmark/`. "Letters" means Unicode categories L\* and M\*.)*
 - **FR-LANG-1** Detection happens per block in two stages:
-  - (1) Deterministic Unicode **script** profile (Latin, Devanagari, Gujarati, other), by character share.
-  - (2) `lingua` language confidence, restricted to the languages that are plausible for the detected scripts.
-- **FR-LANG-2** Each block gets `language` (ISO 639-1 or `und`), `language_confidence` (lingua's value, or `null`), `script` and `is_mixed`.
-- **FR-LANG-3** The result is `und` with `uncertain=true` when the text has fewer than 20 letters, or when the top confidence is below 0.5.
-- **FR-LANG-4** Mixed text: lingua `detect_multiple_languages_of` produces a per-language character share for the block.
-- **FR-LANG-5** Page and document language are the character-weighted distribution of their blocks: a `primary` language plus `languages: [{code, share}]`. The document is never forced to one label.
-- **FR-LANG-6** Devanagari text is detected as Hindi with a confidence value; it is not assumed to be Hindi. Marathi and Nepali are in the candidate set so that a confusion is visible rather than hidden.
+  - (1) A deterministic Unicode **script** profile, by letter count, reported as an ISO 15924 code.
+  - (2) **py3langid**, a pinned offline n-gram model, for Latin runs and for the block's Devanagari letters. Gujarati letters are assigned `gu` by script. Devanagari letters are classified among `hi`, `mr` and `ne` only after the unrestricted model's top label is one of those three.
+- **FR-LANG-2** Each block gets:
+  - `language`: a supported code, or `und`.
+  - `languages`: `[{code, share}]` over the block's letters.
+  - `language_confidence`: the detector's score among the recorded candidate set, or `null` when no model decided (Gujarati by script; Latin runs under 20 letters). The score is the model's uncalibrated softmax output. It is never described as a probability, and it is never invented.
+  - `language_uncertain`: `true` exactly when an evaluated block is `und`; `null` for runs made before M3.
+  - `script`.
+  - `is_mixed`: derived from `languages`.
+- **FR-LANG-3** The result is `und` with `language_uncertain=true` when:
+  - the block has fewer than 20 letters, or no letters at all;
+  - the detector score is below 0.5;
+  - the supported languages cover less than half of the block's letters;
+  - the text is in an unsupported language or script (FR-LANG-7);
+  - the block contains a control character (C0 except tab, newline and carriage return; DEL; C1). Such blocks are skipped, their text and provenance are kept, and the run gets a count-only warning.
+- **FR-LANG-4** Mixed text: a language's share is its assigned letters divided by all the block's letters, so shares sum to at most 1 and the remainder is unassigned. A block is mixed when at least two languages each have a share of 0.20 or more (exactly 0.20 counts). Devanagari fragments under 20 letters are left unassigned, never forced into `hi`, `mr` or `ne`.
+- **FR-LANG-5** Page and document language are the letter-weighted distribution of their evaluated blocks: a `primary` language plus `languages: [{code, share}]`. The document is never forced to one label.
+- **FR-LANG-6** The supported set is `en`, `hi`, `gu`, `mr` and `ne`. **Nepali is required:** a detector without `ne` is not acceptable. The detector must run offline, at ₹0, with no model download, within the 150 MB package limit and the 300 MiB added-memory limit. Devanagari text is never assumed to be Hindi. Hindi, Marathi and Nepali are decided by the model, and their confusions are reported in the evaluation rather than hidden.
+- **FR-LANG-7** Unsupported languages and scripts never become a supported label:
+  - Letters in other scripts (for example Bengali, Tamil or Arabic) stay unassigned. The block's `script` still reports the script.
+  - A Latin run whose model label is not `en` stays unassigned.
+  - A Devanagari pool whose unrestricted label is not `hi`, `mr` or `ne` (for example Sanskrit or Konkani) stays unassigned.
+  - Known limit: a Devanagari language the model does not know at all (for example Bhojpuri or Maithili) can still be labelled `hi`. This is disclosed in LIMITS and the API documentation.
 
 ### 4.6 Structured extraction (FR-EXT)
 - **FR-EXT-1** Extraction schemas are JSON definitions, stored immutably and versioned by `(name, version)`. Field types: `string`, `number`, `integer`, `date`, `boolean`, `enum`, `object` (nested) and `array` (of a primitive or an object). Each field has `required`, `description`, `labels` (multilingual anchor phrases) and an optional `pattern`. The definition itself is validated before it is stored.
@@ -213,6 +237,7 @@ blocks               id PK · page_id FK · run_id FK (denormalised for queries)
                      original_text · normalized_text · bbox JSON? · source_location JSON
                      extraction_method(native_pdf|ocr_tesseract|docx_xml|plain_text)
                      confidence? · script · language · language_confidence? · is_mixed
+                     languages JSON? · language_uncertain?   (M3; NULL on runs made before M3)
                      table_data JSON?            INDEX(run_id), INDEX(page_id, sequence)
 entities             id PK · run_id FK · block_id FK · entity_type · text · normalized_value
                      char_start · char_end · method · checksum_valid? · sensitive
@@ -326,8 +351,12 @@ Normalisation and language stages enrich this into the persisted form. The secon
 - **AC-2.6** A parser that hangs is killed at the timeout, gets one retry, then fails with `processing_timeout`.
 
 ### Milestone 3: Multilingual understanding
-- **AC-3.1** Byte-for-byte round-trip: Hindi and Gujarati TXT and DOCX fixtures have `original_text` equal to the source. `normalized_text` equals NFC(source), apart from the whitespace rules. ZWJ and ZWNJ are preserved, tested with explicit code-point assertions.
-- **AC-3.2** Language: on the EN, HI and GU fixtures the expected primary language comes with a confidence value. Mixed EN+HI and EN+GU fixtures report both languages with shares. Text under 20 letters is `und` and `uncertain`.
+- **AC-3.1** Byte-for-byte round-trip: Hindi and Gujarati TXT and DOCX fixtures have `original_text` equal to the source. `normalized_text` equals NFC(source), apart from the FR-NORM-1 removals and whitespace rules. ZWJ and ZWNJ are preserved, tested with explicit code-point assertions. U+0958–U+095F are tested for canonical equivalence (FR-NORM-2).
+- **AC-3.2** Language:
+  - The EN, HI, GU, MR and NE fixtures give the expected primary language. `language_confidence` is the detector score where a model decided, and `null` for Gujarati assigned by script.
+  - Mixed EN+HI and EN+GU fixtures report both languages with shares.
+  - Text under 20 letters is `und` and `language_uncertain`.
+  - Bengali and Tamil fixtures are `und` (FR-LANG-7).
 - **AC-3.3** A PDF with a broken Indic ToUnicode mapping is flagged as having unreliable native text and routed to OCR. This needs a fixture; if none can be generated legitimately, the check is covered by a unit test on the quality heuristic and the limitation is disclosed.
 - **AC-3.4** Re-processing creates run #2. Run #1's pages and blocks are unchanged, and "latest" resolves to run #2.
 

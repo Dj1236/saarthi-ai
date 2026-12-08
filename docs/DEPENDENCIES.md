@@ -7,90 +7,19 @@ no licence metadata are rejected by `scripts/licenses.py --check` in CI. Dual-li
 packages pass if any option is acceptable. Non-package assets (OCR engine, trained
 data, local models, browsers) are covered in [THIRD-PARTY-ASSETS.md](THIRD-PARTY-ASSETS.md).
 
-## Python (backend): runtime (31 packages)
+## Python (backend): runtime (0 packages)
 
-Licences: Apache-2.0: 2, Apache-2.0 OR BSD-3-Clause: 1, BSD-3-Clause: 8, BSD-3-Clause, Apache-2.0, dependency licenses: 1, MIT: 16, MIT-0: 1, MIT-CMU: 1, PSF-2.0: 1
+None.
 
-| Package | Version | Licence |
-|---|---|---|
-| alembic | 1.20.1 | MIT |
-| annotated-doc | 0.0.7 | MIT |
-| annotated-types | 0.8.0 | MIT |
-| anyio | 4.16.0 | MIT |
-| cffi | 2.1.1 | MIT-0 |
-| charset-normalizer | 3.5.3 | MIT |
-| click | 8.5.1 | BSD-3-Clause |
-| cryptography | 51.0.1 | Apache-2.0 OR BSD-3-Clause |
-| fastapi | 0.165.2 | MIT |
-| h11 | 0.16.0 | MIT |
-| idna | 3.21 | BSD-3-Clause |
-| lxml | 6.2.1 | BSD-3-Clause |
-| mako | 1.4.3 | MIT |
-| markupsafe | 3.0.4 | BSD-3-Clause |
-| opentelemetry-api | 1.46.1 | Apache-2.0 |
-| pdfminer-six | 20260107 | MIT |
-| pdfplumber | 0.11.11 | MIT |
-| pillow | 13.0.0 | MIT-CMU |
-| pycparser | 3.12 | BSD-3-Clause |
-| pydantic | 2.14.4 | MIT |
-| pydantic-core | 2.50.5 | MIT |
-| pydantic-settings | 2.16.4 | MIT |
-| pypdfium2 | 5.15.2 | BSD-3-Clause, Apache-2.0, dependency licenses |
-| python-docx | 1.2.0 | MIT |
-| python-dotenv | 1.2.4 | BSD-3-Clause |
-| python-multipart | 0.0.34 | Apache-2.0 |
-| sqlalchemy | 2.1.10 | MIT |
-| starlette | 1.10.0 | BSD-3-Clause |
-| typing-extensions | 4.16.0 | PSF-2.0 |
-| typing-inspection | 0.4.5 | MIT |
-| uvicorn | 0.55.0 | BSD-3-Clause |
+## Python (backend): dev (3 packages)
 
-## Python (backend): dev (40 packages)
-
-Licences: Apache-2.0: 10, Apache-2.0 OR BSD-2-Clause: 1, BSD-2-Clause: 2, BSD-3-Clause: 2, MIT: 22, MPL-2.0: 2, PSF-2.0: 1
+Licences: MIT: 1, MIT OR Apache-2.0: 1, MPL-2.0: 1
 
 | Package | Version | Licence |
 |---|---|---|
-| ast-serialize | 0.13.1 | MIT |
-| boolean-py | 5.0 | BSD-2-Clause |
-| cachecontrol | 0.15.0 | Apache-2.0 |
-| certifi | 2026.11.20 | MPL-2.0 |
-| coverage | 7.18.0 | Apache-2.0 |
-| cyclonedx-python-lib | 11.14.0 | Apache-2.0 |
-| defusedxml | 0.7.1 | PSF-2.0 |
-| filelock | 4.3.3 | MIT |
-| httpcore2 | 2.18.0 | BSD-3-Clause |
-| httpx2 | 2.18.0 | BSD-3-Clause |
-| iniconfig | 2.3.1 | MIT |
-| librt | 0.17.0 | MIT |
-| license-expression | 30.4.4 | Apache-2.0 |
-| markdown-it-py | 4.3.0 | MIT |
-| mdurl | 0.1.2 | MIT |
-| msgpack | 1.2.4 | Apache-2.0 |
-| mypy | 2.4.1 | MIT |
-| mypy-extensions | 1.2.0 | MIT |
-| packageurl-python | 0.17.6 | MIT |
-| packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
-| pathspec | 1.1.1 | MPL-2.0 |
-| pip | 26.3 | MIT |
-| pip-api | 0.0.35 | Apache-2.0 |
-| pip-audit | 2.10.1 | Apache-2.0 |
-| pip-requirements-parser | 32.0.1 | MIT |
-| platformdirs | 4.14.9 | MIT |
-| pluggy | 1.7.0 | MIT |
-| py-serializable | 2.2.0 | Apache-2.0 |
-| pygments | 2.21.0 | BSD-2-Clause |
-| pyparsing | 3.3.3 | MIT |
-| pytest | 9.2.0 | MIT |
-| pytest-cov | 7.1.0 | MIT |
-| requests | 2.34.2 | Apache-2.0 |
-| rich | 15.0.0 | MIT |
-| ruff | 0.17.6 | MIT |
-| sortedcontainers | 2.4.0 | Apache-2.0 |
-| tomli | 2.5.0 | MIT |
-| tomli-w | 1.2.0 | MIT |
-| truststore | 0.10.5 | MIT |
-| urllib3 | 2.8.0 | MIT |
+| certifi | 2026.7.22 | MPL-2.0 |
+| pip | 26.2.1 | MIT |
+| uv | 0.12.5 | MIT OR Apache-2.0 |
 
 ## npm (frontend): runtime (11 packages)
 

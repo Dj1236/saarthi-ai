@@ -1,0 +1,3 @@
+x86_64 wheels (pip download --platform, from an aarch64 container; not installed or run):
+  numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl  15720599 bytes  unpacked 52770964 bytes  sha256 704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507
+  py3langid-0.4.0-py3-none-any.whl  4600605 bytes  unpacked 4614223 bytes  sha256 c25bd038147951ba3a89efe9ec12cc7d2116cb6f311ff8af84ade398a8bc0616

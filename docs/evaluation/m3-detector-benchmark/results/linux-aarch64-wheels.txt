@@ -1,0 +1,7 @@
+arch aarch64; wheels resolved for this platform (with dependencies):
+  numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl  15284117 bytes  sha256 a0750f2156d53446caca85663d0b65d67214e1664b9050454a731ea1418d176a
+  py3langid-0.4.0-py3-none-any.whl  4600605 bytes  sha256 c25bd038147951ba3a89efe9ec12cc7d2116cb6f311ff8af84ade398a8bc0616
+installed footprint (site-packages delta): 70284 KiB
+numpy==2.5.5
+pip==25.3
+py3langid==0.4.0

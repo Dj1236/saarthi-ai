@@ -1,0 +1,202 @@
+{
+ "synthetic": true,
+ "note": "SYNTHETIC supplementary set (v1-supplement): unsupported, empty and corrupted cases that the\n92-item candidate-selection set did not cover. Written by the AI assistant; NOT independently\nverified by a native speaker. 'expect' is the result the proposed M3 rule should give:\na language code, 'und', or 'en+unassigned' (English plus letters of an unsupported script).",
+ "rows": [
+  {
+   "cat": "empty",
+   "text": "",
+   "expect": "und",
+   "note": "",
+   "id": "s0"
+  },
+  {
+   "cat": "empty",
+   "text": " ",
+   "expect": "und",
+   "note": "",
+   "id": "s1"
+  },
+  {
+   "cat": "empty",
+   "text": "\n\t\n",
+   "expect": "und",
+   "note": "",
+   "id": "s2"
+  },
+  {
+   "cat": "empty",
+   "text": " ​",
+   "expect": "und",
+   "note": "",
+   "id": "s3"
+  },
+  {
+   "cat": "digits_symbols",
+   "text": "₹ ५००/-",
+   "expect": "und",
+   "note": "",
+   "id": "s4"
+  },
+  {
+   "cat": "digits_symbols",
+   "text": "૧૫-૦૮-૨૦૨૪",
+   "expect": "und",
+   "note": "",
+   "id": "s5"
+  },
+  {
+   "cat": "digits_symbols",
+   "text": "+91 98765 43210",
+   "expect": "und",
+   "note": "",
+   "id": "s6"
+  },
+  {
+   "cat": "digits_symbols",
+   "text": "---- **** ----",
+   "expect": "und",
+   "note": "",
+   "id": "s7"
+  },
+  {
+   "cat": "unsupported_script",
+   "text": "ਕਿਰਪਾ ਕਰਕੇ ਅਰਜ਼ੀ ਦੇ ਨਾਲ ਆਪਣਾ ਪਛਾਣ ਪੱਤਰ ਜਮ੍ਹਾਂ ਕਰੋ।",
+   "expect": "und",
+   "note": "pa",
+   "id": "s8"
+  },
+  {
+   "cat": "unsupported_script",
+   "text": "براہ کرم درخواست کے ساتھ اپنا شناختی کارڈ جمع کرائیں۔",
+   "expect": "und",
+   "note": "ur",
+   "id": "s9"
+  },
+  {
+   "cat": "unsupported_script",
+   "text": "దయచేసి దరఖాస్తుతో పాటు మీ గుర్తింపు కార్డును సమర్పించండి.",
+   "expect": "und",
+   "note": "te",
+   "id": "s10"
+  },
+  {
+   "cat": "unsupported_script",
+   "text": "Пожалуйста, приложите к заявлению удостоверение личности.",
+   "expect": "und",
+   "note": "ru",
+   "id": "s11"
+  },
+  {
+   "cat": "unsupported_script",
+   "text": "请在申请表中附上您的身份证件，并在截止日期前提交。",
+   "expect": "und",
+   "note": "zh",
+   "id": "s12"
+  },
+  {
+   "cat": "unsupported_latin",
+   "text": "Veuillez joindre votre pièce d'identité à la demande avant vendredi.",
+   "expect": "und",
+   "note": "fr",
+   "id": "s13"
+  },
+  {
+   "cat": "unsupported_latin",
+   "text": "Por favor adjunte su documento de identidad a la solicitud antes del viernes.",
+   "expect": "und",
+   "note": "es",
+   "id": "s14"
+  },
+  {
+   "cat": "unsupported_latin",
+   "text": "Bitte fügen Sie dem Antrag bis Freitag Ihren Personalausweis bei.",
+   "expect": "und",
+   "note": "de",
+   "id": "s15"
+  },
+  {
+   "cat": "unsupported_devanagari",
+   "text": "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः सर्वे भद्राणि पश्यन्तु।",
+   "expect": "und",
+   "note": "sa",
+   "id": "s16"
+  },
+  {
+   "cat": "unsupported_devanagari",
+   "text": "हांव गोंयांत रावता आनी म्हाका कोंकणी भास उलोवंक आवडटा.",
+   "expect": "und",
+   "note": "gom",
+   "id": "s17"
+  },
+  {
+   "cat": "unsupported_devanagari",
+   "text": "हम काल्ह बजार जाइब आ उहाँ से तरकारी कीन के ले आइब।",
+   "expect": "und",
+   "note": "bho",
+   "id": "s18"
+  },
+  {
+   "cat": "mixed_unsupported",
+   "text": "Please submit the signed application form at the district office. অনুগ্রহ করে জমা দিন।",
+   "expect": "en+unassigned",
+   "note": "en+bn, English majority",
+   "id": "s19"
+  },
+  {
+   "cat": "mixed_unsupported",
+   "text": "Total amount payable is due. கட்டணத்தை அடுத்த வாரத்திற்குள் செலுத்த வேண்டும்.",
+   "expect": "und",
+   "note": "en+ta, Tamil majority",
+   "id": "s20"
+  },
+  {
+   "cat": "mojibake",
+   "text": "à¤‡à¤¸ à¤®à¤¹à¥€à¤¨à¥‡ à¤•à¥€ à¤¬à¤¿à¤œà¤²à¥€ à¤•à¤¾ à¤¬à¤¿à¤² à¤…à¤—à¤²à¥‡ à¤¸à¤ªà¥�à¤¤à¤¾à¤¹ à¤¤à¤• à¤­à¤°à¤¨à¤¾ à¤¹à¥‹à¤—à¤¾à¥¤",
+   "expect": "und",
+   "note": "hi UTF-8 read as cp1252",
+   "id": "s21"
+  },
+  {
+   "cat": "mojibake",
+   "text": "àª† àª®àª¹àª¿àª¨àª¾àª¨à«�àª‚ àªµà«€àªœàª³à«€ àª¬àª¿àª² àª†àªµàª¤àª¾ àª…àª àªµàª¾àª¡àª¿àª¯àª¾ àª¸à«�àª§à«€àª®àª¾àª‚ àª­àª°àªµàª¾àª¨à«�àª‚ àª°àª¹à«‡àª¶à«‡.",
+   "expect": "und",
+   "note": "gu UTF-8 read as cp1252",
+   "id": "s22"
+  },
+  {
+   "cat": "mojibake",
+   "text": "P\u0000l\u0000e\u0000a\u0000s\u0000e\u0000 \u0000s\u0000u\u0000b\u0000m\u0000i\u0000t\u0000 \u0000t\u0000h\u0000e\u0000 \u0000s\u0000i\u0000g\u0000n\u0000e\u0000d\u0000 \u0000a\u0000p\u0000p\u0000l\u0000i\u0000c\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000f\u0000o\u0000r\u0000m\u0000 \u0000a\u0000t\u0000 \u0000t\u0000h\u0000e\u0000 \u0000d\u0000i\u0000s\u0000t\u0000r\u0000i\u0000c\u0000t\u0000 \u0000o\u0000f\u0000f\u0000i\u0000c\u0000e\u0000.\u0000",
+   "expect": "und",
+   "note": "en UTF-16 read as latin-1 (NULs)",
+   "id": "s23"
+  },
+  {
+   "cat": "control",
+   "text": "इस महीने की बिजली का बिल अगले सप्ताह तक भरना होगा।",
+   "expect": "und",
+   "note": "C1 NEL inside hi",
+   "id": "s24"
+  },
+  {
+   "cat": "control",
+   "text": "આ મહિનાનું વીજળી બિલ આવતા અઠવાડિયા સુધીમાં ભરવાનું રહેશે.",
+   "expect": "und",
+   "note": "DEL inside gu",
+   "id": "s25"
+  },
+  {
+   "cat": "control",
+   "text": "Please submit the signed application form at the district office.\f",
+   "expect": "und",
+   "note": "form feed after en",
+   "id": "s26"
+  },
+  {
+   "cat": "replacement_char",
+   "text": "इस महीने की ब�जली का ब�ल अगले सप्ताह तक भरना होगा।",
+   "expect": "hi",
+   "note": "U+FFFD for one vowel sign; still >= 20 letters",
+   "id": "s27"
+  }
+ ]
+}
