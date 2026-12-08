@@ -25,10 +25,9 @@ _BIDI = frozenset(
     + "".join(map(chr, range(0x202A, 0x202F)))
     + "".join(map(chr, range(0x2066, 0x206A)))
 )
-_HSPACE = "\t \u00a0\u2000-\u200a\u202f\u205f\u3000"
-_HSPACE_RUN = re.compile(f"[{_HSPACE}]+")
+_HSPACE_NO_TAB = " \u00a0\u2000-\u200a\u202f\u205f\u3000"
+_HSPACE = "\t" + _HSPACE_NO_TAB
 _EDGE = re.compile(f"^[{_HSPACE}]+|[{_HSPACE}]+$", re.MULTILINE)
-_ASCII_PUNCT = "!-/:-@\\[-`{-~"
 
 
 def removal_class(ch: str) -> str | None:
@@ -50,46 +49,25 @@ def is_latin_letter(ch: str) -> bool:
     return unicodedata.category(ch)[0] == "L" and (cp < 0x0250 or 0x1E00 <= cp <= 0x1EFF)
 
 
-def _latin_or_punct(ch: str) -> bool:
-    return is_latin_letter(ch) or re.fullmatch(f"[{_ASCII_PUNCT}]", ch) is not None
-
-
 @dataclass(frozen=True)
 class Normalized:
     text: str
     removed: dict[str, int] = field(default_factory=dict)  # removal class -> count, non-zero only
 
 
-def _collapse(match: re.Match[str]) -> str:
-    run = match.group(0)
-    if "\t" in run:
-        return "\t"
-    return run if len(run) == 1 else " "
+def _class(chars: str) -> str:
+    return "[" + "".join(re.escape(c) for c in chars) + "]"
 
 
-def _latin_rules(text: str) -> str:
-    if "\n" not in text:
-        return text
-    out: list[str] = []
-    i, n = 0, len(text)
-    while i < n:
-        ch = text[i]
-        prev = out[-1] if out else ""
-        nxt = text[i + 1] if i + 1 < n else ""
-        # De-hyphenation: Latin letter, '-', '\n', Latin letter.
-        after = text[i + 2] if i + 2 < n else ""
-        joinable = prev and after and is_latin_letter(prev) and is_latin_letter(after)
-        if ch == "-" and nxt == "\n" and joinable:
-            i += 2
-            continue
-        # Reflow: a single '\n' between Latin letters or ASCII punctuation.
-        if ch == "\n" and prev and nxt and _latin_or_punct(prev) and _latin_or_punct(nxt):
-            out.append(" ")
-            i += 1
-            continue
-        out.append(ch)
-        i += 1
-    return "".join(out)
+_LATIN_RANGE = [*range(0x0250), *range(0x1E00, 0x1F00)]
+_LATIN = "".join(chr(c) for c in _LATIN_RANGE if is_latin_letter(chr(c)))
+_L = _class(_LATIN)
+_LP = _class(_LATIN + "".join(chr(c) for c in range(0x21, 0x7F) if not chr(c).isalnum()))
+# Anchored at the start of a run and possessive, so long runs without a tab stay linear.
+_TAB_RUN = re.compile(f"(?<![{_HSPACE}])[{_HSPACE_NO_TAB}]*+\t[{_HSPACE}]*+")
+_SPACE_RUN = re.compile(f"[{_HSPACE_NO_TAB}]{{2,}}")  # no tab: runs of 2+ become one space
+_DEHYPHEN = re.compile(f"(?<={_L})-\n(?={_L})")
+_REFLOW = re.compile(f"(?<={_LP})\n(?={_LP})")
 
 
 def normalize(original: str) -> Normalized:
@@ -103,9 +81,11 @@ def normalize(original: str) -> Normalized:
         else:
             removed[cls] += 1
     text = unicodedata.normalize("NFC", "".join(kept))
-    text = _HSPACE_RUN.sub(_collapse, text)
+    # A run containing a tab becomes one tab; other runs of 2+ become one space; singles stay.
+    text = _SPACE_RUN.sub(" ", _TAB_RUN.sub("\t", text))
     text = _EDGE.sub("", text)
-    text = _latin_rules(text)
+    # Latin only (FR-NORM-3): de-hyphenation, then reflow of a single newline.
+    text = _REFLOW.sub(" ", _DEHYPHEN.sub("", text))
     return Normalized(text=text, removed=dict(sorted(removed.items())))
 
 

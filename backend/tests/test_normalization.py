@@ -159,6 +159,10 @@ def test_compare_form_not_reachable_from_persistence_code() -> None:
     [
         "a" * (1024 * 1024),  # 1 MiB single line
         "a " * (512 * 1024),
+        "a" + " " * (1024 * 1024) + "b",  # one 1 MiB whitespace run
+        "a" + "\u00a0 " * (256 * 1024) + "\t b",
+        "ab\n" * (350 * 1024),  # 1 MiB of Latin lines: reflow on every line
+        "ab-\ncd " * (128 * 1024),  # de-hyphenation everywhere
         "a" + "̧́" * 5000,  # 10,000 combining marks, mixed classes
         "\u202e" * 100_000 + "x",  # bidi flood
     ],
