@@ -232,9 +232,13 @@ class Worker:
             elif outcome.kind == "cancelled":
                 self._end(run, RunStatus.CANCELLED, "cancelled")
             elif outcome.kind == "shutdown":
-                # Not the document's fault: give the attempt back and let the next start retry.
-                self._move(run, RunStatus.QUEUED)
-                run.attempts = max(0, run.attempts - 1)
+                if run.cancel_requested:
+                    # Cancelled before shutdown: claim skips such runs, so never requeue one.
+                    self._end(run, RunStatus.CANCELLED, "cancelled")
+                else:
+                    # Not the document's fault: give the attempt back and let the next start retry.
+                    self._move(run, RunStatus.QUEUED)
+                    run.attempts = max(0, run.attempts - 1)
             else:  # timeout or crashed: transient, retried while attempts remain
                 code = "processing_timeout" if outcome.kind == "timeout" else "worker_crashed"
                 extra["code"] = code
