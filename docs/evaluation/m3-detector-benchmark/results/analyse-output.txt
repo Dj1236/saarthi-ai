@@ -1,0 +1,114 @@
+
+######## py3langid 0.4.0  deterministic across 3 processes: True
+RSS MiB  baseline 20.1  after import 32.0  after load 321.0  peak 321.9  => added at load 300.9, peak-baseline 301.8
+load s (import + first call): [0.661, 0.658, 0.657]   median 0.658
+latency_raw_ms {'median': 0.047, 'p95': 0.066, 'max': 0.109}
+latency_sys_ms {'median': 0.018, 'p95': 0.026, 'max': 0.053}
+-- raw: confusion on long text (8 per language), rows=true, cols=pred
+         en    hi    gu    mr    ne other   und
+   en     8     0     0     0     0     0     0
+   hi     0     8     0     0     0     0     0
+   gu     0     0     8     0     0     0     0
+   mr     0     0     0     8     0     0     0
+   ne     0     0     0     0     8     0     0
+   en: precision 8/8  recall 8/8;   hi: precision 8/8  recall 8/8;   gu: precision 8/8  recall 8/8;   mr: precision 8/8  recall 8/8;   ne: precision 8/8  recall 8/8;
+   coverage 40/40, accuracy among non-abstained 40/40
+-- sys: confusion on long text (8 per language), rows=true, cols=pred
+         en    hi    gu    mr    ne other   und
+   en     8     0     0     0     0     0     0
+   hi     0     8     0     0     0     0     0
+   gu     0     0     8     0     0     0     0
+   mr     0     0     0     8     0     0     0
+   ne     0     0     0     0     8     0     0
+   en: precision 8/8  recall 8/8;   hi: precision 8/8  recall 8/8;   gu: precision 8/8  recall 8/8;   mr: precision 8/8  recall 8/8;   ne: precision 8/8  recall 8/8;
+   coverage 40/40, accuracy among non-abstained 40/40
+-- short (<20 letters, 4 per lang): raw correct 17/20; raw labels ['en', 'se', 'en', 'en', 'hi', 'hi', 'hi', 'hi', 'ne', 'mr', 'mr', 'mr', 'ne', 'ne', 'hi', 'ne', 'gu', 'gu', 'gu', 'gu']; sys und 20/20
+-- ambiguous Devanagari (6): raw ['ne', 'sa', 'sa', 'sa', 'gom', 'sa'] sys ['und', 'und', 'und', 'und', 'und', 'und']
+-- mixed (8): expect / raw top / raw top3 / sys
+    en+hi | hi | [['hi', '0.9297237992286682'], ['ne', '0.030528543516993523'], ['gom', '0.02443213015794754']] | en ok
+    hi+en | hi | [['hi', '0.9281095862388611'], ['ne', '0.02348964847624302'], ['gom', '0.023135269060730934']] | en ok
+    en+gu | gu | [['gu', '1.0'], ['gcf', '1.2770767950087691e-11'], ['gcr', '3.759310571171959e-12']] | gu ok
+    gu+en | gu | [['gu', '1.0'], ['gcf', '2.0540794759549286e-11'], ['gcr', '8.097830565823028e-12']] | gu ok
+    en+mr | gom | [['gom', '0.45633041858673096'], ['mr', '0.41731396317481995'], ['hi', '0.08365707099437714']] | mr ok
+    en+ne | ne | [['ne', '0.5122669339179993'], ['hi', '0.2689497172832489'], ['sa', '0.09288521856069565']] | ne ok
+    hi+gu | gu | [['gu', '0.9903272986412048'], ['sa', '0.004014397971332073'], ['hi', '0.0034452949184924364']] | gu ok
+    en+hi | hi | [['hi', '0.923809289932251'], ['ne', '0.04943547397851944'], ['mr', '0.012417077086865902']] | en ok
+-- digits (5): raw ['zxx', 'ne', 'gu', 'sr', 'ko'] sys ['und', 'und', 'und', 'und', 'und']
+-- out_of_set (8): raw ['bn', 'bn', 'bn', 'bn', 'ta', 'ta', 'ta', 'ta'] sys ['und', 'und', 'und', 'und', 'und', 'und', 'und', 'und']
+-- corrupted (5): raw ['hi', 'gu', 'yo', 'sr', 'sr'] sys ['hi', 'gu', 'en', 'und', 'und']
+
+######## pycld2 0.42  deterministic across 3 processes: True
+RSS MiB  baseline 20.1  after import 20.4  after load 20.7  peak 26.2  => added at load 0.6, peak-baseline 6.1
+load s (import + first call): [0.512, 0.001, 0.0]   median 0.001
+latency_raw_ms {'median': 0.002, 'p95': 0.003, 'max': 0.013}
+latency_sys_ms {'median': 0.006, 'p95': 0.01, 'max': 0.016}
+-- raw: confusion on long text (8 per language), rows=true, cols=pred
+         en    hi    gu    mr    ne other   und
+   en     8     0     0     0     0     0     0
+   hi     0     8     0     0     0     0     0
+   gu     0     0     8     0     0     0     0
+   mr     0     0     0     8     0     0     0
+   ne     0     0     0     0     8     0     0
+   en: precision 8/8  recall 8/8;   hi: precision 8/8  recall 8/8;   gu: precision 8/8  recall 8/8;   mr: precision 8/8  recall 8/8;   ne: precision 8/8  recall 8/8;
+   coverage 40/40, accuracy among non-abstained 40/40
+-- sys: confusion on long text (8 per language), rows=true, cols=pred
+         en    hi    gu    mr    ne other   und
+   en     8     0     0     0     0     0     0
+   hi     0     8     0     0     0     0     0
+   gu     0     0     8     0     0     0     0
+   mr     0     0     0     8     0     0     0
+   ne     0     0     0     0     8     0     0
+   en: precision 8/8  recall 8/8;   hi: precision 8/8  recall 8/8;   gu: precision 8/8  recall 8/8;   mr: precision 8/8  recall 8/8;   ne: precision 8/8  recall 8/8;
+   coverage 40/40, accuracy among non-abstained 40/40
+-- short (<20 letters, 4 per lang): raw correct 19/20; raw labels ['en', 'en', 'en', 'en', 'hi', 'hi', 'hi', 'hi', 'mr', 'mr', 'mr', 'mr', 'ne', 'ne', 'hi', 'ne', 'gu', 'gu', 'gu', 'gu']; sys und 20/20
+-- ambiguous Devanagari (6): raw ['hi', 'hi', 'ne', 'ne', 'hi', 'hi'] sys ['und', 'und', 'und', 'und', 'und', 'und']
+-- mixed (8): expect / raw top / raw top3 / sys
+    en+hi | hi | [['hi', '68'], ['en', '29'], ['un', '0']] | und lowconf
+    hi+en | hi | [['hi', '62'], ['en', '33'], ['un', '0']] | und lowconf
+    en+gu | gu | [['gu', '73'], ['en', '25'], ['un', '0']] | gu ok
+    gu+en | gu | [['gu', '78'], ['crs', '12'], ['en', '7']] | gu ok
+    en+mr | mr | [['mr', '77'], ['en', '21'], ['un', '0']] | mr ok
+    en+ne | ne | [['ne', '79'], ['en', '19'], ['un', '0']] | ne ok
+    hi+gu | gu | [['gu', '52'], ['hi', '47'], ['un', '0']] | gu ok
+    en+hi | hi | [['hi', '68'], ['en', '30'], ['un', '0']] | und lowconf
+-- digits (5): raw ['un', 'un', 'un', 'un', 'un'] sys ['und', 'und', 'und', 'und', 'und']
+-- out_of_set (8): raw ['bn', 'bn', 'bn', 'bn', 'ta', 'ta', 'ta', 'ta'] sys ['und', 'und', 'und', 'und', 'und', 'und', 'und', 'und']
+-- corrupted (5): raw ['error:error', 'error:error', 'error:error', 'error:error', 'un'] sys ['und', 'und', 'und', 'und', 'und']
+
+######## langdetect 1.0.9  deterministic across 3 processes: True
+RSS MiB  baseline 20.3  after import 21.4  after load 86.6  peak 86.8  => added at load 66.3, peak-baseline 66.5
+load s (import + first call): [0.093, 0.075, 0.075]   median 0.075
+latency_raw_ms {'median': 0.399, 'p95': 1.537, 'max': 6.076}
+latency_sys_ms {'median': 0.154, 'p95': 0.822, 'max': 1.655}
+-- raw: confusion on long text (8 per language), rows=true, cols=pred
+         en    hi    gu    mr    ne other   und
+   en     8     0     0     0     0     0     0
+   hi     0     8     0     0     0     0     0
+   gu     0     0     8     0     0     0     0
+   mr     0     0     0     8     0     0     0
+   ne     0     0     0     0     8     0     0
+   en: precision 8/8  recall 8/8;   hi: precision 8/8  recall 8/8;   gu: precision 8/8  recall 8/8;   mr: precision 8/8  recall 8/8;   ne: precision 8/8  recall 8/8;
+   coverage 40/40, accuracy among non-abstained 40/40
+-- sys: confusion on long text (8 per language), rows=true, cols=pred
+         en    hi    gu    mr    ne other   und
+   en     8     0     0     0     0     0     0
+   hi     0     8     0     0     0     0     0
+   gu     0     0     8     0     0     0     0
+   mr     0     0     0     8     0     0     0
+   ne     0     0     0     0     8     0     0
+   en: precision 8/8  recall 8/8;   hi: precision 8/8  recall 8/8;   gu: precision 8/8  recall 8/8;   mr: precision 8/8  recall 8/8;   ne: precision 8/8  recall 8/8;
+   coverage 40/40, accuracy among non-abstained 40/40
+-- short (<20 letters, 4 per lang): raw correct 16/20; raw labels ['en', 'lt', 'en', 'en', 'ne', 'hi', 'hi', 'hi', 'ne', 'mr', 'mr', 'mr', 'ne', 'hi', 'ne', 'ne', 'gu', 'gu', 'gu', 'gu']; sys und 20/20
+-- ambiguous Devanagari (6): raw ['hi', 'ne', 'mr', 'ne', 'mr', 'mr'] sys ['und', 'und', 'und', 'und', 'und', 'und']
+-- mixed (8): expect / raw top / raw top3 / sys
+    en+hi | en | [['en', '1.0']] | en ok
+    hi+en | en | [['en', '0.714'], ['hi', '0.286']] | en ok
+    en+gu | gu | [['gu', '1.0']] | gu ok
+    gu+en | gu | [['gu', '1.0']] | gu ok
+    en+mr | mr | [['mr', '1.0']] | mr ok
+    en+ne | ne | [['ne', '0.857'], ['en', '0.143']] | ne ok
+    hi+gu | gu | [['gu', '0.571'], ['hi', '0.429']] | gu ok
+    en+hi | en | [['en', '1.0']] | en ok
+-- digits (5): raw ['und', 'ne', 'gu', 'und', 'und'] sys ['und', 'und', 'und', 'und', 'und']
+-- out_of_set (8): raw ['bn', 'bn', 'bn', 'bn', 'ta', 'ta', 'ta', 'ta'] sys ['und', 'und', 'und', 'und', 'und', 'und', 'und', 'und']
+-- corrupted (5): raw ['hi', 'gu', 'vi', 'und', 'und'] sys ['hi', 'gu', 'und', 'und', 'und']

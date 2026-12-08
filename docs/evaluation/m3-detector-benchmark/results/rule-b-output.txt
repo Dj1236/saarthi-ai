@@ -1,0 +1,17 @@
+== long: correct 40/40
+== short: correct 20/20
+== ambiguous: correct 6/6
+    BAD mixed en+hi -> en 0.90191251039505 [('en', 1.0)] 
+    BAD mixed hi+en -> en None [('en', 1.0)] 
+    OK  mixed en+gu -> gu None [('gu', 0.5135), ('en', 0.4865)] MIXED
+    OK  mixed gu+en -> gu None [('gu', 0.5926), ('en', 0.4074)] MIXED
+    OK  mixed en+mr -> mr 0.919 [('mr', 0.587), ('en', 0.413)] MIXED
+    OK  mixed en+ne -> ne 0.787 [('ne', 0.6122), ('en', 0.3878)] MIXED
+    BAD mixed hi+gu -> gu None [('gu', 1.0)] 
+    OK  mixed en+hi -> en 0.9533284902572632 [('en', 0.5455), ('hi', 0.4545)] MIXED
+== mixed: correct 5/8
+== digits: correct 5/5
+== out_of_set: correct 8/8
+    BAD corrupted und -> hi 0.608 [('hi', 1.0)] 
+    BAD corrupted und -> gu None [('gu', 1.0)] 
+== corrupted: correct 3/5
