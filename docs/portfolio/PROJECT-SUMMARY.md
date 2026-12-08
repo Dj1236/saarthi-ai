@@ -1,11 +1,12 @@
 # Saarthi AI: project summary
 
 **Status (2026-12-08):**
-- **M1 (engineering foundation) and M2 (ingestion and parsing): complete.** They passed the acceptance gate in [docs/acceptance/M2-ACCEPTANCE.md](../acceptance/M2-ACCEPTANCE.md).
+- **M1 (engineering foundation): complete.** The author approved it at its milestone handover, before M2 started.
+- **M2 (ingestion and parsing): complete.** It passed the M2 acceptance gate recorded in [docs/acceptance/M2-ACCEPTANCE.md](../acceptance/M2-ACCEPTANCE.md). That gate covers M2 only.
 - **M3 and M4: not started.** M3 is multilingual normalisation and language detection. M4 is structured extraction, entities and the product UI.
 - **The RAG / Q&A half: not started.**
 
-**How it was built:** with AI coding assistance (Claude Code), under the author's specification, direction and review. The author wrote the requirements, approved the architecture and every milestone decision (D1–D6), set the constraints (₹0 budget, local only, no AGPL), and reviewed the PRs and evidence. The AI assistant wrote most of the code, tests and documents. Every number in these portfolio documents comes from a committed file or a CI run named next to it.
+**How it was built:** with AI coding assistance (Claude Code), under the author's specification, direction and review. The author defined the requirements and specification and set the constraints (₹0 budget, local only, no AGPL). The AI assistant proposed the M2 plan and its architecture decisions (D1–D6); the author approved them. The author then authorised the assistant to merge M2 PRs on its own, under explicit conditions: all CI checks green, M2 scope only, no direct commits to `main`. GitHub records no formal PR reviews. The author reviewed the acceptance evidence and the outcomes. The AI assistant wrote most of the code, tests and documents. Every number in these portfolio documents comes from a committed file or a CI run named next to it.
 
 ## Problem
 

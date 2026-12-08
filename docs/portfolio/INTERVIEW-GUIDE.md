@@ -2,7 +2,7 @@
 
 These questions and answers are about **this** implementation, at commit `1c5e1ec`. Claims point to code (`backend/app/...`) or to committed evidence. Each answer is the honest one, including where the design falls short.
 
-**AI assistance.** This project was built with AI coding assistance (Claude Code), under my specification, direction and review. Be ready to say so plainly. I set the requirements and constraints, approved each architecture decision (D1–D6), reviewed the PRs, and required evidence for every claim. I should not claim to have typed every line. What I can defend is every design decision, and each answer below.
+**AI assistance.** This project was built with AI coding assistance (Claude Code), under my specification, direction and review. Be ready to say so plainly. I defined the requirements, specification and constraints. The assistant proposed the M2 plan and its architecture decisions (D1–D6), and I approved them. I authorised it to merge M2 PRs on its own once CI was green and the change stayed in scope; GitHub shows no formal PR reviews, so do not claim any. I reviewed the acceptance evidence and the outcomes, and required evidence for every claim. I should not claim to have typed every line or to have originated every design. What I can defend is why each decision fits, and each answer below.
 
 ---
 
@@ -29,7 +29,7 @@ I also rely on its **single write lock** for correctness:
 - Orphan reconciliation takes the same lock first.
 
 *Follow-up: "What breaks at scale?"*
-Write throughput, and holding the lock while an object is moved. With Postgres I would use `SELECT … FOR UPDATE` or advisory locks, and a separate reconciliation design. SPEC lists Postgres as a revisit for the second half.
+Write throughput, and holding the lock while an object is moved. With Postgres I would use `SELECT … FOR UPDATE` or advisory locks, and a separate reconciliation design. `docs/ARCHITECTURE.md` §3 lists Postgres as a revisit for the second half.
 
 ## Isolation, timeouts, cancellation
 
@@ -150,7 +150,7 @@ The flow is: stream to `var/tmp/<hex>.part` (0600, `O_EXCL | O_NOFOLLOW`) → en
 - **Rejected at upload, with nothing stored:**
   - spoofed extensions
   - macro-enabled Office files
-  - ZIP bombs: entry count, total size, compression ratio, ZIP64 and nested archives are all checked before anything is extracted
+  - ZIP bombs: ZIP64, entry count, total uncompressed size and compression ratio are checked from the archive metadata before any entry is decompressed. The nested-archive check then reads the first 4 bytes of each entry, so no entry is ever fully decompressed during the check (`ingestion/sniff.py`)
   - image bombs: pixel counts are checked from the header
 - **Other protections:**
   - stored by hash only, so no path traversal
