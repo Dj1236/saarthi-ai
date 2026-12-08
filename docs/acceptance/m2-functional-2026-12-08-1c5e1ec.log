@@ -1,0 +1,187 @@
+== A. dev server from the fresh clone (scripts/dev.sh, default settings)
+PASS TXT en+hi+gu: upload 201  [201]
+PASS TXT en+hi+gu: run queued with the response
+PASS TXT en+hi+gu: final status  [completed]
+PASS TXT en+hi+gu: parser metadata + identity normaliser (D4)  [{'name': 'txt', 'version': '1'}]
+PASS TXT en+hi+gu: page text_source / ocr_status  [native/not_needed/q=None]
+PASS TXT en+hi+gu: blocks with provenance  [3 blocks, methods=['plain_text'], unit=None]
+PASS TXT en+hi+gu: page image 404
+PASS DOCX en+hi+gu + table: upload 201  [201]
+PASS DOCX en+hi+gu + table: run queued with the response
+PASS DOCX en+hi+gu + table: final status  [completed]
+PASS DOCX en+hi+gu + table: parser metadata + identity normaliser (D4)  [{'name': 'docx', 'version': '1+python-docx-1.2.0'}]
+PASS DOCX en+hi+gu + table: page text_source / ocr_status  [native/not_needed/q=None]
+PASS DOCX en+hi+gu + table: blocks with provenance  [4 blocks, methods=['docx_xml'], unit=None]
+PASS DOCX en+hi+gu + table: page image 404
+PASS native PDF en: upload 201  [201]
+PASS native PDF en: run queued with the response
+PASS native PDF en: final status  [completed]
+PASS native PDF en: parser metadata + identity normaliser (D4)  [{'name': 'pdf', 'version': '1+pdfplumber-0.11.11+pypdfium2-5.15.2'}]
+PASS native PDF en: page text_source / ocr_status  [native/not_needed/q=1.0]
+PASS native PDF en: blocks with provenance  [1 blocks, methods=['native_pdf'], unit=pt]
+PASS native PDF en: page image 200
+PASS native PDF en: CER of native text vs truth (informational)  [0.0%]
+PASS native PDF hi (garbled layer, routed to OCR): upload 201  [201]
+PASS native PDF hi (garbled layer, routed to OCR): run queued with the response
+PASS native PDF hi (garbled layer, routed to OCR): final status  [completed]
+PASS native PDF hi (garbled layer, routed to OCR): parser metadata + identity normaliser (D4)  [{'name': 'pdf', 'version': '1+pdfplumber-0.11.11+pypdfium2-5.15.2'}]
+PASS native PDF hi (garbled layer, routed to OCR): page text_source / ocr_status  [mixed/done/q=0.8754]
+PASS native PDF hi (garbled layer, routed to OCR): blocks with provenance  [11 blocks, methods=['native_pdf', 'ocr_tesseract'], unit=pt]
+PASS native PDF hi (garbled layer, routed to OCR): page image 200
+PASS native PDF hi (garbled layer, routed to OCR): CER of OCR text vs truth (informational)  [2.6%]
+PASS native PDF gu (garbled layer, routed to OCR): upload 201  [201]
+PASS native PDF gu (garbled layer, routed to OCR): run queued with the response
+PASS native PDF gu (garbled layer, routed to OCR): final status  [completed]
+PASS native PDF gu (garbled layer, routed to OCR): parser metadata + identity normaliser (D4)  [{'name': 'pdf', 'version': '1+pdfplumber-0.11.11+pypdfium2-5.15.2'}]
+PASS native PDF gu (garbled layer, routed to OCR): page text_source / ocr_status  [mixed/done/q=0.96]
+PASS native PDF gu (garbled layer, routed to OCR): blocks with provenance  [13 blocks, methods=['native_pdf', 'ocr_tesseract'], unit=pt]
+PASS native PDF gu (garbled layer, routed to OCR): page image 200
+PASS native PDF gu (garbled layer, routed to OCR): CER of OCR text vs truth (informational)  [2.8%]
+PASS scanned PDF en clean: upload 201  [201]
+PASS scanned PDF en clean: run queued with the response
+PASS scanned PDF en clean: final status  [completed]
+PASS scanned PDF en clean: parser metadata + identity normaliser (D4)  [{'name': 'pdf', 'version': '1+pdfplumber-0.11.11+pypdfium2-5.15.2'}]
+PASS scanned PDF en clean: page text_source / ocr_status  [ocr/done/q=None]
+PASS scanned PDF en clean: blocks with provenance  [12 blocks, methods=['ocr_tesseract'], unit=pt]
+PASS scanned PDF en clean: page image 200
+PASS scanned PDF en clean: CER of OCR text vs truth (informational)  [0.0%]
+PASS scanned PDF hi degraded: upload 201  [201]
+PASS scanned PDF hi degraded: run queued with the response
+PASS scanned PDF hi degraded: final status  [completed]
+PASS scanned PDF hi degraded: parser metadata + identity normaliser (D4)  [{'name': 'pdf', 'version': '1+pdfplumber-0.11.11+pypdfium2-5.15.2'}]
+PASS scanned PDF hi degraded: page text_source / ocr_status  [ocr/done/q=None]
+PASS scanned PDF hi degraded: blocks with provenance  [12 blocks, methods=['ocr_tesseract'], unit=pt]
+PASS scanned PDF hi degraded: page image 200
+PASS scanned PDF hi degraded: CER of OCR text vs truth (informational)  [0.0%]
+PASS scanned PDF gu clean: upload 201  [201]
+PASS scanned PDF gu clean: run queued with the response
+PASS scanned PDF gu clean: final status  [completed]
+PASS scanned PDF gu clean: parser metadata + identity normaliser (D4)  [{'name': 'pdf', 'version': '1+pdfplumber-0.11.11+pypdfium2-5.15.2'}]
+PASS scanned PDF gu clean: page text_source / ocr_status  [ocr/done/q=None]
+PASS scanned PDF gu clean: blocks with provenance  [10 blocks, methods=['ocr_tesseract'], unit=pt]
+PASS scanned PDF gu clean: page image 200
+PASS scanned PDF gu clean: CER of OCR text vs truth (informational)  [0.3%]
+PASS PNG hi: upload 201  [201]
+PASS PNG hi: run queued with the response
+PASS PNG hi: final status  [completed]
+PASS PNG hi: parser metadata + identity normaliser (D4)  [{'name': 'image', 'version': '1+pillow-13.0.0'}]
+PASS PNG hi: page text_source / ocr_status  [ocr/done/q=None]
+PASS PNG hi: blocks with provenance  [12 blocks, methods=['ocr_tesseract'], unit=px]
+PASS PNG hi: page image 200
+PASS PNG hi: CER of OCR text vs truth (informational)  [0.0%]
+PASS PNG gu: upload 201  [201]
+PASS PNG gu: run queued with the response
+PASS PNG gu: final status  [completed]
+PASS PNG gu: parser metadata + identity normaliser (D4)  [{'name': 'image', 'version': '1+pillow-13.0.0'}]
+PASS PNG gu: page text_source / ocr_status  [ocr/done/q=None]
+PASS PNG gu: blocks with provenance  [12 blocks, methods=['ocr_tesseract'], unit=px]
+PASS PNG gu: page image 200
+PASS PNG gu: CER of OCR text vs truth (informational)  [6.2%]
+PASS JPEG en+gu: upload 201  [201]
+PASS JPEG en+gu: run queued with the response
+PASS JPEG en+gu: final status  [completed]
+PASS JPEG en+gu: parser metadata + identity normaliser (D4)  [{'name': 'image', 'version': '1+pillow-13.0.0'}]
+PASS JPEG en+gu: page text_source / ocr_status  [ocr/done/q=None]
+PASS JPEG en+gu: blocks with provenance  [9 blocks, methods=['ocr_tesseract'], unit=px]
+PASS JPEG en+gu: page image 200
+PASS JPEG en+gu: CER of OCR text vs truth (informational)  [0.6%]
+PASS JPEG en+hi: upload 201  [201]
+PASS JPEG en+hi: run queued with the response
+PASS JPEG en+hi: final status  [completed]
+PASS JPEG en+hi: parser metadata + identity normaliser (D4)  [{'name': 'image', 'version': '1+pillow-13.0.0'}]
+PASS JPEG en+hi: page text_source / ocr_status  [ocr/done/q=None]
+PASS JPEG en+hi: blocks with provenance  [9 blocks, methods=['ocr_tesseract'], unit=px]
+PASS JPEG en+hi: page image 200
+PASS JPEG en+hi: CER of OCR text vs truth (informational)  [1.1%]
+PASS duplicate: 200 + duplicate=true, same version
+PASS new version: 201, version_number 2  [201]
+PASS identical version: 409  [conflict]
+PASS reprocess: 202
+PASS reprocess: earlier run unchanged
+PASS document runs listed (3 runs)  [[1, 1, 2]]
+PASS list/search documents
+PASS download original: attachment + nosniff
+PASS cancel a finished run: 409
+PASS unsupported (EXE named .pdf): 415 unsupported_file_type  [415 unsupported_file_type]
+PASS oversized (25 MiB + 1): 413 file_too_large  [413 file_too_large]
+PASS spoofed (PDF named .png): 415 extension_mismatch  [415 extension_mismatch]
+PASS zip-bomb DOCX: 422 archive_limits_exceeded  [422 archive_limits_exceeded]
+PASS image bomb (50k x 50k PNG header): 422 image_too_large  [422 image_too_large]
+PASS macro-enabled DOCX: 415 macro_enabled_document  [415 macro_enabled_document]
+PASS empty file: 422   [422 empty_file]
+PASS rejected uploads stored nothing  [14 -> 14]
+PASS malformed PDF (truncated): run failed safely  [malformed_pdf]
+PASS garbage PDF: run failed safely  [malformed_pdf]
+PASS encrypted PDF (user password): run failed safely  [encrypted_pdf]
+PASS corrupted DOCX: rejected at upload with a structured error  [415 unsupported_file_type]
+PASS API healthy after hostile inputs
+PASS upload cap: 5th concurrent upload -> 429 too_many_uploads  [429]
+PASS upload cap: slots released after clients disconnect  [201]
+PASS cancel: job child + Tesseract running before cancel  [children=1 tesseract=1]
+PASS cancel: POST cancel 202
+PASS cancel: run cancelled  [cancelled]
+PASS cancel: job child and Tesseract gone  [children=[] tesseract=[]]
+== B. timeout: base 2 s, +1 s per OCR page, max 3 s
+PASS timeout: killed, retried once, then failed processing_timeout  [failed processing_timeout attempts=2]
+PASS timeout: no job child or Tesseract left
+PASS timeout instance: sqlite integrity_check
+PASS timeout instance: foreign_key_check empty
+PASS timeout instance: no run left in an active state  [0]
+PASS timeout instance: every block's run matches its page's run  [0]
+PASS timeout instance: every version's object exists on disk  [1 versions]
+PASS timeout instance: no unreferenced objects  [0]
+PASS timeout instance: var/tmp empty  [[]]
+PASS timeout instance: runs that failed with an error have no pages (one transaction per run)
+== C. queue cap: worker off, max_queued_jobs 3
+PASS queue cap: 201 x3 then 503 queue_full  [[201, 201, 201, 503, 503]]
+PASS queue cap: reprocess also refused 503
+== D. Tesseract missing: partial results
+PASS no OCR: health degraded, ocr unavailable  [unavailable]
+PASS no OCR: PDF with native text -> partially_completed, page unavailable, text kept  [partially_completed unavailable blocks=1]
+PASS no OCR: scan with no text -> failed ocr_unavailable  [ocr_unavailable]
+PASS no-OCR instance: sqlite integrity_check
+PASS no-OCR instance: foreign_key_check empty
+PASS no-OCR instance: no run left in an active state  [0]
+PASS no-OCR instance: every block's run matches its page's run  [0]
+PASS no-OCR instance: every version's object exists on disk  [2 versions]
+PASS no-OCR instance: no unreferenced objects  [0]
+PASS no-OCR instance: var/tmp empty  [[]]
+PASS no-OCR instance: runs that failed with an error have no pages (one transaction per run)
+== E. OCR page cap 2: skipped_limit
+PASS OCR cap: partially_completed, pages 3-5 skipped_limit  [['done', 'done', 'skipped_limit', 'skipped_limit', 'skipped_limit']]
+PASS OCR-cap instance: sqlite integrity_check
+PASS OCR-cap instance: foreign_key_check empty
+PASS OCR-cap instance: no run left in an active state  [0]
+PASS OCR-cap instance: every block's run matches its page's run  [0]
+PASS OCR-cap instance: every version's object exists on disk  [1 versions]
+PASS OCR-cap instance: no unreferenced objects  [0]
+PASS OCR-cap instance: var/tmp empty  [[]]
+PASS OCR-cap instance: runs that failed with an error have no pages (one transaction per run)
+== F. hard kill of the API mid-job, then restart
+PASS restart: job child running before the kill  [['30980']]
+PASS restart: orphaned job child exited by itself (parent watch)  [[]]
+PASS restart: no Tesseract left after the kill  [[]]
+PASS restart: stale .part removed
+PASS restart: stale job scratch dir removed
+PASS restart: old orphan object removed
+PASS restart: recent orphan kept (grace period)
+PASS restart: interrupted run requeued and completed on attempt 2  [completed attempts=2 pages=50]
+PASS restart instance: sqlite integrity_check
+PASS restart instance: foreign_key_check empty
+PASS restart instance: no run left in an active state  [0]
+PASS restart instance: every block's run matches its page's run  [0]
+PASS restart instance: every version's object exists on disk  [1 versions]
+PASS restart instance: no unreferenced objects  [0]
+PASS restart instance: var/tmp empty  [[]]
+PASS restart instance: runs that failed with an error have no pages (one transaction per run)
+== G. dev server database
+PASS dev server: sqlite integrity_check
+PASS dev server: foreign_key_check empty
+PASS dev server: no run left in an active state  [0]
+PASS dev server: every block's run matches its page's run  [0]
+PASS dev server: every version's object exists on disk  [19 versions]
+PASS dev server: no unreferenced objects  [0]
+PASS dev server: var/tmp empty  [[]]
+PASS dev server: runs that failed with an error have no pages (one transaction per run)
+
+178/178 checks passed
