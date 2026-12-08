@@ -88,6 +88,8 @@ Entities, extraction and the product UI stay in M4. Nothing from the second half
 
 `normalized_text = N(original_text)`. `original_text` is never modified. N applies these steps in order:
 
+*Implementation note (PR 3.1):* the step-3 removals run before step 2 (NFC). Deleting a control character between a base letter and a combining mark can create a newly composable pair, so normalising last is what guarantees NFC output. The result is otherwise identical.
+
 1. **Line endings:** `\r\n` and lone `\r` become `\n`.
 2. **NFC**, using Python's `unicodedata` at the Unicode version recorded on the run.
    - NFC is canonical-equivalence normalisation, and it **may change code points**:
