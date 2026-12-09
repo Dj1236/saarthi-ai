@@ -1,0 +1,5007 @@
+{
+ "_note": "SYNTHETIC. Labels known by construction. NOT REVIEWED by any native or competent speaker (M3-PLAN P-7). Results on this set are preliminary.",
+ "version": "saarthi-lang-eval/1",
+ "seed": 20261209,
+ "rows": [
+  {
+   "id": "long-001",
+   "category": "long",
+   "text": "Item description, quantity and unit price are listed in the table below. Students should collect their examination hall tickets from the school office. Payment received with thanks against the electricity bill for the month of June.",
+   "truth": "en",
+   "letters": 193,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-002",
+   "category": "long",
+   "text": "Residents are requested to keep dry waste and wet waste in separate bins. Item description, quantity and unit price are listed in the table below. Your complaint has been registered and an officer will visit within three days.",
+   "truth": "en",
+   "letters": 185,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-003",
+   "category": "long",
+   "text": "Residents are requested to keep dry waste and wet waste in separate bins. Please submit the completed application form at the ward office before Friday. Applicants must attach a passport size photograph and proof of address.",
+   "truth": "en",
+   "letters": 186,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-004",
+   "category": "long",
+   "text": "Item description, quantity and unit price are listed in the table below. Applicants must attach a passport size photograph and proof of address.",
+   "truth": "en",
+   "letters": 119,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-005",
+   "category": "long",
+   "text": "Applicants must attach a passport size photograph and proof of address. Dear Sir, I am writing to request a copy of my property tax receipt.",
+   "truth": "en",
+   "letters": 113,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-006",
+   "category": "long",
+   "text": "Dear Sir, I am writing to request a copy of my property tax receipt. Payment received with thanks against the electricity bill for the month of June. Please submit the completed application form at the ward office before Friday.",
+   "truth": "en",
+   "letters": 186,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-007",
+   "category": "long",
+   "text": "Residents are requested to keep dry waste and wet waste in separate bins. Your complaint has been registered and an officer will visit within three days. Payment received with thanks against the electricity bill for the month of June.",
+   "truth": "en",
+   "letters": 193,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-008",
+   "category": "long",
+   "text": "The annual general meeting of the society will be held in the community hall. Payment received with thanks against the electricity bill for the month of June. Item description, quantity and unit price are listed in the table below.",
+   "truth": "en",
+   "letters": 189,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-009",
+   "category": "long",
+   "text": "Payment received with thanks against the electricity bill for the month of June. Residents are requested to keep dry waste and wet waste in separate bins.",
+   "truth": "en",
+   "letters": 127,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-010",
+   "category": "long",
+   "text": "Kindly update your mobile number in the bank records to receive alerts. Your complaint has been registered and an officer will visit within three days.",
+   "truth": "en",
+   "letters": 125,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-011",
+   "category": "long",
+   "text": "The water supply will remain suspended on Sunday for pipeline maintenance work. Applicants must attach a passport size photograph and proof of address.",
+   "truth": "en",
+   "letters": 127,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-012",
+   "category": "long",
+   "text": "The annual general meeting of the society will be held in the community hall. Please submit the completed application form at the ward office before Friday. Residents are requested to keep dry waste and wet waste in separate bins.",
+   "truth": "en",
+   "letters": 189,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-013",
+   "category": "long",
+   "text": "Please submit the completed application form at the ward office before Friday. The library will stay closed on public holidays and on the second Saturday.",
+   "truth": "en",
+   "letters": 128,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-014",
+   "category": "long",
+   "text": "Your complaint has been registered and an officer will visit within three days. Applicants must attach a passport size photograph and proof of address.",
+   "truth": "en",
+   "letters": 126,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-015",
+   "category": "long",
+   "text": "The library will stay closed on public holidays and on the second Saturday. Applicants must attach a passport size photograph and proof of address. Students should collect their examination hall tickets from the school office.",
+   "truth": "en",
+   "letters": 189,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-016",
+   "category": "long",
+   "text": "The annual general meeting of the society will be held in the community hall. The library will stay closed on public holidays and on the second Saturday.",
+   "truth": "en",
+   "letters": 125,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-017",
+   "category": "long",
+   "text": "Item description, quantity and unit price are listed in the table below. Dear Sir, I am writing to request a copy of my property tax receipt. Residents are requested to keep dry waste and wet waste in separate bins.",
+   "truth": "en",
+   "letters": 172,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-018",
+   "category": "long",
+   "text": "The annual general meeting of the society will be held in the community hall. Residents are requested to keep dry waste and wet waste in separate bins. The water supply will remain suspended on Sunday for pipeline maintenance work.",
+   "truth": "en",
+   "letters": 190,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-019",
+   "category": "long",
+   "text": "The annual general meeting of the society will be held in the community hall. Payment received with thanks against the electricity bill for the month of June.",
+   "truth": "en",
+   "letters": 130,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-020",
+   "category": "long",
+   "text": "Residents are requested to keep dry waste and wet waste in separate bins. Please submit the completed application form at the ward office before Friday.",
+   "truth": "en",
+   "letters": 126,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-021",
+   "category": "long",
+   "text": "Students should collect their examination hall tickets from the school office. Your complaint has been registered and an officer will visit within three days.",
+   "truth": "en",
+   "letters": 133,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-022",
+   "category": "long",
+   "text": "The library will stay closed on public holidays and on the second Saturday. Kindly update your mobile number in the bank records to receive alerts. Dear Sir, I am writing to request a copy of my property tax receipt.",
+   "truth": "en",
+   "letters": 174,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-023",
+   "category": "long",
+   "text": "Item description, quantity and unit price are listed in the table below. Your complaint has been registered and an officer will visit within three days. The library will stay closed on public holidays and on the second Saturday.",
+   "truth": "en",
+   "letters": 187,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-024",
+   "category": "long",
+   "text": "Residents are requested to keep dry waste and wet waste in separate bins. The library will stay closed on public holidays and on the second Saturday. Students should collect their examination hall tickets from the school office.",
+   "truth": "en",
+   "letters": 189,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-025",
+   "category": "long",
+   "text": "Please submit the completed application form at the ward office before Friday. The annual general meeting of the society will be held in the community hall. The water supply will remain suspended on Sunday for pipeline maintenance work.",
+   "truth": "en",
+   "letters": 196,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-026",
+   "category": "long",
+   "text": "The water supply will remain suspended on Sunday for pipeline maintenance work. Residents are requested to keep dry waste and wet waste in separate bins. Dear Sir, I am writing to request a copy of my property tax receipt.",
+   "truth": "en",
+   "letters": 180,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-027",
+   "category": "long",
+   "text": "Applicants must attach a passport size photograph and proof of address. Item description, quantity and unit price are listed in the table below.",
+   "truth": "en",
+   "letters": 119,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-028",
+   "category": "long",
+   "text": "The water supply will remain suspended on Sunday for pipeline maintenance work. Applicants must attach a passport size photograph and proof of address. Payment received with thanks against the electricity bill for the month of June.",
+   "truth": "en",
+   "letters": 194,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-029",
+   "category": "long",
+   "text": "Residents are requested to keep dry waste and wet waste in separate bins. Payment received with thanks against the electricity bill for the month of June.",
+   "truth": "en",
+   "letters": 127,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-030",
+   "category": "long",
+   "text": "Applicants must attach a passport size photograph and proof of address. The water supply will remain suspended on Sunday for pipeline maintenance work. The annual general meeting of the society will be held in the community hall.",
+   "truth": "en",
+   "letters": 190,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-001",
+   "category": "medium",
+   "text": "Payment received with thanks",
+   "truth": "en",
+   "letters": 25,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-002",
+   "category": "medium",
+   "text": "Residents are requested to keep dry waste and",
+   "truth": "en",
+   "letters": 38,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-003",
+   "category": "medium",
+   "text": "Students should collect their",
+   "truth": "en",
+   "letters": 26,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-004",
+   "category": "medium",
+   "text": "Applicants must attach a passport size",
+   "truth": "en",
+   "letters": 33,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-005",
+   "category": "medium",
+   "text": "The library will stay closed on public holidays and on",
+   "truth": "en",
+   "letters": 45,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-006",
+   "category": "medium",
+   "text": "Students should collect",
+   "truth": "en",
+   "letters": 21,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-007",
+   "category": "medium",
+   "text": "Please submit the completed application",
+   "truth": "en",
+   "letters": 35,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-008",
+   "category": "medium",
+   "text": "The annual general meeting",
+   "truth": "en",
+   "letters": 23,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-009",
+   "category": "medium",
+   "text": "The annual general meeting of the society will be held",
+   "truth": "en",
+   "letters": 45,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-010",
+   "category": "medium",
+   "text": "The library will stay closed on public",
+   "truth": "en",
+   "letters": 32,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-011",
+   "category": "medium",
+   "text": "The water supply will remain",
+   "truth": "en",
+   "letters": 24,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-012",
+   "category": "medium",
+   "text": "Payment received with thanks against the",
+   "truth": "en",
+   "letters": 35,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-013",
+   "category": "medium",
+   "text": "Dear Sir, I am writing to request",
+   "truth": "en",
+   "letters": 26,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-014",
+   "category": "medium",
+   "text": "The annual general meeting of",
+   "truth": "en",
+   "letters": 25,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-015",
+   "category": "medium",
+   "text": "Item description, quantity and",
+   "truth": "en",
+   "letters": 26,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-016",
+   "category": "medium",
+   "text": "The water supply will remain suspended on Sunday",
+   "truth": "en",
+   "letters": 41,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-017",
+   "category": "medium",
+   "text": "Residents are requested to keep dry",
+   "truth": "en",
+   "letters": 30,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-018",
+   "category": "medium",
+   "text": "Kindly update your mobile",
+   "truth": "en",
+   "letters": 22,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-019",
+   "category": "medium",
+   "text": "Your complaint has been registered",
+   "truth": "en",
+   "letters": 30,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-020",
+   "category": "medium",
+   "text": "The library will stay closed on",
+   "truth": "en",
+   "letters": 26,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-001",
+   "category": "short",
+   "text": "The library will stay",
+   "truth": "und",
+   "letters": 18,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-002",
+   "category": "short",
+   "text": "The annual",
+   "truth": "und",
+   "letters": 9,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-003",
+   "category": "short",
+   "text": "Your",
+   "truth": "und",
+   "letters": 4,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-004",
+   "category": "short",
+   "text": "The annual general",
+   "truth": "und",
+   "letters": 16,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-005",
+   "category": "short",
+   "text": "Item",
+   "truth": "und",
+   "letters": 4,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-006",
+   "category": "short",
+   "text": "The library",
+   "truth": "und",
+   "letters": 10,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-007",
+   "category": "short",
+   "text": "The water supply will",
+   "truth": "und",
+   "letters": 18,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-008",
+   "category": "short",
+   "text": "Applicants must",
+   "truth": "und",
+   "letters": 14,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-009",
+   "category": "short",
+   "text": "Please submit",
+   "truth": "und",
+   "letters": 12,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-010",
+   "category": "short",
+   "text": "Dear Sir,",
+   "truth": "und",
+   "letters": 7,
+   "language": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-031",
+   "category": "long",
+   "text": "पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी। नीचे दी गई तालिका में वस्तु का विवरण, मात्रा और दर दी गई है।",
+   "truth": "hi",
+   "letters": 96,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-032",
+   "category": "long",
+   "text": "महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ। पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा।",
+   "truth": "hi",
+   "letters": 103,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-033",
+   "category": "long",
+   "text": "छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें। महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ। आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे।",
+   "truth": "hi",
+   "letters": 155,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-034",
+   "category": "long",
+   "text": "निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें। कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें।",
+   "truth": "hi",
+   "letters": 109,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-035",
+   "category": "long",
+   "text": "आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे। पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी। अलर्ट पाने के लिए कृपया बैंक में अपना मोबाइल नंबर अपडेट कराएँ।",
+   "truth": "hi",
+   "letters": 148,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-036",
+   "category": "long",
+   "text": "पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा। कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें।",
+   "truth": "hi",
+   "letters": 107,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-037",
+   "category": "long",
+   "text": "निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें। पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी।",
+   "truth": "hi",
+   "letters": 103,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-038",
+   "category": "long",
+   "text": "अलर्ट पाने के लिए कृपया बैंक में अपना मोबाइल नंबर अपडेट कराएँ। सोसायटी की वार्षिक आम बैठक सामुदायिक भवन में आयोजित की जाएगी। छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें।",
+   "truth": "hi",
+   "letters": 155,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-039",
+   "category": "long",
+   "text": "आवेदकों को पासपोर्ट आकार का फोटो और पते का प्रमाण संलग्न करना होगा। निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें। पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा।",
+   "truth": "hi",
+   "letters": 156,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-040",
+   "category": "long",
+   "text": "छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें। कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें। आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे।",
+   "truth": "hi",
+   "letters": 159,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-041",
+   "category": "long",
+   "text": "निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें। नीचे दी गई तालिका में वस्तु का विवरण, मात्रा और दर दी गई है। महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ।",
+   "truth": "hi",
+   "letters": 150,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-042",
+   "category": "long",
+   "text": "महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ। पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी।",
+   "truth": "hi",
+   "letters": 104,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-043",
+   "category": "long",
+   "text": "आवेदकों को पासपोर्ट आकार का फोटो और पते का प्रमाण संलग्न करना होगा। अलर्ट पाने के लिए कृपया बैंक में अपना मोबाइल नंबर अपडेट कराएँ। पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी।",
+   "truth": "hi",
+   "letters": 155,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-044",
+   "category": "long",
+   "text": "आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे। छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें। पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा।",
+   "truth": "hi",
+   "letters": 152,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-045",
+   "category": "long",
+   "text": "पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा। नीचे दी गई तालिका में वस्तु का विवरण, मात्रा और दर दी गई है। जून महीने के बिजली बिल का भुगतान धन्यवाद सहित प्राप्त हुआ।",
+   "truth": "hi",
+   "letters": 142,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-046",
+   "category": "long",
+   "text": "पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी। पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा।",
+   "truth": "hi",
+   "letters": 101,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-047",
+   "category": "long",
+   "text": "आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे। पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा।",
+   "truth": "hi",
+   "letters": 97,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-048",
+   "category": "long",
+   "text": "छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें। जून महीने के बिजली बिल का भुगतान धन्यवाद सहित प्राप्त हुआ।",
+   "truth": "hi",
+   "letters": 102,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-049",
+   "category": "long",
+   "text": "पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी। जून महीने के बिजली बिल का भुगतान धन्यवाद सहित प्राप्त हुआ। आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे।",
+   "truth": "hi",
+   "letters": 145,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-050",
+   "category": "long",
+   "text": "जून महीने के बिजली बिल का भुगतान धन्यवाद सहित प्राप्त हुआ। आवेदकों को पासपोर्ट आकार का फोटो और पते का प्रमाण संलग्न करना होगा।",
+   "truth": "hi",
+   "letters": 101,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-051",
+   "category": "long",
+   "text": "निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें। कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें। पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी।",
+   "truth": "hi",
+   "letters": 160,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-052",
+   "category": "long",
+   "text": "सोसायटी की वार्षिक आम बैठक सामुदायिक भवन में आयोजित की जाएगी। अलर्ट पाने के लिए कृपया बैंक में अपना मोबाइल नंबर अपडेट कराएँ। निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें।",
+   "truth": "hi",
+   "letters": 152,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-053",
+   "category": "long",
+   "text": "सोसायटी की वार्षिक आम बैठक सामुदायिक भवन में आयोजित की जाएगी। पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी। महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ।",
+   "truth": "hi",
+   "letters": 154,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-054",
+   "category": "long",
+   "text": "कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें। पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा। छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें।",
+   "truth": "hi",
+   "letters": 162,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-055",
+   "category": "long",
+   "text": "सोसायटी की वार्षिक आम बैठक सामुदायिक भवन में आयोजित की जाएगी। महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ। कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें।",
+   "truth": "hi",
+   "letters": 160,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-056",
+   "category": "long",
+   "text": "पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी। आवेदकों को पासपोर्ट आकार का फोटो और पते का प्रमाण संलग्न करना होगा।",
+   "truth": "hi",
+   "letters": 105,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-057",
+   "category": "long",
+   "text": "निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें। आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे। नीचे दी गई तालिका में वस्तु का विवरण, मात्रा और दर दी गई है।",
+   "truth": "hi",
+   "letters": 144,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-058",
+   "category": "long",
+   "text": "छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें। सोसायटी की वार्षिक आम बैठक सामुदायिक भवन में आयोजित की जाएगी। अलर्ट पाने के लिए कृपया बैंक में अपना मोबाइल नंबर अपडेट कराएँ।",
+   "truth": "hi",
+   "letters": 155,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-059",
+   "category": "long",
+   "text": "निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें। कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें। छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें।",
+   "truth": "hi",
+   "letters": 164,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-060",
+   "category": "long",
+   "text": "पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा। निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें। छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें।",
+   "truth": "hi",
+   "letters": 157,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-021",
+   "category": "medium",
+   "text": "पुस्तकालय सार्वजनिक छुट्टियों और दूसरे",
+   "truth": "hi",
+   "letters": 34,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-022",
+   "category": "medium",
+   "text": "निवासियों से अनुरोध है कि सूखा और",
+   "truth": "hi",
+   "letters": 27,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-023",
+   "category": "medium",
+   "text": "पुस्तकालय सार्वजनिक छुट्टियों और",
+   "truth": "hi",
+   "letters": 29,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-024",
+   "category": "medium",
+   "text": "महोदय, मैं अपनी संपत्ति कर की रसीद की",
+   "truth": "hi",
+   "letters": 29,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-025",
+   "category": "medium",
+   "text": "जून महीने के बिजली बिल का भुगतान धन्यवाद सहित प्राप्त हुआ",
+   "truth": "hi",
+   "letters": 47,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-026",
+   "category": "medium",
+   "text": "छात्र अपने परीक्षा प्रवेश",
+   "truth": "hi",
+   "letters": 22,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-027",
+   "category": "medium",
+   "text": "निवासियों से अनुरोध है कि",
+   "truth": "hi",
+   "letters": 21,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-028",
+   "category": "medium",
+   "text": "कृपया भरा हुआ आवेदन पत्र शुक्रवार से",
+   "truth": "hi",
+   "letters": 30,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-029",
+   "category": "medium",
+   "text": "नीचे दी गई तालिका में वस्तु का विवरण, मात्रा",
+   "truth": "hi",
+   "letters": 35,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-030",
+   "category": "medium",
+   "text": "आपकी शिकायत दर्ज कर ली गई है",
+   "truth": "hi",
+   "letters": 22,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-031",
+   "category": "medium",
+   "text": "आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे",
+   "truth": "hi",
+   "letters": 47,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-032",
+   "category": "medium",
+   "text": "महोदय, मैं अपनी संपत्ति कर की",
+   "truth": "hi",
+   "letters": 23,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-033",
+   "category": "medium",
+   "text": "जून महीने के बिजली बिल का भुगतान",
+   "truth": "hi",
+   "letters": 26,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-034",
+   "category": "medium",
+   "text": "निवासियों से अनुरोध है कि सूखा और गीला",
+   "truth": "hi",
+   "letters": 31,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-035",
+   "category": "medium",
+   "text": "कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले",
+   "truth": "hi",
+   "letters": 34,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-036",
+   "category": "medium",
+   "text": "सोसायटी की वार्षिक आम बैठक सामुदायिक भवन में आयोजित की",
+   "truth": "hi",
+   "letters": 45,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-037",
+   "category": "medium",
+   "text": "छात्र अपने परीक्षा प्रवेश पत्र विद्यालय कार्यालय से",
+   "truth": "hi",
+   "letters": 44,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-038",
+   "category": "medium",
+   "text": "आपकी शिकायत दर्ज कर ली गई है और",
+   "truth": "hi",
+   "letters": 24,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-039",
+   "category": "medium",
+   "text": "महोदय, मैं अपनी संपत्ति कर",
+   "truth": "hi",
+   "letters": 21,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-040",
+   "category": "medium",
+   "text": "नीचे दी गई तालिका में वस्तु का विवरण,",
+   "truth": "hi",
+   "letters": 29,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-011",
+   "category": "short",
+   "text": "आपकी शिकायत",
+   "truth": "und",
+   "letters": 10,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-012",
+   "category": "short",
+   "text": "नीचे दी गई",
+   "truth": "und",
+   "letters": 8,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-013",
+   "category": "short",
+   "text": "जून महीने के बिजली बिल",
+   "truth": "und",
+   "letters": 18,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-014",
+   "category": "short",
+   "text": "अलर्ट",
+   "truth": "und",
+   "letters": 5,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-015",
+   "category": "short",
+   "text": "कृपया भरा हुआ आवेदन",
+   "truth": "und",
+   "letters": 16,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-016",
+   "category": "short",
+   "text": "अलर्ट पाने के लिए कृपया",
+   "truth": "und",
+   "letters": 19,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-017",
+   "category": "short",
+   "text": "पाइपलाइन की मरम्मत",
+   "truth": "und",
+   "letters": 16,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-018",
+   "category": "short",
+   "text": "सोसायटी की वार्षिक",
+   "truth": "und",
+   "letters": 16,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-019",
+   "category": "short",
+   "text": "जून महीने",
+   "truth": "und",
+   "letters": 8,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-020",
+   "category": "short",
+   "text": "निवासियों से अनुरोध है",
+   "truth": "und",
+   "letters": 19,
+   "language": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-061",
+   "category": "long",
+   "text": "विद्यार्थ्यांनी आपली परीक्षा प्रवेशपत्रे शाळेच्या कार्यालयातून घ्यावीत. महोदय, मला माझ्या मालमत्ता कराच्या पावतीची प्रत हवी आहे.",
+   "truth": "mr",
+   "letters": 110,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-062",
+   "category": "long",
+   "text": "खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत. महोदय, मला माझ्या मालमत्ता कराच्या पावतीची प्रत हवी आहे. तुमची तक्रार नोंदवली गेली असून तीन दिवसांत अधिकारी भेट देतील.",
+   "truth": "mr",
+   "letters": 137,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-063",
+   "category": "long",
+   "text": "कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा. सूचना मिळवण्यासाठी कृपया बँकेत आपला मोबाईल क्रमांक अद्ययावत करा.",
+   "truth": "mr",
+   "letters": 108,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-064",
+   "category": "long",
+   "text": "जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद राहील. जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे. रहिवाशांनी सुका कचरा आणि ओला कचरा वेगवेगळ्या डब्यांत ठेवावा.",
+   "truth": "mr",
+   "letters": 147,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-065",
+   "category": "long",
+   "text": "जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे. तुमची तक्रार नोंदवली गेली असून तीन दिवसांत अधिकारी भेट देतील.",
+   "truth": "mr",
+   "letters": 98,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-066",
+   "category": "long",
+   "text": "सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील. विद्यार्थ्यांनी आपली परीक्षा प्रवेशपत्रे शाळेच्या कार्यालयातून घ्यावीत. जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे.",
+   "truth": "mr",
+   "letters": 171,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-067",
+   "category": "long",
+   "text": "जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे. कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा.",
+   "truth": "mr",
+   "letters": 100,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-068",
+   "category": "long",
+   "text": "जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद राहील. खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत. कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा.",
+   "truth": "mr",
+   "letters": 142,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-069",
+   "category": "long",
+   "text": "सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील. जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे. तुमची तक्रार नोंदवली गेली असून तीन दिवसांत अधिकारी भेट देतील.",
+   "truth": "mr",
+   "letters": 158,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-070",
+   "category": "long",
+   "text": "सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील. रहिवाशांनी सुका कचरा आणि ओला कचरा वेगवेगळ्या डब्यांत ठेवावा.",
+   "truth": "mr",
+   "letters": 111,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-071",
+   "category": "long",
+   "text": "सूचना मिळवण्यासाठी कृपया बँकेत आपला मोबाईल क्रमांक अद्ययावत करा. विद्यार्थ्यांनी आपली परीक्षा प्रवेशपत्रे शाळेच्या कार्यालयातून घ्यावीत.",
+   "truth": "mr",
+   "letters": 119,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-072",
+   "category": "long",
+   "text": "सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील. संस्थेची वार्षिक सर्वसाधारण सभा समाज मंदिरात होणार आहे.",
+   "truth": "mr",
+   "letters": 107,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-073",
+   "category": "long",
+   "text": "कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा. अर्जदारांनी पासपोर्ट आकाराचे छायाचित्र आणि पत्त्याचा पुरावा जोडावा. महोदय, मला माझ्या मालमत्ता कराच्या पावतीची प्रत हवी आहे.",
+   "truth": "mr",
+   "letters": 158,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-074",
+   "category": "long",
+   "text": "खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत. अर्जदारांनी पासपोर्ट आकाराचे छायाचित्र आणि पत्त्याचा पुरावा जोडावा. सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील.",
+   "truth": "mr",
+   "letters": 159,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-075",
+   "category": "long",
+   "text": "सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील. अर्जदारांनी पासपोर्ट आकाराचे छायाचित्र आणि पत्त्याचा पुरावा जोडावा. जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद राहील.",
+   "truth": "mr",
+   "letters": 168,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-076",
+   "category": "long",
+   "text": "जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद राहील. रहिवाशांनी सुका कचरा आणि ओला कचरा वेगवेगळ्या डब्यांत ठेवावा.",
+   "truth": "mr",
+   "letters": 100,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-077",
+   "category": "long",
+   "text": "कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा. रहिवाशांनी सुका कचरा आणि ओला कचरा वेगवेगळ्या डब्यांत ठेवावा. खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत.",
+   "truth": "mr",
+   "letters": 144,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-078",
+   "category": "long",
+   "text": "विद्यार्थ्यांनी आपली परीक्षा प्रवेशपत्रे शाळेच्या कार्यालयातून घ्यावीत. सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील.",
+   "truth": "mr",
+   "letters": 124,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-079",
+   "category": "long",
+   "text": "विद्यार्थ्यांनी आपली परीक्षा प्रवेशपत्रे शाळेच्या कार्यालयातून घ्यावीत. जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद राहील.",
+   "truth": "mr",
+   "letters": 113,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-080",
+   "category": "long",
+   "text": "संस्थेची वार्षिक सर्वसाधारण सभा समाज मंदिरात होणार आहे. सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील. खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत.",
+   "truth": "mr",
+   "letters": 147,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-081",
+   "category": "long",
+   "text": "खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत. संस्थेची वार्षिक सर्वसाधारण सभा समाज मंदिरात होणार आहे. रहिवाशांनी सुका कचरा आणि ओला कचरा वेगवेगळ्या डब्यांत ठेवावा.",
+   "truth": "mr",
+   "letters": 138,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-082",
+   "category": "long",
+   "text": "खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत. महोदय, मला माझ्या मालमत्ता कराच्या पावतीची प्रत हवी आहे.",
+   "truth": "mr",
+   "letters": 86,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-083",
+   "category": "long",
+   "text": "जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे. सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील. कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा.",
+   "truth": "mr",
+   "letters": 160,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-084",
+   "category": "long",
+   "text": "खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत. कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा. तुमची तक्रार नोंदवली गेली असून तीन दिवसांत अधिकारी भेट देतील.",
+   "truth": "mr",
+   "letters": 144,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-085",
+   "category": "long",
+   "text": "संस्थेची वार्षिक सर्वसाधारण सभा समाज मंदिरात होणार आहे. कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा.",
+   "truth": "mr",
+   "letters": 100,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-086",
+   "category": "long",
+   "text": "अर्जदारांनी पासपोर्ट आकाराचे छायाचित्र आणि पत्त्याचा पुरावा जोडावा. तुमची तक्रार नोंदवली गेली असून तीन दिवसांत अधिकारी भेट देतील. महोदय, मला माझ्या मालमत्ता कराच्या पावतीची प्रत हवी आहे.",
+   "truth": "mr",
+   "letters": 156,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-087",
+   "category": "long",
+   "text": "अर्जदारांनी पासपोर्ट आकाराचे छायाचित्र आणि पत्त्याचा पुरावा जोडावा. तुमची तक्रार नोंदवली गेली असून तीन दिवसांत अधिकारी भेट देतील.",
+   "truth": "mr",
+   "letters": 110,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-088",
+   "category": "long",
+   "text": "सूचना मिळवण्यासाठी कृपया बँकेत आपला मोबाईल क्रमांक अद्ययावत करा. संस्थेची वार्षिक सर्वसाधारण सभा समाज मंदिरात होणार आहे.",
+   "truth": "mr",
+   "letters": 102,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-089",
+   "category": "long",
+   "text": "विद्यार्थ्यांनी आपली परीक्षा प्रवेशपत्रे शाळेच्या कार्यालयातून घ्यावीत. जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे.",
+   "truth": "mr",
+   "letters": 111,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-090",
+   "category": "long",
+   "text": "संस्थेची वार्षिक सर्वसाधारण सभा समाज मंदिरात होणार आहे. खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले आहेत.",
+   "truth": "mr",
+   "letters": 87,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-041",
+   "category": "medium",
+   "text": "जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे",
+   "truth": "mr",
+   "letters": 47,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-042",
+   "category": "medium",
+   "text": "जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद",
+   "truth": "mr",
+   "letters": 44,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-043",
+   "category": "medium",
+   "text": "संस्थेची वार्षिक सर्वसाधारण सभा समाज मंदिरात होणार",
+   "truth": "mr",
+   "letters": 44,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-044",
+   "category": "medium",
+   "text": "जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद राहील",
+   "truth": "mr",
+   "letters": 49,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-045",
+   "category": "medium",
+   "text": "सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी",
+   "truth": "mr",
+   "letters": 44,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-046",
+   "category": "medium",
+   "text": "तुमची तक्रार नोंदवली गेली असून",
+   "truth": "mr",
+   "letters": 26,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-047",
+   "category": "medium",
+   "text": "जून महिन्याच्या वीज बिलाची रक्कम",
+   "truth": "mr",
+   "letters": 28,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-048",
+   "category": "medium",
+   "text": "सूचना मिळवण्यासाठी कृपया बँकेत आपला",
+   "truth": "mr",
+   "letters": 31,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-049",
+   "category": "medium",
+   "text": "कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग",
+   "truth": "mr",
+   "letters": 35,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-050",
+   "category": "medium",
+   "text": "महोदय, मला माझ्या मालमत्ता कराच्या पावतीची प्रत हवी आहे",
+   "truth": "mr",
+   "letters": 46,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-051",
+   "category": "medium",
+   "text": "महोदय, मला माझ्या मालमत्ता कराच्या पावतीची",
+   "truth": "mr",
+   "letters": 36,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-052",
+   "category": "medium",
+   "text": "जून महिन्याच्या वीज बिलाची",
+   "truth": "mr",
+   "letters": 23,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-053",
+   "category": "medium",
+   "text": "जलवाहिनीच्या दुरुस्तीमुळे रविवारी",
+   "truth": "mr",
+   "letters": 31,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-054",
+   "category": "medium",
+   "text": "महोदय, मला माझ्या मालमत्ता कराच्या",
+   "truth": "mr",
+   "letters": 29,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-055",
+   "category": "medium",
+   "text": "खालील तक्त्यात वस्तूचे वर्णन, नग आणि दर दिले",
+   "truth": "mr",
+   "letters": 36,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-056",
+   "category": "medium",
+   "text": "अर्जदारांनी पासपोर्ट आकाराचे छायाचित्र",
+   "truth": "mr",
+   "letters": 35,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-057",
+   "category": "medium",
+   "text": "खालील तक्त्यात वस्तूचे",
+   "truth": "mr",
+   "letters": 20,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-058",
+   "category": "medium",
+   "text": "रहिवाशांनी सुका कचरा आणि",
+   "truth": "mr",
+   "letters": 21,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-059",
+   "category": "medium",
+   "text": "रहिवाशांनी सुका कचरा आणि ओला कचरा वेगवेगळ्या",
+   "truth": "mr",
+   "letters": 38,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-060",
+   "category": "medium",
+   "text": "खालील तक्त्यात वस्तूचे वर्णन, नग आणि",
+   "truth": "mr",
+   "letters": 30,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-021",
+   "category": "short",
+   "text": "जून महिन्याच्या",
+   "truth": "und",
+   "letters": 14,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-022",
+   "category": "short",
+   "text": "रहिवाशांनी सुका कचरा",
+   "truth": "und",
+   "letters": 18,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-023",
+   "category": "short",
+   "text": "तुमची",
+   "truth": "und",
+   "letters": 5,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-024",
+   "category": "short",
+   "text": "महोदय, मला",
+   "truth": "und",
+   "letters": 8,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-025",
+   "category": "short",
+   "text": "सार्वजनिक",
+   "truth": "und",
+   "letters": 9,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-026",
+   "category": "short",
+   "text": "कृपया भरलेला",
+   "truth": "und",
+   "letters": 11,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-027",
+   "category": "short",
+   "text": "तुमची तक्रार",
+   "truth": "und",
+   "letters": 11,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-028",
+   "category": "short",
+   "text": "जलवाहिनीच्या",
+   "truth": "und",
+   "letters": 12,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-029",
+   "category": "short",
+   "text": "संस्थेची",
+   "truth": "und",
+   "letters": 8,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-030",
+   "category": "short",
+   "text": "विद्यार्थ्यांनी आपली",
+   "truth": "und",
+   "letters": 19,
+   "language": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-091",
+   "category": "long",
+   "text": "सार्वजनिक बिदा र दोस्रो शनिबार पुस्तकालय बन्द रहनेछ। तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ। पाइपलाइन मर्मतका कारण आइतबार खानेपानी वितरण बन्द रहनेछ।",
+   "truth": "ne",
+   "letters": 131,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-092",
+   "category": "long",
+   "text": "तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। बासिन्दाहरूलाई सुक्खा र कुहिने फोहोर छुट्टाछुट्टै भाँडामा राख्न अनुरोध छ।",
+   "truth": "ne",
+   "letters": 113,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-093",
+   "category": "long",
+   "text": "बासिन्दाहरूलाई सुक्खा र कुहिने फोहोर छुट्टाछुट्टै भाँडामा राख्न अनुरोध छ। महोदय, म मेरो सम्पत्ति करको रसिदको प्रतिलिपि माग गर्दैछु।",
+   "truth": "ne",
+   "letters": 110,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-094",
+   "category": "long",
+   "text": "तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्।",
+   "truth": "ne",
+   "letters": 116,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-095",
+   "category": "long",
+   "text": "पाइपलाइन मर्मतका कारण आइतबार खानेपानी वितरण बन्द रहनेछ। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्।",
+   "truth": "ne",
+   "letters": 113,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-096",
+   "category": "long",
+   "text": "तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ। तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ।",
+   "truth": "ne",
+   "letters": 90,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-097",
+   "category": "long",
+   "text": "सार्वजनिक बिदा र दोस्रो शनिबार पुस्तकालय बन्द रहनेछ। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्। पाइपलाइन मर्मतका कारण आइतबार खानेपानी वितरण बन्द रहनेछ।",
+   "truth": "ne",
+   "letters": 157,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-098",
+   "category": "long",
+   "text": "तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। असार महिनाको बिजुली बिलको भुक्तानी धन्यवादसहित प्राप्त भयो।",
+   "truth": "ne",
+   "letters": 101,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-099",
+   "category": "long",
+   "text": "बासिन्दाहरूलाई सुक्खा र कुहिने फोहोर छुट्टाछुट्टै भाँडामा राख्न अनुरोध छ। सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर अद्यावधिक गर्नुहोस्।",
+   "truth": "ne",
+   "letters": 117,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-100",
+   "category": "long",
+   "text": "महोदय, म मेरो सम्पत्ति करको रसिदको प्रतिलिपि माग गर्दैछु। पाइपलाइन मर्मतका कारण आइतबार खानेपानी वितरण बन्द रहनेछ।",
+   "truth": "ne",
+   "letters": 94,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-101",
+   "category": "long",
+   "text": "विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्। महोदय, म मेरो सम्पत्ति करको रसिदको प्रतिलिपि माग गर्दैछु।",
+   "truth": "ne",
+   "letters": 113,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-102",
+   "category": "long",
+   "text": "सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर अद्यावधिक गर्नुहोस्। कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि वडा कार्यालयमा बुझाउनुहोला। तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ।",
+   "truth": "ne",
+   "letters": 158,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-103",
+   "category": "long",
+   "text": "निवेदकले राहदानी आकारको फोटो र ठेगानाको प्रमाण संलग्न गर्नुपर्नेछ। असार महिनाको बिजुली बिलको भुक्तानी धन्यवादसहित प्राप्त भयो।",
+   "truth": "ne",
+   "letters": 108,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-104",
+   "category": "long",
+   "text": "तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। महोदय, म मेरो सम्पत्ति करको रसिदको प्रतिलिपि माग गर्दैछु। संस्थाको वार्षिक साधारण सभा सामुदायिक भवनमा हुनेछ।",
+   "truth": "ne",
+   "letters": 140,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-105",
+   "category": "long",
+   "text": "तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्। सार्वजनिक बिदा र दोस्रो शनिबार पुस्तकालय बन्द रहनेछ।",
+   "truth": "ne",
+   "letters": 160,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-106",
+   "category": "long",
+   "text": "तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ। निवेदकले राहदानी आकारको फोटो र ठेगानाको प्रमाण संलग्न गर्नुपर्नेछ।",
+   "truth": "ne",
+   "letters": 97,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-107",
+   "category": "long",
+   "text": "कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि वडा कार्यालयमा बुझाउनुहोला। तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ।",
+   "truth": "ne",
+   "letters": 104,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-108",
+   "category": "long",
+   "text": "सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर अद्यावधिक गर्नुहोस्। बासिन्दाहरूलाई सुक्खा र कुहिने फोहोर छुट्टाछुट्टै भाँडामा राख्न अनुरोध छ। कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि वडा कार्यालयमा बुझाउनुहोला।",
+   "truth": "ne",
+   "letters": 181,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-109",
+   "category": "long",
+   "text": "तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। संस्थाको वार्षिक साधारण सभा सामुदायिक भवनमा हुनेछ। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्।",
+   "truth": "ne",
+   "letters": 159,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-110",
+   "category": "long",
+   "text": "निवेदकले राहदानी आकारको फोटो र ठेगानाको प्रमाण संलग्न गर्नुपर्नेछ। महोदय, म मेरो सम्पत्ति करको रसिदको प्रतिलिपि माग गर्दैछु। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्।",
+   "truth": "ne",
+   "letters": 170,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-111",
+   "category": "long",
+   "text": "तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ। सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर अद्यावधिक गर्नुहोस्। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्।",
+   "truth": "ne",
+   "letters": 160,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-112",
+   "category": "long",
+   "text": "संस्थाको वार्षिक साधारण सभा सामुदायिक भवनमा हुनेछ। सार्वजनिक बिदा र दोस्रो शनिबार पुस्तकालय बन्द रहनेछ।",
+   "truth": "ne",
+   "letters": 87,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-113",
+   "category": "long",
+   "text": "महोदय, म मेरो सम्पत्ति करको रसिदको प्रतिलिपि माग गर्दैछु। तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ।",
+   "truth": "ne",
+   "letters": 137,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-114",
+   "category": "long",
+   "text": "असार महिनाको बिजुली बिलको भुक्तानी धन्यवादसहित प्राप्त भयो। तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। महोदय, म मेरो सम्पत्ति करको रसिदको प्रतिलिपि माग गर्दैछु।",
+   "truth": "ne",
+   "letters": 148,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-115",
+   "category": "long",
+   "text": "सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर अद्यावधिक गर्नुहोस्। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्।",
+   "truth": "ne",
+   "letters": 120,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-116",
+   "category": "long",
+   "text": "तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ। कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि वडा कार्यालयमा बुझाउनुहोला। सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर अद्यावधिक गर्नुहोस्।",
+   "truth": "ne",
+   "letters": 168,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-117",
+   "category": "long",
+   "text": "तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ। विद्यार्थीहरूले आफ्नो परीक्षा प्रवेशपत्र विद्यालयको कार्यालयबाट लिनुहोस्।",
+   "truth": "ne",
+   "letters": 106,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-118",
+   "category": "long",
+   "text": "संस्थाको वार्षिक साधारण सभा सामुदायिक भवनमा हुनेछ। सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर अद्यावधिक गर्नुहोस्। कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि वडा कार्यालयमा बुझाउनुहोला।",
+   "truth": "ne",
+   "letters": 161,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-119",
+   "category": "long",
+   "text": "असार महिनाको बिजुली बिलको भुक्तानी धन्यवादसहित प्राप्त भयो। सार्वजनिक बिदा र दोस्रो शनिबार पुस्तकालय बन्द रहनेछ।",
+   "truth": "ne",
+   "letters": 95,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-120",
+   "category": "long",
+   "text": "निवेदकले राहदानी आकारको फोटो र ठेगानाको प्रमाण संलग्न गर्नुपर्नेछ। बासिन्दाहरूलाई सुक्खा र कुहिने फोहोर छुट्टाछुट्टै भाँडामा राख्न अनुरोध छ। तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ।",
+   "truth": "ne",
+   "letters": 160,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-061",
+   "category": "medium",
+   "text": "सार्वजनिक बिदा र दोस्रो",
+   "truth": "ne",
+   "letters": 20,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-062",
+   "category": "medium",
+   "text": "निवेदकले राहदानी आकारको फोटो",
+   "truth": "ne",
+   "letters": 25,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-063",
+   "category": "medium",
+   "text": "पाइपलाइन मर्मतका कारण आइतबार खानेपानी वितरण",
+   "truth": "ne",
+   "letters": 38,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-064",
+   "category": "medium",
+   "text": "तपाईंको उजुरी दर्ता भएको छ",
+   "truth": "ne",
+   "letters": 22,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-065",
+   "category": "medium",
+   "text": "सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर",
+   "truth": "ne",
+   "letters": 36,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-066",
+   "category": "medium",
+   "text": "विद्यार्थीहरूले आफ्नो",
+   "truth": "ne",
+   "letters": 20,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-067",
+   "category": "medium",
+   "text": "संस्थाको वार्षिक साधारण",
+   "truth": "ne",
+   "letters": 21,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-068",
+   "category": "medium",
+   "text": "संस्थाको वार्षिक साधारण सभा सामुदायिक",
+   "truth": "ne",
+   "letters": 33,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-069",
+   "category": "medium",
+   "text": "तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको",
+   "truth": "ne",
+   "letters": 39,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-070",
+   "category": "medium",
+   "text": "कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि",
+   "truth": "ne",
+   "letters": 40,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-071",
+   "category": "medium",
+   "text": "कृपया भरिएको निवेदन फाराम",
+   "truth": "ne",
+   "letters": 22,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-072",
+   "category": "medium",
+   "text": "बासिन्दाहरूलाई सुक्खा र कुहिने",
+   "truth": "ne",
+   "letters": 27,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-073",
+   "category": "medium",
+   "text": "महोदय, म मेरो सम्पत्ति करको रसिदको",
+   "truth": "ne",
+   "letters": 28,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-074",
+   "category": "medium",
+   "text": "सार्वजनिक बिदा र दोस्रो शनिबार पुस्तकालय",
+   "truth": "ne",
+   "letters": 35,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-075",
+   "category": "medium",
+   "text": "निवेदकले राहदानी आकारको फोटो र",
+   "truth": "ne",
+   "letters": 26,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-076",
+   "category": "medium",
+   "text": "निवेदकले राहदानी आकारको",
+   "truth": "ne",
+   "letters": 21,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-077",
+   "category": "medium",
+   "text": "निवेदकले राहदानी आकारको फोटो र ठेगानाको",
+   "truth": "ne",
+   "letters": 34,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-078",
+   "category": "medium",
+   "text": "तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ",
+   "truth": "ne",
+   "letters": 40,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-079",
+   "category": "medium",
+   "text": "कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि वडा",
+   "truth": "ne",
+   "letters": 43,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-080",
+   "category": "medium",
+   "text": "सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल",
+   "truth": "ne",
+   "letters": 31,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-031",
+   "category": "short",
+   "text": "तलको",
+   "truth": "und",
+   "letters": 4,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-032",
+   "category": "short",
+   "text": "महोदय, म",
+   "truth": "und",
+   "letters": 6,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-033",
+   "category": "short",
+   "text": "निवेदकले राहदानी",
+   "truth": "und",
+   "letters": 15,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-034",
+   "category": "short",
+   "text": "बासिन्दाहरूलाई",
+   "truth": "und",
+   "letters": 14,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-035",
+   "category": "short",
+   "text": "पाइपलाइन मर्मतका",
+   "truth": "und",
+   "letters": 15,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-036",
+   "category": "short",
+   "text": "असार",
+   "truth": "und",
+   "letters": 4,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-037",
+   "category": "short",
+   "text": "कृपया भरिएको",
+   "truth": "und",
+   "letters": 11,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-038",
+   "category": "short",
+   "text": "तपाईंको उजुरी",
+   "truth": "und",
+   "letters": 12,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-039",
+   "category": "short",
+   "text": "कृपया",
+   "truth": "und",
+   "letters": 5,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-040",
+   "category": "short",
+   "text": "महोदय, म मेरो",
+   "truth": "und",
+   "letters": 10,
+   "language": "ne",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-121",
+   "category": "long",
+   "text": "સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ છે. કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે.",
+   "truth": "gu",
+   "letters": 151,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-122",
+   "category": "long",
+   "text": "જાહેર રજાઓ અને બીજા શનિવારે પુસ્તકાલય બંધ રહેશે. પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ રહેશે. જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે.",
+   "truth": "gu",
+   "letters": 126,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-123",
+   "category": "long",
+   "text": "તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે. સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ છે. નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે.",
+   "truth": "gu",
+   "letters": 138,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-124",
+   "category": "long",
+   "text": "મંડળની વાર્ષિક સામાન્ય સભા સમાજ ભવનમાં યોજાશે. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે.",
+   "truth": "gu",
+   "letters": 141,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-125",
+   "category": "long",
+   "text": "પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ રહેશે. મંડળની વાર્ષિક સામાન્ય સભા સમાજ ભવનમાં યોજાશે. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે.",
+   "truth": "gu",
+   "letters": 141,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-126",
+   "category": "long",
+   "text": "પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ રહેશે. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે.",
+   "truth": "gu",
+   "letters": 98,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-127",
+   "category": "long",
+   "text": "કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે.",
+   "truth": "gu",
+   "letters": 112,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-128",
+   "category": "long",
+   "text": "અરજદારોએ પાસપોર્ટ સાઇઝનો ફોટો અને સરનામાનો પુરાવો જોડવાનો રહેશે. જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે. સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ છે.",
+   "truth": "gu",
+   "letters": 131,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-129",
+   "category": "long",
+   "text": "સૂચનાઓ મેળવવા માટે કૃપા કરીને બેંકમાં તમારો મોબાઇલ નંબર અપડેટ કરો. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે. વિદ્યાર્થીઓએ પોતાની પરીક્ષા પ્રવેશપત્રિકા શાળાની કચેરીમાંથી મેળવવી.",
+   "truth": "gu",
+   "letters": 168,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-130",
+   "category": "long",
+   "text": "નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે. કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો.",
+   "truth": "gu",
+   "letters": 158,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-131",
+   "category": "long",
+   "text": "રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે. જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે.",
+   "truth": "gu",
+   "letters": 86,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-132",
+   "category": "long",
+   "text": "કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે.",
+   "truth": "gu",
+   "letters": 161,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-133",
+   "category": "long",
+   "text": "પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ રહેશે. નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે.",
+   "truth": "gu",
+   "letters": 95,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-134",
+   "category": "long",
+   "text": "મંડળની વાર્ષિક સામાન્ય સભા સમાજ ભવનમાં યોજાશે. જાહેર રજાઓ અને બીજા શનિવારે પુસ્તકાલય બંધ રહેશે.",
+   "truth": "gu",
+   "letters": 79,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-135",
+   "category": "long",
+   "text": "મંડળની વાર્ષિક સામાન્ય સભા સમાજ ભવનમાં યોજાશે. સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ છે. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે.",
+   "truth": "gu",
+   "letters": 127,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-136",
+   "category": "long",
+   "text": "સૂચનાઓ મેળવવા માટે કૃપા કરીને બેંકમાં તમારો મોબાઇલ નંબર અપડેટ કરો. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે.",
+   "truth": "gu",
+   "letters": 108,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-137",
+   "category": "long",
+   "text": "રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે. પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ રહેશે. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે.",
+   "truth": "gu",
+   "letters": 151,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-138",
+   "category": "long",
+   "text": "જાહેર રજાઓ અને બીજા શનિવારે પુસ્તકાલય બંધ રહેશે. જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે.",
+   "truth": "gu",
+   "letters": 126,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "long-139",
+   "category": "long",
+   "text": "સૂચનાઓ મેળવવા માટે કૃપા કરીને બેંકમાં તમારો મોબાઇલ નંબર અપડેટ કરો. જાહેર રજાઓ અને બીજા શનિવારે પુસ્તકાલય બંધ રહેશે.",
+   "truth": "gu",
+   "letters": 95,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-140",
+   "category": "long",
+   "text": "જાહેર રજાઓ અને બીજા શનિવારે પુસ્તકાલય બંધ રહેશે. વિદ્યાર્થીઓએ પોતાની પરીક્ષા પ્રવેશપત્રિકા શાળાની કચેરીમાંથી મેળવવી.",
+   "truth": "gu",
+   "letters": 100,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-141",
+   "category": "long",
+   "text": "રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે. કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો.",
+   "truth": "gu",
+   "letters": 108,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-142",
+   "category": "long",
+   "text": "નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે. સૂચનાઓ મેળવવા માટે કૃપા કરીને બેંકમાં તમારો મોબાઇલ નંબર અપડેટ કરો. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે.",
+   "truth": "gu",
+   "letters": 154,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-143",
+   "category": "long",
+   "text": "કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો. અરજદારોએ પાસપોર્ટ સાઇઝનો ફોટો અને સરનામાનો પુરાવો જોડવાનો રહેશે. મંડળની વાર્ષિક સામાન્ય સભા સમાજ ભવનમાં યોજાશે.",
+   "truth": "gu",
+   "letters": 153,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-144",
+   "category": "long",
+   "text": "સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ છે. કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો. જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે.",
+   "truth": "gu",
+   "letters": 135,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-145",
+   "category": "long",
+   "text": "જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે. તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે.",
+   "truth": "gu",
+   "letters": 139,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-146",
+   "category": "long",
+   "text": "રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે. અરજદારોએ પાસપોર્ટ સાઇઝનો ફોટો અને સરનામાનો પુરાવો જોડવાનો રહેશે.",
+   "truth": "gu",
+   "letters": 104,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-147",
+   "category": "long",
+   "text": "રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે. સૂચનાઓ મેળવવા માટે કૃપા કરીને બેંકમાં તમારો મોબાઇલ નંબર અપડેટ કરો.",
+   "truth": "gu",
+   "letters": 104,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-148",
+   "category": "long",
+   "text": "નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે. વિદ્યાર્થીઓએ પોતાની પરીક્ષા પ્રવેશપત્રિકા શાળાની કચેરીમાંથી મેળવવી. જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે.",
+   "truth": "gu",
+   "letters": 143,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-149",
+   "category": "long",
+   "text": "સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ છે. કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો. મંડળની વાર્ષિક સામાન્ય સભા સમાજ ભવનમાં યોજાશે.",
+   "truth": "gu",
+   "letters": 137,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "long-150",
+   "category": "long",
+   "text": "સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ છે. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે. જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે.",
+   "truth": "gu",
+   "letters": 125,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-081",
+   "category": "medium",
+   "text": "રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી",
+   "truth": "gu",
+   "letters": 47,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-082",
+   "category": "medium",
+   "text": "જૂન મહિનાના વીજળી બિલની",
+   "truth": "gu",
+   "letters": 20,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-083",
+   "category": "medium",
+   "text": "તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ",
+   "truth": "gu",
+   "letters": 28,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-084",
+   "category": "medium",
+   "text": "કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ",
+   "truth": "gu",
+   "letters": 43,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-085",
+   "category": "medium",
+   "text": "પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી",
+   "truth": "gu",
+   "letters": 35,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-086",
+   "category": "medium",
+   "text": "જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર",
+   "truth": "gu",
+   "letters": 30,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-087",
+   "category": "medium",
+   "text": "સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ",
+   "truth": "gu",
+   "letters": 33,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-088",
+   "category": "medium",
+   "text": "જાહેર રજાઓ અને બીજા શનિવારે પુસ્તકાલય બંધ રહેશે",
+   "truth": "gu",
+   "letters": 40,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-089",
+   "category": "medium",
+   "text": "પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ",
+   "truth": "gu",
+   "letters": 44,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-090",
+   "category": "medium",
+   "text": "જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ",
+   "truth": "gu",
+   "letters": 32,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-091",
+   "category": "medium",
+   "text": "કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં",
+   "truth": "gu",
+   "letters": 38,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-092",
+   "category": "medium",
+   "text": "સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ",
+   "truth": "gu",
+   "letters": 37,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-093",
+   "category": "medium",
+   "text": "તમારી ફરિયાદ નોંધાઈ ગઈ છે",
+   "truth": "gu",
+   "letters": 21,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-094",
+   "category": "medium",
+   "text": "અરજદારોએ પાસપોર્ટ સાઇઝનો",
+   "truth": "gu",
+   "letters": 22,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "medium-095",
+   "category": "medium",
+   "text": "અરજદારોએ પાસપોર્ટ સાઇઝનો ફોટો અને સરનામાનો પુરાવો",
+   "truth": "gu",
+   "letters": 43,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-096",
+   "category": "medium",
+   "text": "સાહેબ, મને મારી મિલકત વેરાની પહોંચની નકલ જોઈએ છે",
+   "truth": "gu",
+   "letters": 39,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-097",
+   "category": "medium",
+   "text": "મંડળની વાર્ષિક સામાન્ય સભા સમાજ ભવનમાં યોજાશે",
+   "truth": "gu",
+   "letters": 39,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-098",
+   "category": "medium",
+   "text": "જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી",
+   "truth": "gu",
+   "letters": 35,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-099",
+   "category": "medium",
+   "text": "સૂચનાઓ મેળવવા માટે કૃપા કરીને બેંકમાં તમારો મોબાઇલ",
+   "truth": "gu",
+   "letters": 43,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "medium-100",
+   "category": "medium",
+   "text": "પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ રહેશે",
+   "truth": "gu",
+   "letters": 49,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-041",
+   "category": "short",
+   "text": "રહેવાસીઓને સૂકો",
+   "truth": "und",
+   "letters": 14,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-042",
+   "category": "short",
+   "text": "અરજદારોએ",
+   "truth": "und",
+   "letters": 8,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-043",
+   "category": "short",
+   "text": "જાહેર રજાઓ અને",
+   "truth": "und",
+   "letters": 12,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-044",
+   "category": "short",
+   "text": "મંડળની",
+   "truth": "und",
+   "letters": 6,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-045",
+   "category": "short",
+   "text": "સાહેબ, મને",
+   "truth": "und",
+   "letters": 8,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-046",
+   "category": "short",
+   "text": "સાહેબ, મને મારી મિલકત",
+   "truth": "und",
+   "letters": 17,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-047",
+   "category": "short",
+   "text": "જૂન",
+   "truth": "und",
+   "letters": 3,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-048",
+   "category": "short",
+   "text": "કૃપા કરીને",
+   "truth": "und",
+   "letters": 9,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "short-049",
+   "category": "short",
+   "text": "સાહેબ, મને મારી",
+   "truth": "und",
+   "letters": 12,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "short-050",
+   "category": "short",
+   "text": "નીચેના કોષ્ટકમાં",
+   "truth": "und",
+   "letters": 15,
+   "language": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-001",
+   "category": "mixed",
+   "text": "महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ। Dear Sir, I am writing to request a copy of my property tax receipt.",
+   "truth": "en",
+   "letters": 106,
+   "pair": "en+hi",
+   "shares": {
+    "hi": 0.5,
+    "en": 0.5
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-002",
+   "category": "mixed",
+   "text": "The water supply will remain suspended on Sunday for pipeline maintenance work. अलर्ट पाने के लिए कृपया बैंक में अपना मोबाइल नंबर अपडेट कराएँ।",
+   "truth": "en",
+   "letters": 117,
+   "pair": "en+hi",
+   "shares": {
+    "en": 0.5726,
+    "hi": 0.4274
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-003",
+   "category": "mixed",
+   "text": "Applicants must attach a passport size photograph and proof of address. नीचे दी गई तालिका में वस्तु का विवरण, मात्रा और दर दी गई है।",
+   "truth": "en",
+   "letters": 105,
+   "pair": "en+hi",
+   "shares": {
+    "en": 0.5714,
+    "hi": 0.4286
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-004",
+   "category": "mixed",
+   "text": "आपकी शिकायत दर्ज कर ली गई है और तीन दिनों में अधिकारी आएँगे। Dear Sir, I am writing to request a copy of my property tax receipt.",
+   "truth": "en",
+   "letters": 100,
+   "pair": "en+hi",
+   "shares": {
+    "hi": 0.47,
+    "en": 0.53
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-005",
+   "category": "mixed",
+   "text": "The annual general meeting of the society will be held in the community hall. आवेदकों को पासपोर्ट आकार का फोटो और पते का प्रमाण संलग्न करना होगा।",
+   "truth": "en",
+   "letters": 117,
+   "pair": "en+hi",
+   "shares": {
+    "en": 0.5385,
+    "hi": 0.4615
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-006",
+   "category": "mixed",
+   "text": "सोसायटी की वार्षिक आम बैठक सामुदायिक भवन में आयोजित की जाएगी। The annual general meeting of the society will be held in the community hall.",
+   "truth": "en",
+   "letters": 113,
+   "pair": "en+hi",
+   "shares": {
+    "hi": 0.4425,
+    "en": 0.5575
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-007",
+   "category": "mixed",
+   "text": "Kindly update your mobile number in the bank records to receive alerts. नीचे दी गई तालिका में वस्तु का विवरण, मात्रा और दर दी गई है।",
+   "truth": "en",
+   "letters": 104,
+   "pair": "en+hi",
+   "shares": {
+    "en": 0.5673,
+    "hi": 0.4327
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-008",
+   "category": "mixed",
+   "text": "Applicants must attach a passport size photograph and proof of address. कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें।",
+   "truth": "en",
+   "letters": 117,
+   "pair": "en+hi",
+   "shares": {
+    "en": 0.5128,
+    "hi": 0.4872
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-009",
+   "category": "mixed",
+   "text": "Your complaint has been registered and an officer will visit within three days. महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ।",
+   "truth": "en",
+   "letters": 119,
+   "pair": "en+hi",
+   "shares": {
+    "en": 0.5546,
+    "hi": 0.4454
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-010",
+   "category": "mixed",
+   "text": "Payment received with thanks against the electricity bill for the month of June. नीचे दी गई तालिका में वस्तु का विवरण, मात्रा और दर दी गई है।",
+   "truth": "en",
+   "letters": 112,
+   "pair": "en+hi",
+   "shares": {
+    "en": 0.5982,
+    "hi": 0.4018
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-011",
+   "category": "mixed",
+   "text": "Dear Sir, I am writing to request a copy of my property tax receipt. વિદ્યાર્થીઓએ પોતાની પરીક્ષા પ્રવેશપત્રિકા શાળાની કચેરીમાંથી મેળવવી.",
+   "truth": "gu",
+   "letters": 113,
+   "pair": "en+gu",
+   "shares": {
+    "en": 0.469,
+    "gu": 0.531
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-012",
+   "category": "mixed",
+   "text": "Applicants must attach a passport size photograph and proof of address. નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે.",
+   "truth": "en",
+   "letters": 106,
+   "pair": "en+gu",
+   "shares": {
+    "en": 0.566,
+    "gu": 0.434
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-013",
+   "category": "mixed",
+   "text": "The annual general meeting of the society will be held in the community hall. કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો.",
+   "truth": "en",
+   "letters": 122,
+   "pair": "en+gu",
+   "shares": {
+    "en": 0.5164,
+    "gu": 0.4836
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-014",
+   "category": "mixed",
+   "text": "Applicants must attach a passport size photograph and proof of address. વિદ્યાર્થીઓએ પોતાની પરીક્ષા પ્રવેશપત્રિકા શાળાની કચેરીમાંથી મેળવવી.",
+   "truth": "en",
+   "letters": 120,
+   "pair": "en+gu",
+   "shares": {
+    "en": 0.5,
+    "gu": 0.5
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-015",
+   "category": "mixed",
+   "text": "Dear Sir, I am writing to request a copy of my property tax receipt. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે.",
+   "truth": "en",
+   "letters": 102,
+   "pair": "en+gu",
+   "shares": {
+    "en": 0.5196,
+    "gu": 0.4804
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-016",
+   "category": "mixed",
+   "text": "The annual general meeting of the society will be held in the community hall. અરજદારોએ પાસપોર્ટ સાઇઝનો ફોટો અને સરનામાનો પુરાવો જોડવાનો રહેશે.",
+   "truth": "en",
+   "letters": 118,
+   "pair": "en+gu",
+   "shares": {
+    "en": 0.5339,
+    "gu": 0.4661
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-017",
+   "category": "mixed",
+   "text": "રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે. The annual general meeting of the society will be held in the community hall.",
+   "truth": "en",
+   "letters": 112,
+   "pair": "en+gu",
+   "shares": {
+    "gu": 0.4375,
+    "en": 0.5625
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-018",
+   "category": "mixed",
+   "text": "The annual general meeting of the society will be held in the community hall. રહેવાસીઓને સૂકો અને ભીનો કચરો અલગ ડબ્બામાં રાખવા વિનંતી છે.",
+   "truth": "en",
+   "letters": 112,
+   "pair": "en+gu",
+   "shares": {
+    "en": 0.5625,
+    "gu": 0.4375
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-019",
+   "category": "mixed",
+   "text": "Dear Sir, I am writing to request a copy of my property tax receipt. જૂન મહિનાના વીજળી બિલની ચુકવણી આભાર સહ મળી છે.",
+   "truth": "en",
+   "letters": 90,
+   "pair": "en+gu",
+   "shares": {
+    "en": 0.5889,
+    "gu": 0.4111
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-020",
+   "category": "mixed",
+   "text": "નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે. Dear Sir, I am writing to request a copy of my property tax receipt.",
+   "truth": "en",
+   "letters": 99,
+   "pair": "en+gu",
+   "shares": {
+    "gu": 0.4646,
+    "en": 0.5354
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-021",
+   "category": "mixed",
+   "text": "सार्वजनिक सुट्ट्यांच्या दिवशी आणि दुसऱ्या शनिवारी ग्रंथालय बंद राहील. Please submit the completed application form at the ward office before Friday.",
+   "truth": "en",
+   "letters": 126,
+   "pair": "en+mr",
+   "shares": {
+    "mr": 0.4762,
+    "en": 0.5238
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-022",
+   "category": "mixed",
+   "text": "Dear Sir, I am writing to request a copy of my property tax receipt. विद्यार्थ्यांनी आपली परीक्षा प्रवेशपत्रे शाळेच्या कार्यालयातून घ्यावीत.",
+   "truth": "mr",
+   "letters": 117,
+   "pair": "en+mr",
+   "shares": {
+    "en": 0.453,
+    "mr": 0.547
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-023",
+   "category": "mixed",
+   "text": "The water supply will remain suspended on Sunday for pipeline maintenance work. रहिवाशांनी सुका कचरा आणि ओला कचरा वेगवेगळ्या डब्यांत ठेवावा.",
+   "truth": "en",
+   "letters": 118,
+   "pair": "en+mr",
+   "shares": {
+    "en": 0.5678,
+    "mr": 0.4322
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-024",
+   "category": "mixed",
+   "text": "Dear Sir, I am writing to request a copy of my property tax receipt. जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद राहील.",
+   "truth": "en",
+   "letters": 102,
+   "pair": "en+mr",
+   "shares": {
+    "en": 0.5196,
+    "mr": 0.4804
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-025",
+   "category": "mixed",
+   "text": "तुमची तक्रार नोंदवली गेली असून तीन दिवसांत अधिकारी भेट देतील. Payment received with thanks against the electricity bill for the month of June.",
+   "truth": "en",
+   "letters": 118,
+   "pair": "en+mr",
+   "shares": {
+    "mr": 0.4322,
+    "en": 0.5678
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-026",
+   "category": "mixed",
+   "text": "महोदय, मला माझ्या मालमत्ता कराच्या पावतीची प्रत हवी आहे. The library will stay closed on public holidays and on the second Saturday.",
+   "truth": "en",
+   "letters": 108,
+   "pair": "en+mr",
+   "shares": {
+    "mr": 0.4259,
+    "en": 0.5741
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-027",
+   "category": "mixed",
+   "text": "तुमची तक्रार नोंदवली गेली असून तीन दिवसांत अधिकारी भेट देतील. Payment received with thanks against the electricity bill for the month of June.",
+   "truth": "en",
+   "letters": 118,
+   "pair": "en+mr",
+   "shares": {
+    "mr": 0.4322,
+    "en": 0.5678
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-028",
+   "category": "mixed",
+   "text": "जून महिन्याच्या वीज बिलाची रक्कम आभारपूर्वक मिळाली आहे. Item description, quantity and unit price are listed in the table below.",
+   "truth": "en",
+   "letters": 106,
+   "pair": "en+mr",
+   "shares": {
+    "mr": 0.4434,
+    "en": 0.5566
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-029",
+   "category": "mixed",
+   "text": "Your complaint has been registered and an officer will visit within three days. महोदय, मला माझ्या मालमत्ता कराच्या पावतीची प्रत हवी आहे.",
+   "truth": "en",
+   "letters": 112,
+   "pair": "en+mr",
+   "shares": {
+    "en": 0.5893,
+    "mr": 0.4107
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-030",
+   "category": "mixed",
+   "text": "संस्थेची वार्षिक सर्वसाधारण सभा समाज मंदिरात होणार आहे. Kindly update your mobile number in the bank records to receive alerts.",
+   "truth": "en",
+   "letters": 106,
+   "pair": "en+mr",
+   "shares": {
+    "mr": 0.4434,
+    "en": 0.5566
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-031",
+   "category": "mixed",
+   "text": "Your complaint has been registered and an officer will visit within three days. तपाईंको उजुरी दर्ता भएको छ र तीन दिनभित्र अधिकारी आउनुहुनेछ।",
+   "truth": "en",
+   "letters": 116,
+   "pair": "en+ne",
+   "shares": {
+    "en": 0.569,
+    "ne": 0.431
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-032",
+   "category": "mixed",
+   "text": "Applicants must attach a passport size photograph and proof of address. कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि वडा कार्यालयमा बुझाउनुहोला।",
+   "truth": "ne",
+   "letters": 124,
+   "pair": "en+ne",
+   "shares": {
+    "en": 0.4839,
+    "ne": 0.5161
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-033",
+   "category": "mixed",
+   "text": "Your complaint has been registered and an officer will visit within three days. सार्वजनिक बिदा र दोस्रो शनिबार पुस्तकालय बन्द रहनेछ।",
+   "truth": "en",
+   "letters": 110,
+   "pair": "en+ne",
+   "shares": {
+    "en": 0.6,
+    "ne": 0.4
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-034",
+   "category": "mixed",
+   "text": "Your complaint has been registered and an officer will visit within three days. पाइपलाइन मर्मतका कारण आइतबार खानेपानी वितरण बन्द रहनेछ।",
+   "truth": "en",
+   "letters": 113,
+   "pair": "en+ne",
+   "shares": {
+    "en": 0.5841,
+    "ne": 0.4159
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-035",
+   "category": "mixed",
+   "text": "तलको तालिकामा सामानको विवरण, परिमाण र दर दिइएको छ। Payment received with thanks against the electricity bill for the month of June.",
+   "truth": "en",
+   "letters": 107,
+   "pair": "en+ne",
+   "shares": {
+    "ne": 0.3738,
+    "en": 0.6262
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-036",
+   "category": "mixed",
+   "text": "Students should collect their examination hall tickets from the school office. पाइपलाइन मर्मतका कारण आइतबार खानेपानी वितरण बन्द रहनेछ।",
+   "truth": "en",
+   "letters": 114,
+   "pair": "en+ne",
+   "shares": {
+    "en": 0.5877,
+    "ne": 0.4123
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-037",
+   "category": "mixed",
+   "text": "Residents are requested to keep dry waste and wet waste in separate bins. सूचना पाउन कृपया बैंकमा आफ्नो मोबाइल नम्बर अद्यावधिक गर्नुहोस्।",
+   "truth": "en",
+   "letters": 114,
+   "pair": "en+ne",
+   "shares": {
+    "en": 0.5263,
+    "ne": 0.4737
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-038",
+   "category": "mixed",
+   "text": "Item description, quantity and unit price are listed in the table below. महोदय, म मेरो सम्पत्ति करको रसिदको प्रतिलिपि माग गर्दैछु।",
+   "truth": "en",
+   "letters": 106,
+   "pair": "en+ne",
+   "shares": {
+    "en": 0.5566,
+    "ne": 0.4434
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-039",
+   "category": "mixed",
+   "text": "The library will stay closed on public holidays and on the second Saturday. बासिन्दाहरूलाई सुक्खा र कुहिने फोहोर छुट्टाछुट्टै भाँडामा राख्न अनुरोध छ।",
+   "truth": "ne",
+   "letters": 125,
+   "pair": "en+ne",
+   "shares": {
+    "en": 0.496,
+    "ne": 0.504
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-040",
+   "category": "mixed",
+   "text": "कृपया भरिएको निवेदन फाराम शुक्रबारभन्दा अगाडि वडा कार्यालयमा बुझाउनुहोला। The library will stay closed on public holidays and on the second Saturday.",
+   "truth": "ne",
+   "letters": 126,
+   "pair": "en+ne",
+   "shares": {
+    "ne": 0.5079,
+    "en": 0.4921
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed-041",
+   "category": "mixed",
+   "text": "महोदय, मैं अपनी संपत्ति कर की रसीद की प्रति के लिए अनुरोध कर रहा हूँ। અરજદારોએ પાસપોર્ટ સાઇઝનો ફોટો અને સરનામાનો પુરાવો જોડવાનો રહેશે.",
+   "truth": "gu",
+   "letters": 108,
+   "pair": "hi+gu",
+   "shares": {
+    "hi": 0.4907,
+    "gu": 0.5093
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-042",
+   "category": "mixed",
+   "text": "તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે. अलर्ट पाने के लिए कृपया बैंक में अपना मोबाइल नंबर अपडेट कराएँ।",
+   "truth": "gu",
+   "letters": 103,
+   "pair": "hi+gu",
+   "shares": {
+    "gu": 0.5146,
+    "hi": 0.4854
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-043",
+   "category": "mixed",
+   "text": "जून महीने के बिजली बिल का भुगतान धन्यवाद सहित प्राप्त हुआ। પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ રહેશે.",
+   "truth": "gu",
+   "letters": 96,
+   "pair": "hi+gu",
+   "shares": {
+    "hi": 0.4896,
+    "gu": 0.5104
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-044",
+   "category": "mixed",
+   "text": "વિદ્યાર્થીઓએ પોતાની પરીક્ષા પ્રવેશપત્રિકા શાળાની કચેરીમાંથી મેળવવી. पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी।",
+   "truth": "gu",
+   "letters": 111,
+   "pair": "hi+gu",
+   "shares": {
+    "gu": 0.5405,
+    "hi": 0.4595
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-045",
+   "category": "mixed",
+   "text": "पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा। તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે.",
+   "truth": "gu",
+   "letters": 103,
+   "pair": "hi+gu",
+   "shares": {
+    "hi": 0.4854,
+    "gu": 0.5146
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-046",
+   "category": "mixed",
+   "text": "જાહેર રજાઓ અને બીજા શનિવારે પુસ્તકાલય બંધ રહેશે. नीचे दी गई तालिका में वस्तु का विवरण, मात्रा और दर दी गई है।",
+   "truth": "hi",
+   "letters": 85,
+   "pair": "hi+gu",
+   "shares": {
+    "gu": 0.4706,
+    "hi": 0.5294
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-047",
+   "category": "mixed",
+   "text": "તમારી ફરિયાદ નોંધાઈ ગઈ છે અને ત્રણ દિવસમાં અધિકારી મુલાકાત લેશે. पुस्तकालय सार्वजनिक छुट्टियों और दूसरे शनिवार को बंद रहेगा।",
+   "truth": "gu",
+   "letters": 103,
+   "pair": "hi+gu",
+   "shares": {
+    "gu": 0.5146,
+    "hi": 0.4854
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-048",
+   "category": "mixed",
+   "text": "कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें। નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે.",
+   "truth": "hi",
+   "letters": 103,
+   "pair": "hi+gu",
+   "shares": {
+    "hi": 0.5534,
+    "gu": 0.4466
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-049",
+   "category": "mixed",
+   "text": "નીચેના કોષ્ટકમાં વસ્તુનું વર્ણન, જથ્થો અને ભાવ આપેલા છે. निवासियों से अनुरोध है कि सूखा और गीला कचरा अलग डिब्बों में रखें।",
+   "truth": "hi",
+   "letters": 98,
+   "pair": "hi+gu",
+   "shares": {
+    "gu": 0.4694,
+    "hi": 0.5306
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed-050",
+   "category": "mixed",
+   "text": "કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો. कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें।",
+   "truth": "gu",
+   "letters": 116,
+   "pair": "hi+gu",
+   "shares": {
+    "gu": 0.5086,
+    "hi": 0.4914
+   },
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-001",
+   "category": "code_mixed_short",
+   "text": "Total राशि",
+   "truth": "und",
+   "letters": 9,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-002",
+   "category": "code_mixed_short",
+   "text": "Bill No. बिल",
+   "truth": "und",
+   "letters": 9,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-003",
+   "category": "code_mixed_short",
+   "text": "Name नाम",
+   "truth": "und",
+   "letters": 7,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-004",
+   "category": "code_mixed_short",
+   "text": "Date તારીખ",
+   "truth": "und",
+   "letters": 9,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-005",
+   "category": "code_mixed_short",
+   "text": "Amount રકમ",
+   "truth": "und",
+   "letters": 9,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-006",
+   "category": "code_mixed_short",
+   "text": "Address पत्ता",
+   "truth": "und",
+   "letters": 12,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-007",
+   "category": "code_mixed_short",
+   "text": "Phone फोन",
+   "truth": "und",
+   "letters": 8,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-008",
+   "category": "code_mixed_short",
+   "text": "Signature सही",
+   "truth": "und",
+   "letters": 12,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-009",
+   "category": "code_mixed_short",
+   "text": "Office कार्यालय",
+   "truth": "und",
+   "letters": 14,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-010",
+   "category": "code_mixed_short",
+   "text": "Ward वडा",
+   "truth": "und",
+   "letters": 7,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-011",
+   "category": "code_mixed_short",
+   "text": "Tax कर",
+   "truth": "und",
+   "letters": 5,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-012",
+   "category": "code_mixed_short",
+   "text": "Receipt રસીદ",
+   "truth": "und",
+   "letters": 11,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-013",
+   "category": "code_mixed_short",
+   "text": "Form अर्ज",
+   "truth": "und",
+   "letters": 8,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-014",
+   "category": "code_mixed_short",
+   "text": "Fee शुल्क",
+   "truth": "und",
+   "letters": 8,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-015",
+   "category": "code_mixed_short",
+   "text": "Rate દર",
+   "truth": "und",
+   "letters": 6,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-016",
+   "category": "code_mixed_short",
+   "text": "Item वस्तु",
+   "truth": "und",
+   "letters": 9,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-017",
+   "category": "code_mixed_short",
+   "text": "Notice सूचना",
+   "truth": "und",
+   "letters": 11,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-018",
+   "category": "code_mixed_short",
+   "text": "Due बाकी",
+   "truth": "und",
+   "letters": 7,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-019",
+   "category": "code_mixed_short",
+   "text": "Paid भुक्तानी",
+   "truth": "und",
+   "letters": 12,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "code_mixed_short-020",
+   "category": "code_mixed_short",
+   "text": "City શહેર",
+   "truth": "und",
+   "letters": 8,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "ambiguous_devanagari-001",
+   "category": "ambiguous_devanagari",
+   "text": "परीक्षा, प्रमाण",
+   "truth": null,
+   "letters": 13,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-002",
+   "category": "ambiguous_devanagari",
+   "text": "प्रमाण, निर्माण, सरकार",
+   "truth": null,
+   "letters": 18,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-003",
+   "category": "ambiguous_devanagari",
+   "text": "परीक्षा, सरकार, शिक्षा, प्रमाणपत्र",
+   "truth": null,
+   "letters": 28,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-004",
+   "category": "ambiguous_devanagari",
+   "text": "अधिकारी, परीक्षा",
+   "truth": null,
+   "letters": 14,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-005",
+   "category": "ambiguous_devanagari",
+   "text": "प्रमाण, संपर्क, विभाग",
+   "truth": null,
+   "letters": 17,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-006",
+   "category": "ambiguous_devanagari",
+   "text": "विद्यालय, विवरण, समाचार, समिति",
+   "truth": null,
+   "letters": 24,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-007",
+   "category": "ambiguous_devanagari",
+   "text": "समाचार, प्रशासन",
+   "truth": null,
+   "letters": 13,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-008",
+   "category": "ambiguous_devanagari",
+   "text": "प्रमाणपत्र, सरकार, संपर्क",
+   "truth": null,
+   "letters": 21,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-009",
+   "category": "ambiguous_devanagari",
+   "text": "संपर्क, सरकार, परीक्षा, प्रमाणपत्र",
+   "truth": null,
+   "letters": 28,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-010",
+   "category": "ambiguous_devanagari",
+   "text": "सूचना, विकास",
+   "truth": null,
+   "letters": 10,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-011",
+   "category": "ambiguous_devanagari",
+   "text": "योजना, स्वास्थ्य, आवेदन",
+   "truth": null,
+   "letters": 19,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-012",
+   "category": "ambiguous_devanagari",
+   "text": "विद्यालय, कार्यालय, परीक्षा, प्रशासन",
+   "truth": null,
+   "letters": 30,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-013",
+   "category": "ambiguous_devanagari",
+   "text": "प्रमाणपत्र, विवरण",
+   "truth": null,
+   "letters": 15,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-014",
+   "category": "ambiguous_devanagari",
+   "text": "प्रमाण, शिक्षा, सरकार",
+   "truth": null,
+   "letters": 17,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-015",
+   "category": "ambiguous_devanagari",
+   "text": "सरकार, समिति, शिक्षा, संपर्क",
+   "truth": null,
+   "letters": 22,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-016",
+   "category": "ambiguous_devanagari",
+   "text": "निर्माण, विभाग",
+   "truth": null,
+   "letters": 12,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-017",
+   "category": "ambiguous_devanagari",
+   "text": "परीक्षा, योजना, कार्यालय",
+   "truth": null,
+   "letters": 20,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-018",
+   "category": "ambiguous_devanagari",
+   "text": "सूचना, विद्यालय, प्रशासन, शिक्षा",
+   "truth": null,
+   "letters": 26,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-019",
+   "category": "ambiguous_devanagari",
+   "text": "आवेदन, अधिकारी",
+   "truth": null,
+   "letters": 12,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "ambiguous_devanagari-020",
+   "category": "ambiguous_devanagari",
+   "text": "विवरण, विकास, समाचार",
+   "truth": null,
+   "letters": 16,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "digits_symbols-001",
+   "category": "digits_symbols",
+   "text": "12/03/2026",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-002",
+   "category": "digits_symbols",
+   "text": "१२/०३/२०२६",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-003",
+   "category": "digits_symbols",
+   "text": "૧૨/૦૩/૨૦૨૬",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-004",
+   "category": "digits_symbols",
+   "text": "₹ 1,250.00",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-005",
+   "category": "digits_symbols",
+   "text": "₹ १,२५०.००",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-006",
+   "category": "digits_symbols",
+   "text": "₹ ૧,૨૫૦.૦૦",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-007",
+   "category": "digits_symbols",
+   "text": "2026-03-14",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-008",
+   "category": "digits_symbols",
+   "text": "+91 98765 43210",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-009",
+   "category": "digits_symbols",
+   "text": "४५६७८९",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-010",
+   "category": "digits_symbols",
+   "text": "૪૫૬૭૮૯",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-011",
+   "category": "digits_symbols",
+   "text": "1234567890",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-012",
+   "category": "digits_symbols",
+   "text": "— • — • —",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-013",
+   "category": "digits_symbols",
+   "text": "%%% ### @@@",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-014",
+   "category": "digits_symbols",
+   "text": "(1) (2) (3)",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "digits_symbols-015",
+   "category": "digits_symbols",
+   "text": "* * *",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "empty-001",
+   "category": "empty",
+   "text": "",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "empty-002",
+   "category": "empty",
+   "text": " ",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "empty-003",
+   "category": "empty",
+   "text": "\t\n",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "empty-004",
+   "category": "empty",
+   "text": " ",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "empty-005",
+   "category": "empty",
+   "text": "​  ",
+   "truth": "und",
+   "letters": 0,
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-001",
+   "category": "unsupported",
+   "text": "অনুগ্রহ করে শুক্রবারের আগে পূরণ করা আবেদনপত্র জমা দিন।",
+   "truth": "und",
+   "letters": 45,
+   "language": "bn",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-002",
+   "category": "unsupported",
+   "text": "রবিবার জল সরবরাহ বন্ধ থাকবে।",
+   "truth": "und",
+   "letters": 23,
+   "language": "bn",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-003",
+   "category": "unsupported",
+   "text": "আপনার অভিযোগ নথিভুক্ত করা হয়েছে।",
+   "truth": "und",
+   "letters": 28,
+   "language": "bn",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-004",
+   "category": "unsupported",
+   "text": "গ্রন্থাগার সরকারি ছুটির দিনে বন্ধ থাকবে।",
+   "truth": "und",
+   "letters": 34,
+   "language": "bn",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-005",
+   "category": "unsupported",
+   "text": "தயவுசெய்து வெள்ளிக்கிழமைக்கு முன் விண்ணப்பத்தை சமர்ப்பிக்கவும்.",
+   "truth": "und",
+   "letters": 58,
+   "language": "ta",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-006",
+   "category": "unsupported",
+   "text": "ஞாயிற்றுக்கிழமை குடிநீர் விநியோகம் நிறுத்தப்படும்.",
+   "truth": "und",
+   "letters": 46,
+   "language": "ta",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-007",
+   "category": "unsupported",
+   "text": "உங்கள் புகார் பதிவு செய்யப்பட்டுள்ளது.",
+   "truth": "und",
+   "letters": 34,
+   "language": "ta",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-008",
+   "category": "unsupported",
+   "text": "பொது விடுமுறை நாட்களில் நூலகம் மூடப்படும்.",
+   "truth": "und",
+   "letters": 37,
+   "language": "ta",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-009",
+   "category": "unsupported",
+   "text": "ਕਿਰਪਾ ਕਰਕੇ ਸ਼ੁੱਕਰਵਾਰ ਤੋਂ ਪਹਿਲਾਂ ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਕਰੋ।",
+   "truth": "und",
+   "letters": 41,
+   "language": "pa",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-010",
+   "category": "unsupported",
+   "text": "ਐਤਵਾਰ ਨੂੰ ਪਾਣੀ ਦੀ ਸਪਲਾਈ ਬੰਦ ਰਹੇਗੀ।",
+   "truth": "und",
+   "letters": 27,
+   "language": "pa",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-011",
+   "category": "unsupported",
+   "text": "ਤੁਹਾਡੀ ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰ ਲਈ ਗਈ ਹੈ।",
+   "truth": "und",
+   "letters": 24,
+   "language": "pa",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-012",
+   "category": "unsupported",
+   "text": "ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ ਨੂੰ ਲਾਇਬ੍ਰੇਰੀ ਬੰਦ ਰਹੇਗੀ।",
+   "truth": "und",
+   "letters": 33,
+   "language": "pa",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-013",
+   "category": "unsupported",
+   "text": "براہ کرم جمعہ سے پہلے درخواست فارم جمع کروائیں۔",
+   "truth": "und",
+   "letters": 38,
+   "language": "ur",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-014",
+   "category": "unsupported",
+   "text": "اتوار کو پانی کی فراہمی بند رہے گی۔",
+   "truth": "und",
+   "letters": 27,
+   "language": "ur",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-015",
+   "category": "unsupported",
+   "text": "آپ کی شکایت درج کر لی گئی ہے۔",
+   "truth": "und",
+   "letters": 21,
+   "language": "ur",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-016",
+   "category": "unsupported",
+   "text": "سرکاری چھٹیوں پر لائبریری بند رہے گی۔",
+   "truth": "und",
+   "letters": 30,
+   "language": "ur",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-017",
+   "category": "unsupported",
+   "text": "దయచేసి శుక్రవారం లోపు దరఖాస్తు సమర్పించండి.",
+   "truth": "und",
+   "letters": 38,
+   "language": "te",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-018",
+   "category": "unsupported",
+   "text": "ఆదివారం నీటి సరఫరా నిలిపివేయబడుతుంది.",
+   "truth": "und",
+   "letters": 33,
+   "language": "te",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-019",
+   "category": "unsupported",
+   "text": "మీ ఫిర్యాదు నమోదు చేయబడింది.",
+   "truth": "und",
+   "letters": 24,
+   "language": "te",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-020",
+   "category": "unsupported",
+   "text": "ప్రభుత్వ సెలవు దినాల్లో గ్రంథాలయం మూసివేయబడుతుంది.",
+   "truth": "und",
+   "letters": 45,
+   "language": "te",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-021",
+   "category": "unsupported",
+   "text": "Veuillez déposer le formulaire de demande avant vendredi au bureau.",
+   "truth": "und",
+   "letters": 57,
+   "language": "fr",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-022",
+   "category": "unsupported",
+   "text": "La distribution d'eau sera interrompue dimanche pour des travaux.",
+   "truth": "und",
+   "letters": 55,
+   "language": "fr",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-023",
+   "category": "unsupported",
+   "text": "Votre réclamation a été enregistrée et un agent passera bientôt.",
+   "truth": "und",
+   "letters": 54,
+   "language": "fr",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-024",
+   "category": "unsupported",
+   "text": "La bibliothèque sera fermée les jours fériés et le deuxième samedi.",
+   "truth": "und",
+   "letters": 56,
+   "language": "fr",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-025",
+   "category": "unsupported",
+   "text": "Merci de joindre une photo d'identité et un justificatif de domicile.",
+   "truth": "und",
+   "letters": 57,
+   "language": "fr",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-026",
+   "category": "unsupported",
+   "text": "Por favor entregue el formulario de solicitud antes del viernes.",
+   "truth": "und",
+   "letters": 54,
+   "language": "es",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-027",
+   "category": "unsupported",
+   "text": "El suministro de agua se suspenderá el domingo por mantenimiento.",
+   "truth": "und",
+   "letters": 55,
+   "language": "es",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-028",
+   "category": "unsupported",
+   "text": "Su queja ha sido registrada y un funcionario la visitará pronto.",
+   "truth": "und",
+   "letters": 53,
+   "language": "es",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-029",
+   "category": "unsupported",
+   "text": "La biblioteca permanecerá cerrada los días festivos y el segundo sábado.",
+   "truth": "und",
+   "letters": 61,
+   "language": "es",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported-030",
+   "category": "unsupported",
+   "text": "Adjunte una fotografía reciente y un comprobante de domicilio.",
+   "truth": "und",
+   "letters": 53,
+   "language": "es",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "unsupported_devanagari-001",
+   "category": "unsupported_devanagari",
+   "text": "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।",
+   "truth": "und",
+   "letters": 35,
+   "language": "sa",
+   "known_limit": false,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-002",
+   "category": "unsupported_devanagari",
+   "text": "विद्या ददाति विनयं विनयाद् याति पात्रताम्।",
+   "truth": "und",
+   "letters": 36,
+   "language": "sa",
+   "known_limit": false,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-003",
+   "category": "unsupported_devanagari",
+   "text": "अस्माकं विद्यालये वार्षिकोत्सवः आगामिनि मासे भविष्यति।",
+   "truth": "und",
+   "letters": 48,
+   "language": "sa",
+   "known_limit": false,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-004",
+   "category": "unsupported_devanagari",
+   "text": "उपकार करून शुक्रारा आदीं अर्ज वॉर्ड कार्यालयांत दियात.",
+   "truth": "und",
+   "letters": 46,
+   "language": "gom",
+   "known_limit": false,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-005",
+   "category": "unsupported_devanagari",
+   "text": "आयतारा उदकाचो पुरवण बंद उरतलो.",
+   "truth": "und",
+   "letters": 25,
+   "language": "gom",
+   "known_limit": false,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-006",
+   "category": "unsupported_devanagari",
+   "text": "तुमची तक्रार नोंद केल्या आनी तीन दिसांनी अधिकारी येतलो.",
+   "truth": "und",
+   "letters": 46,
+   "language": "gom",
+   "known_limit": false,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-007",
+   "category": "unsupported_devanagari",
+   "text": "रउआ आपन अरजी शुक्रवार से पहिले जमा कर दीं।",
+   "truth": "und",
+   "letters": 33,
+   "language": "bho",
+   "known_limit": true,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-008",
+   "category": "unsupported_devanagari",
+   "text": "एतवार के पानी के सप्लाई बंद रही।",
+   "truth": "und",
+   "letters": 25,
+   "language": "bho",
+   "known_limit": true,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-009",
+   "category": "unsupported_devanagari",
+   "text": "अहाँ अपन आवेदन शुक्र दिन सँ पहिने जमा करू।",
+   "truth": "und",
+   "letters": 33,
+   "language": "mai",
+   "known_limit": true,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "unsupported_devanagari-010",
+   "category": "unsupported_devanagari",
+   "text": "रवि दिन पानिक आपूर्ति बन्द रहत।",
+   "truth": "und",
+   "letters": 25,
+   "language": "mai",
+   "known_limit": true,
+   "review": "NOT REVIEWED",
+   "needs_review": true
+  },
+  {
+   "id": "mixed_unsupported-001",
+   "category": "mixed_unsupported",
+   "text": "Please submit the completed application form at the ward office before Friday. The water supply will remain suspended on Sunday for pipeline maintenance work. রবিবার জল সরবরাহ বন্ধ থাকবে।",
+   "truth": "en",
+   "letters": 156,
+   "majority": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-002",
+   "category": "mixed_unsupported",
+   "text": "कृपया भरा हुआ आवेदन पत्र शुक्रवार से पहले वार्ड कार्यालय में जमा करें। पाइपलाइन की मरम्मत के कारण रविवार को पानी की आपूर्ति बंद रहेगी। ஞாயிற்றுக்கிழமை குடிநீர் விநியோகம் நிறுத்தப்படும்.",
+   "truth": "hi",
+   "letters": 154,
+   "majority": "hi",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-003",
+   "category": "mixed_unsupported",
+   "text": "કૃપા કરીને ભરેલું અરજીપત્રક શુક્રવાર પહેલાં વોર્ડ કચેરીમાં જમા કરાવો. પાઇપલાઇનના સમારકામને કારણે રવિવારે પાણી પુરવઠો બંધ રહેશે. اتوار کو پانی کی فراہمی بند رہے گی۔",
+   "truth": "gu",
+   "letters": 135,
+   "majority": "gu",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-004",
+   "category": "mixed_unsupported",
+   "text": "Please submit the completed application form at the ward office before Friday. The water supply will remain suspended on Sunday for pipeline maintenance work. ఆదివారం నీటి సరఫరా నిలిపివేయబడుతుంది.",
+   "truth": "en",
+   "letters": 166,
+   "majority": "en",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-005",
+   "category": "mixed_unsupported",
+   "text": "कृपया भरलेला अर्ज शुक्रवारपूर्वी प्रभाग कार्यालयात जमा करावा. जलवाहिनीच्या दुरुस्तीमुळे रविवारी पाणीपुरवठा बंद राहील. ਐਤਵਾਰ ਨੂੰ ਪਾਣੀ ਦੀ ਸਪਲਾਈ ਬੰਦ ਰਹੇਗੀ।",
+   "truth": "mr",
+   "letters": 129,
+   "majority": "mr",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-006",
+   "category": "mixed_unsupported",
+   "text": "অনুগ্রহ করে শুক্রবারের আগে পূরণ করা আবেদনপত্র জমা দিন। রবিবার জল সরবরাহ বন্ধ থাকবে। আপনার অভিযোগ নথিভুক্ত করা হয়েছে। Please submit",
+   "truth": "und",
+   "letters": 108,
+   "majority": "bn",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-007",
+   "category": "mixed_unsupported",
+   "text": "தயவுசெய்து வெள்ளிக்கிழமைக்கு முன் விண்ணப்பத்தை சமர்ப்பிக்கவும். ஞாயிற்றுக்கிழமை குடிநீர் விநியோகம் நிறுத்தப்படும். உங்கள் புகார் பதிவு செய்யப்பட்டுள்ளது. कृपया भरा",
+   "truth": "und",
+   "letters": 146,
+   "majority": "ta",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-008",
+   "category": "mixed_unsupported",
+   "text": "براہ کرم جمعہ سے پہلے درخواست فارم جمع کروائیں۔ اتوار کو پانی کی فراہمی بند رہے گی۔ آپ کی شکایت درج کر لی گئی ہے۔ કૃપા કરીને",
+   "truth": "und",
+   "letters": 95,
+   "majority": "ur",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-009",
+   "category": "mixed_unsupported",
+   "text": "దయచేసి శుక్రవారం లోపు దరఖాస్తు సమర్పించండి. ఆదివారం నీటి సరఫరా నిలిపివేయబడుతుంది. మీ ఫిర్యాదు నమోదు చేయబడింది. Please submit",
+   "truth": "und",
+   "letters": 107,
+   "majority": "te",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "mixed_unsupported-010",
+   "category": "mixed_unsupported",
+   "text": "ਕਿਰਪਾ ਕਰਕੇ ਸ਼ੁੱਕਰਵਾਰ ਤੋਂ ਪਹਿਲਾਂ ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਕਰੋ। ਐਤਵਾਰ ਨੂੰ ਪਾਣੀ ਦੀ ਸਪਲਾਈ ਬੰਦ ਰਹੇਗੀ। ਤੁਹਾਡੀ ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰ ਲਈ ਗਈ ਹੈ। कृपया भरलेला",
+   "truth": "und",
+   "letters": 103,
+   "majority": "pa",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-001",
+   "category": "corrupted",
+   "text": "A\u0000p\u0000p\u0000l\u0000i\u0000c\u0000a\u0000n\u0000t\u0000s\u0000 \u0000m\u0000u\u0000s\u0000t\u0000 \u0000a\u0000t\u0000t\u0000a\u0000c\u0000h\u0000 \u0000a\u0000 \u0000p\u0000a\u0000s\u0000s\u0000p\u0000o\u0000r\u0000t\u0000 \u0000s\u0000i\u0000z\u0000e\u0000 \u0000p\u0000h\u0000o\u0000t\u0000o\u0000g\u0000r\u0000a\u0000p\u0000h\u0000 \u0000a\u0000n\u0000d\u0000 \u0000p\u0000r\u0000o\u0000o\u0000f\u0000 \u0000o\u0000f\u0000 \u0000a\u0000d\u0000d\u0000r\u0000e\u0000s\u0000s\u0000.",
+   "truth": "und",
+   "letters": 60,
+   "kind": "nul_interleaved",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-002",
+   "category": "corrupted",
+   "text": "आ\u0000व\u0000े\u0000द\u0000क\u0000ो\u0000ं\u0000 \u0000क\u0000ो\u0000 \u0000प\u0000ा\u0000स\u0000प\u0000ो\u0000र\u0000्\u0000ट\u0000 \u0000आ\u0000क\u0000ा\u0000र\u0000 \u0000क\u0000ा\u0000 \u0000फ\u0000ो\u0000ट\u0000ो\u0000 \u0000औ\u0000र\u0000 \u0000प\u0000त\u0000े\u0000 \u0000क\u0000ा\u0000 \u0000प\u0000्\u0000र\u0000म\u0000ा\u0000ण\u0000 \u0000स\u0000ं\u0000ल\u0000ग\u0000्\u0000न\u0000 \u0000क\u0000र\u0000न\u0000ा\u0000 \u0000ह\u0000ो\u0000ग\u0000ा\u0000।",
+   "truth": "und",
+   "letters": 54,
+   "kind": "nul_interleaved",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-003",
+   "category": "corrupted",
+   "text": "अ\u0000र\u0000्\u0000ज\u0000द\u0000ा\u0000र\u0000ा\u0000ं\u0000न\u0000ी\u0000 \u0000प\u0000ा\u0000स\u0000प\u0000ो\u0000र\u0000्\u0000ट\u0000 \u0000आ\u0000क\u0000ा\u0000र\u0000ा\u0000च\u0000े\u0000 \u0000छ\u0000ा\u0000य\u0000ा\u0000च\u0000ि\u0000त\u0000्\u0000र\u0000 \u0000आ\u0000ण\u0000ि\u0000 \u0000प\u0000त\u0000्\u0000त\u0000्\u0000य\u0000ा\u0000च\u0000ा\u0000 \u0000प\u0000ु\u0000र\u0000ा\u0000व\u0000ा\u0000 \u0000ज\u0000ो\u0000ड\u0000ा\u0000व\u0000ा\u0000.",
+   "truth": "und",
+   "letters": 59,
+   "kind": "nul_interleaved",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-004",
+   "category": "corrupted",
+   "text": "न\u0000ि\u0000व\u0000े\u0000द\u0000क\u0000ल\u0000े\u0000 \u0000र\u0000ा\u0000ह\u0000द\u0000ा\u0000न\u0000ी\u0000 \u0000आ\u0000क\u0000ा\u0000र\u0000क\u0000ो\u0000 \u0000फ\u0000ो\u0000ट\u0000ो\u0000 \u0000र\u0000 \u0000ठ\u0000े\u0000ग\u0000ा\u0000न\u0000ा\u0000क\u0000ो\u0000 \u0000प\u0000्\u0000र\u0000म\u0000ा\u0000ण\u0000 \u0000स\u0000ं\u0000ल\u0000ग\u0000्\u0000न\u0000 \u0000ग\u0000र\u0000्\u0000न\u0000ु\u0000प\u0000र\u0000्\u0000न\u0000े\u0000छ\u0000।",
+   "truth": "und",
+   "letters": 57,
+   "kind": "nul_interleaved",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-005",
+   "category": "corrupted",
+   "text": "અ\u0000ર\u0000જ\u0000દ\u0000ા\u0000ર\u0000ો\u0000એ\u0000 \u0000પ\u0000ા\u0000સ\u0000પ\u0000ો\u0000ર\u0000્\u0000ટ\u0000 \u0000સ\u0000ા\u0000ઇ\u0000ઝ\u0000ન\u0000ો\u0000 \u0000ફ\u0000ો\u0000ટ\u0000ો\u0000 \u0000અ\u0000ન\u0000ે\u0000 \u0000સ\u0000ર\u0000ન\u0000ા\u0000મ\u0000ા\u0000ન\u0000ો\u0000 \u0000પ\u0000ુ\u0000ર\u0000ા\u0000વ\u0000ો\u0000 \u0000જ\u0000ો\u0000ડ\u0000વ\u0000ા\u0000ન\u0000ો\u0000 \u0000ર\u0000હ\u0000ે\u0000શ\u0000ે\u0000.",
+   "truth": "und",
+   "letters": 55,
+   "kind": "nul_interleaved",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-006",
+   "category": "corrupted",
+   "text": "Applicants must attach a passport size photograph and proof of address.",
+   "truth": "und",
+   "letters": 60,
+   "kind": "c1",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-007",
+   "category": "corrupted",
+   "text": "आवेदकों को पासपोर्ट आकार का फोटो और पते का प्रमाण संलग्न करना होगा।",
+   "truth": "und",
+   "letters": 54,
+   "kind": "c1",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-008",
+   "category": "corrupted",
+   "text": "અરજદારોએ પાસપોર્ટ સાઇઝનો ફોટો અને સરનામાનો પુરાવો જોડવાનો રહેશે.",
+   "truth": "und",
+   "letters": 55,
+   "kind": "c1",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-009",
+   "category": "corrupted",
+   "text": "अर्जदारांनी पासपोर्ट आकाराचे छायाचित्र आणि पत्त्याचा पुरावा जोडावा.",
+   "truth": "und",
+   "letters": 59,
+   "kind": "c1",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-010",
+   "category": "corrupted",
+   "text": "Applicants must attach a passport size photograph and proof of address.",
+   "truth": "und",
+   "letters": 60,
+   "kind": "del",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-011",
+   "category": "corrupted",
+   "text": "आवेदकों को पासपोर्ट आकार का फोटो और पते का प्रमाण संलग्न करना होगा।",
+   "truth": "und",
+   "letters": 54,
+   "kind": "del",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-012",
+   "category": "corrupted",
+   "text": "निवेदकले राहदानी आकारको फोटो र ठेगानाको प्रमाण संलग्न गर्नुपर्नेछ।",
+   "truth": "und",
+   "letters": 57,
+   "kind": "del",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-013",
+   "category": "corrupted",
+   "text": "à¤†à¤µà¥‡à¤¦à¤•à¥‹à¤‚ à¤•à¥‹ à¤ªà¤¾à¤¸à¤ªà¥‹à¤°à¥�à¤Ÿ à¤†à¤•à¤¾à¤° à¤•à¤¾ à¤«à¥‹à¤Ÿà¥‹ à¤”à¤° à¤ªà¤¤à¥‡ à¤•à¤¾ à¤ªà¥�à¤°à¤®à¤¾à¤£ à¤¸à¤‚à¤²à¤—à¥�à¤¨ à¤•à¤°à¤¨à¤¾ à¤¹à¥‹à¤—à¤¾à¥¤",
+   "truth": "und",
+   "letters": 62,
+   "kind": "mojibake_cp1252",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-014",
+   "category": "corrupted",
+   "text": "àª…àª°àªœàª¦àª¾àª°à«‹àª� àªªàª¾àª¸àªªà«‹àª°à«�àªŸ àª¸àª¾àª‡àª�àª¨à«‹ àª«à«‹àªŸà«‹ àª…àª¨à«‡ àª¸àª°àª¨àª¾àª®àª¾àª¨à«‹ àªªà«�àª°àª¾àªµà«‹ àªœà«‹àª¡àªµàª¾àª¨à«‹ àª°àª¹à«‡àª¶à«‡.",
+   "truth": "und",
+   "letters": 105,
+   "kind": "mojibake_cp1252",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-015",
+   "category": "corrupted",
+   "text": "à¤…à¤°à¥�à¤œà¤¦à¤¾à¤°à¤¾à¤‚à¤¨à¥€ à¤ªà¤¾à¤¸à¤ªà¥‹à¤°à¥�à¤Ÿ à¤†à¤•à¤¾à¤°à¤¾à¤šà¥‡ à¤›à¤¾à¤¯à¤¾à¤šà¤¿à¤¤à¥�à¤° à¤†à¤£à¤¿ à¤ªà¤¤à¥�à¤¤à¥�à¤¯à¤¾à¤šà¤¾ à¤ªà¥�à¤°à¤¾à¤µà¤¾ à¤œà¥‹à¤¡à¤¾à¤µà¤¾.",
+   "truth": "und",
+   "letters": 71,
+   "kind": "mojibake_cp1252",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-016",
+   "category": "corrupted",
+   "text": "à¤à¤µà¥à¤¦à¤à¥à¤ à¤à¥ à¤ªà¤¾à¤¸à¤ªà¥à¤°à¥à¤ à¤à¤à¤¾à¤° à¤à¤¾ à¤«à¥à¤à¥ à¤à¤° à¤ªà¤¤à¥ à¤à¤¾ à¤ªà¥à¤°à¤®à¤¾à¤£ à¤¸à¤à¤²à¤à¥à¤¨ à¤à¤°à¤¨à¤¾ à¤¹à¥à¤à¤¾à¥¤",
+   "truth": "und",
+   "letters": 60,
+   "kind": "mojibake_latin1",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-017",
+   "category": "corrupted",
+   "text": "àªàª°àªàª¦àª¾àª°à«àª àªªàª¾àª¸àªªà«àª°à«àª àª¸àª¾àªàªàª¨à« àª«à«àªà« àªàª¨à« àª¸àª°àª¨àª¾àª®àª¾àª¨à« àªªà«àª°àª¾àªµà« àªà«àª¡àªµàª¾àª¨à« àª°àª¹à«àª¶à«.",
+   "truth": "und",
+   "letters": 101,
+   "kind": "mojibake_latin1",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-018",
+   "category": "corrupted",
+   "text": "छात्र अपने�परीक्षा प्रवेश पत्र विद्यालय कार्यालय से प्राप्त करें।",
+   "truth": "hi",
+   "letters": 55,
+   "kind": "replacement_char",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-019",
+   "category": "corrupted",
+   "text": "વિદ્યાર્થી�એ પોતાની પરીક્ષા પ્રવેશપત્રિકા શાળાની કચેરીમાંથી મેળવવી.",
+   "truth": "gu",
+   "letters": 59,
+   "kind": "replacement_char",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-020",
+   "category": "corrupted",
+   "text": "विद्यार्थ्�ांनी आपली परीक्षा प्रवेशपत्रे शाळेच्या कार्यालयातून घ्यावीत.",
+   "truth": "mr",
+   "letters": 63,
+   "kind": "replacement_char",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-021",
+   "category": "corrupted",
+   "text": "Students s�ould collect their examination hall tickets from the school office.",
+   "truth": "en",
+   "letters": 66,
+   "kind": "replacement_char",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-022",
+   "category": "corrupted",
+   "text": "671>#^~8@3>376@~~43#<^%0=5~756",
+   "truth": "und",
+   "letters": 0,
+   "kind": "symbol_noise",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-023",
+   "category": "corrupted",
+   "text": "6741445&6#@~|~5~1|6+0%*|013948^3|><&2",
+   "truth": "und",
+   "letters": 0,
+   "kind": "symbol_noise",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-024",
+   "category": "corrupted",
+   "text": "0@&<*@&9~%2&<3~~@^=^73+%077^<053|>~#5|=*59+&",
+   "truth": "und",
+   "letters": 0,
+   "kind": "symbol_noise",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  },
+  {
+   "id": "corrupted-025",
+   "category": "corrupted",
+   "text": "90^<%>5~422<>5~&2663##*9%9|6*707863*45>7390&5599024",
+   "truth": "und",
+   "letters": 0,
+   "kind": "symbol_noise",
+   "review": "NOT REVIEWED",
+   "needs_review": false
+  }
+ ]
+}
