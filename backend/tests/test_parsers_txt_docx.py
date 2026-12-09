@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import time
+import unicodedata
 from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from app.db.session import make_engine
 from app.domain import ParsedDocument
 from app.enums import RunStatus
 from app.main import create_app
+from app.normalization.text import normalize
 from app.orchestration.states import TERMINAL
 from app.orchestration.worker import Worker
 from app.parsers.docx import DocxParser
@@ -33,6 +35,9 @@ ZWJ, ZWNJ = "‍", "‌"
 HINDI = f"क्ष{ZWJ}ि नमस्ते दुनिया"
 GUJARATI = f"નમસ્તે{ZWNJ} દુનિયા"
 MIXED = f"Invoice INV-7 राशि ₹500 રકમ{ZWJ}"
+SHY = "\u00ad"
+# U+095B (precomposed za, an NFC composition exclusion) next to an already decomposed qa.
+NUKTA = "\u095b\u0930\u0942\u0930\u0924 \u0915\u093c\u0932\u092e"
 
 
 def spec_for(path: Path, extension: str, **limits: Any) -> JobSpec:
@@ -236,23 +241,34 @@ def process_upload(client: TestClient, name: str, data: bytes) -> dict[str, Any]
     [
         ("hi.txt", f"{HINDI}\n\n{MIXED}".encode(), [HINDI, MIXED]),
         ("gu.docx", real_docx([("para", GUJARATI), ("para", MIXED)]), [GUJARATI, MIXED]),
+        ("nukta.txt", f"{NUKTA}{SHY}".encode(), [f"{NUKTA}{SHY}"]),
     ],
 )
 def test_end_to_end_round_trip_and_provenance(
     live: TestClient, name: str, data: bytes, expected: list[str]
 ) -> None:
-    """AC-2.3.1 / SPEC AC-2.1 (TXT, DOCX) through the real child and the pages API."""
+    """AC-2.3.1 / SPEC AC-2.1 (TXT, DOCX) and AC-3.1 through the real child and the API."""
     run = process_upload(live, name, data)
     assert (run["status"], run["page_count"]) == ("completed", 1)
-    assert run["components"]["normalizer"] == "identity@m2"
-    assert run["components"]["normalization_applied"] is False
+    assert run["components"]["normalizer"] == "saarthi-norm/1"
+    assert run["components"]["normalization_applied"] is True
+    assert run["components"]["language_detector"]["name"] == "py3langid"
     pages = live.get(f"/api/runs/{run['id']}/pages").json()
     assert [(p["page_number"], p["block_count"], p["text_source"]) for p in pages] == [
-        (1, 2, "native")
+        (1, len(expected), "native")
     ]
     page = live.get(f"/api/runs/{run['id']}/pages/1").json()
-    assert [b["original_text"] for b in page["blocks"]] == expected
-    assert all(b["normalized_text"] == b["original_text"] for b in page["blocks"])
+    originals = [b["original_text"] for b in page["blocks"]]
+    assert [o.encode() for o in originals] == [e.encode() for e in expected]  # byte-equal
+    for b in page["blocks"]:
+        original, normalized = b["original_text"], b["normalized_text"]
+        assert normalized == normalize(original).text
+        for mark in (ZWJ, ZWNJ):  # kept by code point
+            assert normalized.count(mark) == original.count(mark)
+        # Canonically equivalent to the source apart from the removed soft hyphen.
+        nfd = unicodedata.normalize
+        assert nfd("NFD", normalized) == nfd("NFD", original.replace(SHY, ""))
+        assert SHY not in normalized
     assert all(b["source_location"] for b in page["blocks"])
     assert live.get(f"/api/runs/{run['id']}/pages/2").status_code == 404
 

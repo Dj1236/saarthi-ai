@@ -211,6 +211,72 @@ def test_ocr_progress_moves_stage(run_app: Callable[..., TestClient]) -> None:
     assert wait_terminal(client, run_id)["status"] == "completed"
 
 
+@pytest.mark.parametrize(
+    ("pipeline", "code"),
+    [
+        ("normalization_leaks", "normalization_failed"),
+        ("detection_leaks", "language_detection_failed"),
+    ],
+)
+def test_m3_stage_failure_is_final_and_never_leaks_text(
+    run_app: Callable[..., TestClient],
+    capfd: pytest.CaptureFixture[str],
+    pipeline: str,
+    code: str,
+) -> None:
+    """M3 PR 3.3: a stage failure has a deterministic code, is not retried and stores no
+    pages; neither the run nor the logs carry the document text (NFR-8)."""
+    client = run_app(pipeline, job_max_attempts=2)
+    run = wait_terminal(client, upload(client))
+    assert (run["status"], run["attempts"], run["error_code"]) == ("failed", 1, code)
+    assert client.get(f"/api/runs/{run['id']}/pages").json() == []
+    logs = capfd.readouterr().err
+    assert "SECRET" not in str(run)
+    assert "SECRET" not in logs
+
+
+def test_m3_stages_move_forward(run_app: Callable[..., TestClient]) -> None:
+    """M3 PR 3.3: normalizing, then detecting_language, then a terminal state."""
+    client = run_app("m3_stages")
+    run_id = upload(client)
+    seen: list[str] = []
+
+    def record() -> bool:
+        status = client.get(f"/api/runs/{run_id}").json()["status"]
+        if not seen or seen[-1] != status:
+            seen.append(status)
+        return status in {s.value for s in TERMINAL}
+
+    assert wait_for(record)
+    assert seen[-1] == "completed"
+    assert seen.index("normalizing") < seen.index("detecting_language")
+
+
+@pytest.mark.parametrize(
+    ("pipeline", "stage"),
+    [("normalizing_then_hang", "normalizing"), ("detecting_then_hang", "detecting_language")],
+)
+def test_cancel_during_m3_stage(
+    run_app: Callable[..., TestClient], pipeline: str, stage: str
+) -> None:
+    """M3 PR 3.3: a cancel between or during the M3 stages ends cancelled with no pages."""
+    client = run_app(pipeline)
+    run_id = upload(client)
+    assert wait_for(lambda: client.get(f"/api/runs/{run_id}").json()["status"] == stage)
+    assert client.post(f"/api/runs/{run_id}/cancel").status_code == 202
+    run = wait_terminal(client, run_id)
+    assert (run["status"], run["error_code"]) == ("cancelled", "cancelled")
+    assert client.get(f"/api/runs/{run_id}/pages").json() == []
+
+
+def test_unanalysed_result_is_refused(run_app: Callable[..., TestClient]) -> None:
+    """The parent stores only normalised, language-checked output (M3-PLAN §5.8)."""
+    client = run_app("unanalysed")
+    run = wait_terminal(client, upload(client))
+    assert (run["status"], run["error_code"]) == ("failed", "internal_error")
+    assert client.get(f"/api/runs/{run['id']}/pages").json() == []
+
+
 def test_hanging_parser_times_out_retries_once_then_fails(
     run_app: Callable[..., TestClient],
 ) -> None:

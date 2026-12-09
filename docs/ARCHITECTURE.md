@@ -61,7 +61,7 @@ Structured extraction is a **separate job** on a finished run, because schemas c
 | DOCX | python-docx | 1.2 | MIT | Mature; its lxml parser has `resolve_entities=False` (XXE-safe) | docx2python (less control over order) |
 | Images | Pillow | 13 | MIT-CMU | `MAX_IMAGE_PIXELS` bomb guard, EXIF transpose | — |
 | OCR | Tesseract 5 **CLI, invoked directly** (M2 D1; no pytesseract) | 5.5.5 | Apache-2.0 | Local, CPU, has `hin`/`guj` traineddata, word boxes + confidence. Fixed argv with no shell; image on stdin, TSV on stdout, so no temp files; hard timeout + kill; bounded input/output; per-process `OMP_THREAD_LIMIT` | EasyOCR/PaddleOCR (torch/paddle downloads, heavier; possible gated plugin later) |
-| Language (M3, planned; not yet a dependency) | py3langid + own script profiler | 0.4.0, with numpy 2.5.5 | BSD-3-Clause (both) | Offline bundled model; supports en/hi/gu/mr/ne; candidate restriction; deterministic. Measured within the 150 MB package and 300 MiB memory limits on macOS and Linux aarch64; Linux x86_64 is a gate in PR 3.2 ([benchmark](evaluation/m3-detector-benchmark/README.md)) | lingua (no `ne`; wheel 162–165 MiB > 150 MB); pycld2 (fallback only: no score, raises on control characters); langdetect (unmaintained); fastText lid.176 (CC-BY-SA model, runtime download) |
+| Language (M3) | py3langid + own script profiler | 0.4.0, with numpy 2.5.5 | BSD-3-Clause (both) | Offline bundled model; supports en/hi/gu/mr/ne; candidate restriction; deterministic. Measured within the 150 MB package and 300 MiB memory limits on macOS and Linux aarch64; Linux x86_64 is a CI gate (passed, PR 3.2; docs/LIMITS.md) ([benchmark](evaluation/m3-detector-benchmark/README.md)) | lingua (no `ne`; wheel 162–165 MiB > 150 MB); pycld2 (fallback only: no score, raises on control characters); langdetect (unmaintained); fastText lid.176 (CC-BY-SA model, runtime download) |
 | File typing | Own magic-byte + ZIP structure checks (~60 lines) | — | — | Five formats only; avoids the native libmagic dependency | python-magic (needs libmagic on every OS) |
 | LLM (optional) | Ollama HTTP API, `qwen3:4b-instruct-2507` | 0.40 | MIT (Ollama) / Apache-2.0 (Qwen3) | Already on this machine; JSON-schema-constrained output | Any paid API (violates the budget) |
 | Frontend | React 19 + TypeScript + Vite | 19.3 / 7.0 / 8.4 | MIT/Apache | Standard and maintainable | Next.js (needs no SSR here) |
@@ -159,12 +159,14 @@ Every version is re-verified and pinned in lockfiles when it is added. The table
 - Each run records `components` (parser name and version, normaliser), warnings, timings and attempts. Reprocessing creates a new run and leaves earlier runs unchanged.
 - **Provenance chain:** field → `evidence_block_id` + char span → block → page → run (which carries the component versions) → version (sha256) → stored bytes.
 
-## 6. Multilingual design (M3; not built in M2)
+## 6. Multilingual design (M3)
 
-In M2, multilingual support means OCR with `eng+hin+guj` by default, Indic text stored unchanged, and the U+0000 routing in §4b. Nothing in M2 detects script or language. The design below is for M3.
+Built in M3 PRs 3.1–3.3. The exact semantics are in [M3-PLAN.md](M3-PLAN.md) §4–5. Runs from before M3 keep `identity@m2` and `NULL` language fields.
 
-
-The exact semantics are in [M3-PLAN.md](M3-PLAN.md) §4–5 (proposed, awaiting approval).
+- **As built (PR 3.3):**
+  - `app.pipeline.analyse` runs in the job child after parsing and OCR. It reports `normalizing`, normalises every block and tags repeated headers and footers. It then reports `detecting_language`, loads the model once, detects each block, and computes the page and document distributions.
+  - A failure inside a stage raises `normalization_failed` or `language_detection_failed`. Neither is retried, and no pages are stored.
+  - The parent refuses any result that is not analysed. It re-checks every label against its shares (`detect.check_languages`), writes everything in the run's single transaction, and computes `content_hash`. SQLite CHECK constraints (`ck_blocks_lang_*`) reject contradicting rows.
 
 - **Where it runs:** normalisation and detection run inside the job child, after parsing and OCR, so untrusted text stays inside the killable process with its timeout and 2 GiB `RLIMIT_AS`. The parent never imports the detector. It re-validates the child's output and persists it in the existing single transaction.
 - **Script first:** Unicode block ranges (Devanagari U+0900–097F and A8E0–A8FF; Gujarati U+0A80–0AFF; Latin) are deterministic and explainable. Language identification then runs only among candidates that are plausible for those scripts. This avoids classic failures such as short Gujarati text being labelled as some unrelated language. The block's `script` is an ISO 15924 code, including unsupported scripts.

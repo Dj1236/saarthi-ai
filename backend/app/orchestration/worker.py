@@ -23,7 +23,7 @@ from app.db.models import DocumentVersion, ProcessingRun
 from app.enums import RunStatus
 from app.orchestration import queue
 from app.orchestration.runner import Outcome, run_child
-from app.orchestration.states import ACTIVE, check_transition
+from app.orchestration.states import ACTIVE, STAGES, check_transition
 from app.pipeline import JobSpec
 from app.services.runs import persist_result
 from app.storage.objects import _PREVIEW, ObjectStore
@@ -41,9 +41,17 @@ _MESSAGES = {
     "internal_error": "An internal error occurred while recording the result.",
     "ocr_unavailable": "OCR is unavailable and no text could be extracted.",
     "ocr_failed": "OCR failed and no text could be extracted.",
+    "normalization_failed": "Text normalisation failed.",
+    "language_detection_failed": "Language detection failed.",
 }
+# Stages the child reports; the run only ever moves forward through them.
+_CHILD_STAGES = (RunStatus.OCR_PROCESSING, RunStatus.NORMALIZING, RunStatus.DETECTING_LANGUAGE)
 
 Persist = Callable[[Session, ProcessingRun, dict[str, Any]], tuple[RunStatus, str | None]]
+
+
+def _before(current: RunStatus, stage: RunStatus) -> bool:
+    return current in STAGES and STAGES.index(current) < STAGES.index(stage)
 
 
 class Worker:
@@ -194,13 +202,13 @@ class Worker:
         return check
 
     def _progress(self, run_id: str, progress: dict[str, Any]) -> None:
-        stage = progress.get("stage")
-        if stage != RunStatus.OCR_PROCESSING:
+        stage = next((s for s in _CHILD_STAGES if s == progress.get("stage")), None)
+        if stage is None:
             return
         with self._sessions() as session:
             run = session.get_one(ProcessingRun, run_id)
-            if run.status is not RunStatus.OCR_PROCESSING:
-                self._move(run, RunStatus.OCR_PROCESSING)
+            if _before(run.status, stage):
+                self._move(run, stage)
                 session.commit()
 
     @staticmethod
@@ -220,7 +228,8 @@ class Worker:
             run.stage_timings_ms = {**run.stage_timings_ms, "child_ms": round(seconds * 1000, 1)}
             extra = {"run_id": run_id, "outcome": outcome.kind, "exitcode": outcome.exitcode}
             if outcome.kind == "result":
-                self._move(run, RunStatus.NORMALIZING)
+                if _before(run.status, RunStatus.NORMALIZING):  # pipeline sent no M3 stages
+                    self._move(run, RunStatus.NORMALIZING)
                 status, code = self._persist(session, run, outcome.data)
                 self._end(run, status, code)
             elif outcome.kind == "error":
