@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import docx
-import httpx
+import httpx2 as httpx
 
 API = "http://127.0.0.1:8000/api"
 EN = "The invoice must be paid within thirty days of the delivery date."
