@@ -194,9 +194,13 @@ def find_entities(text: str) -> list[EntityHit]:
 def mask(entity_type: str, value: str) -> str:
     """Masked display form (FR-ENT-3): every letter or digit except the last 4 becomes X;
     separators are kept, so ``2345 6789 0123`` becomes ``XXXX XXXX 0123``."""
-    if entity_type not in SENSITIVE:
-        return value
-    keep = 4
+    return mask_text(value) if entity_type in SENSITIVE else value
+
+
+def mask_text(value: str) -> str:
+    """``mask`` for any sensitive text. Under 8 letters and digits nothing is kept, so a
+    short value is never mostly revealed by its last 4."""
+    keep = 4 if sum(ch.isalnum() for ch in value) >= 8 else 0
     out = []
     for ch in reversed(value):
         if ch.isalnum() and keep:

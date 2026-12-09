@@ -8,14 +8,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import sessionmaker
 
 from app import __version__
-from app.api import documents, health, runs, schemas, stats
+from app.api import documents, extractions, health, runs, schemas, stats
 from app.config import Settings
 from app.db.migrate import current_revision, head_revision
 from app.db.session import database_url, make_engine
 from app.errors import register_error_handlers
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
-from app.orchestration.worker import DEFAULT_PIPELINE, Worker
+from app.orchestration.worker import DEFAULT_EXTRACTOR, DEFAULT_PIPELINE, Worker
 from app.services.maintenance import reconcile_orphans
 from app.storage.objects import ObjectStore
 
@@ -27,8 +27,14 @@ class SchemaNotMigratedError(RuntimeError):
     pass
 
 
-def create_app(settings: Settings | None = None, *, pipeline: str = DEFAULT_PIPELINE) -> FastAPI:
-    """``pipeline`` is the child's entry point (``module:function``); tests inject fakes."""
+def create_app(
+    settings: Settings | None = None,
+    *,
+    pipeline: str = DEFAULT_PIPELINE,
+    extractor: str = DEFAULT_EXTRACTOR,
+) -> FastAPI:
+    """``pipeline`` and ``extractor`` are the child's entry points (``module:function``);
+    tests inject fakes."""
     settings = settings or Settings()
     configure_logging(settings.log_level)
 
@@ -48,7 +54,7 @@ def create_app(settings: Settings | None = None, *, pipeline: str = DEFAULT_PIPE
         app.state.engine = engine
         app.state.session_factory = sessionmaker(engine, expire_on_commit=False)
         reconcile_orphans(app.state.session_factory, settings)
-        worker = Worker(app.state.session_factory, settings, pipeline=pipeline)
+        worker = Worker(app.state.session_factory, settings, pipeline=pipeline, extractor=extractor)
         app.state.worker = worker
         if settings.worker_enabled:
             worker.start()
@@ -88,4 +94,5 @@ def create_app(settings: Settings | None = None, *, pipeline: str = DEFAULT_PIPE
     app.include_router(documents.router, prefix="/api")
     app.include_router(runs.router, prefix="/api")
     app.include_router(schemas.router, prefix="/api")
+    app.include_router(extractions.router, prefix="/api")
     return app

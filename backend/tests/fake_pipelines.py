@@ -164,3 +164,37 @@ def memory_hog(spec: JobSpec, report: Report) -> dict[str, Any]:
 
 def out_of_memory(spec: JobSpec, report: Report) -> dict[str, Any]:
     raise MemoryError
+
+
+# --- extraction children (M4 PR 4.3) ---------------------------------------------------------
+
+
+def extract_hang(spec: Any, report: Report) -> dict[str, Any]:
+    time.sleep(60)
+    return {}
+
+
+def extract_forged(spec: Any, report: Report) -> dict[str, Any]:
+    """A provider that claims evidence it does not have: the parent must not trust it."""
+    block = spec.blocks[0]
+    return {
+        "fields": [
+            {
+                "path": "invoice_number",
+                "status": "extracted",
+                "method": "rule:label",
+                "value": "FORGED-1",
+                "raw_text": "FORGED-1",
+                "confidence": None,
+                "evidence_block_id": block.id,
+                "evidence_page": block.page_number,
+                "evidence_text": "FORGED-1",
+                "evidence_start": 0,
+                "evidence_end": 8,
+                "validation_errors": [],
+                "candidates": [],
+            }
+        ],
+        "validated_output": {"invoice_number": "FORGED-1"},
+        "validation_status": "valid",
+    }

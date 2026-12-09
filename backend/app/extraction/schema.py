@@ -187,6 +187,13 @@ def _annotation(f: FieldDef, path: str) -> Any:
     return _scalar(f.type, f.pattern)
 
 
+def field_annotation(f: FieldDef, *, scalar: bool = False) -> Any:
+    """The compiled type of one field; ``scalar`` gives an array's item type instead."""
+    if scalar and f.type == "array" and f.items != "object":
+        return _scalar(f.items or "string", f.pattern)
+    return _annotation(f, f.name)
+
+
 def _scalar(kind: str, pattern: str | None) -> Any:
     if pattern is not None:
         return Annotated[str, StringConstraints(pattern=pattern)]

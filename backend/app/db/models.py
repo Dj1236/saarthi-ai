@@ -347,6 +347,13 @@ class ExtractionRun(Base):
     finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
 
 
+# Literal copy in migration 20261209_3b7e9c1d5a28 (migrations never import app code).
+REVIEW_CHECKS: dict[str, str] = {
+    "unresolved_has_no_value": "status NOT IN ('ambiguous', 'missing') OR value IS NULL",
+    "reviewed_at_matches": "(review_status = 'unreviewed') = (reviewed_at IS NULL)",
+}
+
+
 class ExtractedField(Base):
     __tablename__ = "extracted_fields"
 
@@ -355,7 +362,7 @@ class ExtractedField(Base):
         ForeignKey("extraction_runs.id", ondelete="RESTRICT")
     )
     path: Mapped[str] = mapped_column(String(255))
-    value: Mapped[Any] = mapped_column(JSONValue)
+    value: Mapped[Any | None] = mapped_column(JSONValue, nullable=True)
     raw_text: Mapped[str | None] = mapped_column(Text)
     status: Mapped[FieldStatus] = mapped_column(_enum(FieldStatus, "field_status"))
     method: Mapped[str] = mapped_column(String(100))
@@ -383,6 +390,8 @@ class ExtractedField(Base):
         ),
         # FR-EXT-6: invalid values never enter the value column.
         CheckConstraint("status != 'invalid' OR value IS NULL", name="invalid_has_no_value"),
+        # M4-PLAN §6: unresolved fields carry no value; a review is dated exactly when made.
+        *(CheckConstraint(sql, name=name) for name, sql in REVIEW_CHECKS.items()),
         CheckConstraint(
             "evidence_start IS NULL OR (evidence_start >= 0 AND evidence_end >= evidence_start)",
             name="evidence_span_valid",

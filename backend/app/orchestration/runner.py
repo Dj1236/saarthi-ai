@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from app.orchestration.child import child_main
-from app.pipeline import JobSpec
+from app.pipeline import ChildSpec
 
 POLL_SECONDS = 0.1
 TERM_GRACE_SECONDS = 2.0
@@ -49,7 +49,7 @@ def _kill(proc: mp.process.BaseProcess) -> None:
 
 
 def run_child(
-    spec: JobSpec,
+    spec: ChildSpec,
     pipeline: str,
     *,
     timeout_for: Callable[[int], float],

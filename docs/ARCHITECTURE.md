@@ -182,14 +182,19 @@ Built in M3 PRs 3.1–3.3. The exact semantics are in [M3-PLAN.md](M3-PLAN.md) �
 - **Digit handling:** Devanagari (०–९) and Gujarati (૦–૯) digits are mapped to ASCII only inside typed parsers (number and date). Stored text keeps the original digits.
 - **Fonts in the UI:** `font-family` includes Noto Sans Devanagari and Noto Sans Gujarati (OFL), self-hosted to avoid runtime CDN calls, and each block is rendered with `lang="hi"` / `lang="gu"` for correct shaping and accessibility.
 
-## 7. Extraction design (M4; not built)
+## 7. Extraction design (M4; rule-based provider built in PR 4.3)
 
 ```
 schema JSON ──validate──► SchemaDefinition (Pydantic) ──compile──► dynamic Pydantic model
-blocks ──► CandidateFinder (labels/patterns/tables) ──► Provider ──► raw candidates
-raw candidates ──► typed coercion ──► model.validate ──► Grounder (verify quote ∈ block) ──► FieldResult[]
+blocks ──► label anchors / table columns ──► candidates (real spans) ──► typed coercion
+       ──► per-field type check ──► FR-EXT-6 status ──► model.validate(extracted values) ──► FieldResult[]
 ```
 
+As built (PR 4.3):
+- `app/extraction/engine.py` holds candidate finding, coercion, the status table and the whole-schema walk. `ground.py` maps a quote to a span of `normalized_text` in `compare_form`, and returns a span only if that exact substring folds to the quote. `run.py` is the child entry point. These replace the six modules listed in M4-PLAN §5.3; the behaviour is the same.
+- **Execution:** `POST /runs/{rid}/extractions` queues an `extraction_run`. The worker claims processing runs first, then extraction runs. The parent loads the stored schema and the run's blocks into an `ExtractionSpec`. The child compiles the schema and runs every user pattern under the same timeout and `RLIMIT_AS`. A timeout or crash is retried once; `invalid_schema` and `extraction_failed` are not retried. Restart recovery requeues an interrupted run once, then fails it.
+- **Parent check (`validating_output`):** before storing, the parent checks every evidence span against the database: the block belongs to the run, the page matches, and `normalized_text[start:end]` equals the quote. A value that fails becomes `needs_review` with no evidence, and the run becomes `partial`. The DB CHECK `extracted_has_evidence` is the last line.
+- **Validity:** `validated_output` holds only `extracted` values. It is stored, with `validation_status=valid`, only when the compiled model accepts it, which means every required field is `extracted`.
 - `ExtractionProvider.extract(schema, blocks) -> list[RawCandidate]`. Providers never write to the DB and never mark anything valid; validation and grounding are shared code downstream.
 - The Ollama provider prompt has a fixed system policy, the schema, and document text inside `<document>` delimiters, with a rule that document content is data. Its output is constrained by JSON schema. Prompt-injection resistance does **not** rely on the prompt alone, because grounding rejects anything that cannot be quoted from the document.
 - **Confidence:** the rule-based provider reports `confidence=null`, because it has no calibrated probability. OCR word confidence is carried through as evidence quality. LLM self-reported confidence is not stored as confidence.
