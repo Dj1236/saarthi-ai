@@ -174,7 +174,8 @@ export interface paths {
         };
         /**
          * Health
-         * @description Readiness. Degraded = works without OCR; error = database unusable (503).
+         * @description Readiness. Degraded = works without OCR, or the enabled LLM is unreachable;
+         *     error = database unusable (503).
          */
         get: operations["health_api_health_get"];
         put?: never;
@@ -251,7 +252,8 @@ export interface paths {
         put?: never;
         /**
          * Start Extraction
-         * @description 409 ``run_not_ready`` unless the run is completed or partially completed.
+         * @description 409 ``run_not_ready`` unless the run is completed or partially completed; 409
+         *     ``provider_unavailable`` for ``ollama`` unless the server enables it.
          */
         post: operations["start_extraction_api_runs__run_id__extractions_post"];
         delete?: never;
@@ -582,10 +584,11 @@ export interface components {
         ExtractionRequest: {
             /**
              * Provider
+             * @description ollama is optional: only when the server enables it (M4-PLAN §5.4).
              * @default rule_based
-             * @constant
+             * @enum {string}
              */
-            provider: "rule_based";
+            provider: "rule_based" | "ollama";
             /** Schema Id */
             schema_id: string;
         };
@@ -718,6 +721,7 @@ export interface components {
         /** Health */
         Health: {
             database: components["schemas"]["DatabaseHealth"];
+            llm: components["schemas"]["LlmHealth"];
             ocr: components["schemas"]["OcrProbe"];
             /**
              * Status
@@ -766,6 +770,18 @@ export interface components {
             code: "en" | "hi" | "gu" | "mr" | "ne";
             /** Share */
             share: number;
+        };
+        /** LlmHealth */
+        LlmHealth: {
+            /** Enabled */
+            enabled: boolean;
+            /** Model */
+            model: string | null;
+            /**
+             * Reachable
+             * @description null when the provider is disabled.
+             */
+            reachable: boolean | null;
         };
         /** OcrProbe */
         OcrProbe: {

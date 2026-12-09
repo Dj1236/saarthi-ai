@@ -13,7 +13,8 @@ from typing import Any
 from pydantic import ValidationError
 
 from app.config import Limits
-from app.extraction.engine import SourceBlock, extract_rule_based
+from app.extraction import ollama
+from app.extraction.engine import SourceBlock, extract_rule_based, extract_suggested
 from app.extraction.schema import SchemaDefinition
 from app.pipeline import PipelineError, Report
 
@@ -24,6 +25,9 @@ class ExtractionSpec:
     limits: Limits
     definition: dict[str, Any]
     blocks: tuple[SourceBlock, ...]
+    provider: str = "rule_based"
+    ollama_url: str | None = None
+    ollama_model: str | None = None
 
 
 def extract(spec: ExtractionSpec, report: Report) -> dict[str, Any]:
@@ -32,9 +36,20 @@ def extract(spec: ExtractionSpec, report: Report) -> dict[str, Any]:
     except ValidationError:
         raise PipelineError("invalid_schema") from None
     report(stage="extracting")
+    blocks = list(spec.blocks)
     try:
-        return extract_rule_based(definition, list(spec.blocks))
-    except MemoryError:
+        if spec.provider == "ollama":
+            if not spec.ollama_url or not spec.ollama_model:
+                raise PipelineError("provider_unavailable")  # never a quiet rule-based fallback
+            # Longer than the parent's deadline, so the parent's timeout (retried) comes first.
+            timeout = spec.limits.job_timeout_base_seconds + 30
+            suggestions = ollama.suggest(
+                definition, blocks, url=spec.ollama_url, model=spec.ollama_model, timeout=timeout
+            )
+            method = ollama.method_for(spec.ollama_model)
+            return extract_suggested(definition, blocks, suggestions, method)
+        return extract_rule_based(definition, blocks)
+    except (MemoryError, PipelineError):
         raise
     # A bug must not read as a parser failure: one stable code, never the text (SPEC §7).
     except Exception:  # noqa: BLE001

@@ -475,8 +475,8 @@ def test_start_errors(live: TestClient, session: Session) -> None:
     assert (
         live.post("/api/runs/nope/extractions", json={"schema_id": INVOICE_ID}).status_code == 404
     )
-    bad = live.post(url, json={"schema_id": INVOICE_ID, "provider": "ollama"})
-    assert bad.status_code == 422  # PR 4.4 adds the optional provider
+    bad = live.post(url, json={"schema_id": INVOICE_ID, "provider": "openai"})
+    assert bad.status_code == 422  # only rule_based and the optional local ollama exist
     assert live.get("/api/extractions/nope").status_code == 404
 
 

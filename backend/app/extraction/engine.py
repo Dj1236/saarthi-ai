@@ -391,14 +391,15 @@ def _subtree(output: dict[str, Any], path: str) -> Any:
 
 
 def extract_rule_based(definition: SchemaDefinition, blocks: list[SourceBlock]) -> dict[str, Any]:
-    """FR-EXT-3 steps 2-6 for the rule-based provider. Returns fields, output and status.
-
-    ``validated_output`` holds only ``extracted`` values, and is set only when the compiled
-    model (FR-EXT-2, the only gate) accepts it: so every required field is ``extracted``.
-    """
+    """FR-EXT-3 steps 2-6 for the rule-based provider. Returns fields, output and status."""
     all_labels = _labels(definition.fields)
     stop = {compare_form(lbl) for f in definition.fields if f.type != "array" for lbl in f.labels}
-    results = _walk(definition.fields, "", blocks, all_labels, stop)
+    return _finish(definition, _walk(definition.fields, "", blocks, all_labels, stop))
+
+
+def _finish(definition: SchemaDefinition, results: list[FieldResult]) -> dict[str, Any]:
+    """``validated_output`` holds only ``extracted`` values, and is set only when the compiled
+    model (FR-EXT-2, the only gate) accepts it: so every required field is ``extracted``."""
     found = _output(results, ("extracted", "needs_review"))
     for r in results:
         if r.status == "partially_extracted":
@@ -414,3 +415,92 @@ def extract_rule_based(definition: SchemaDefinition, blocks: list[SourceBlock]) 
         "validated_output": output if valid else None,
         "validation_status": "valid" if valid else "partial",
     }
+
+
+# --- model suggestions (M4-PLAN §5.4): the model only points; the document decides ---------
+
+Suggestion = tuple[Any, str | None]  # (value, verbatim quote)
+
+
+def _suggested(
+    path: str, f: FieldDef, s: Suggestion | None, blocks: list[SourceBlock], method: str
+) -> FieldResult:
+    value, quote = s if s is not None else (None, None)
+    if isinstance(value, str) and not value.strip():
+        value = None
+    if value is None and not (quote and quote.strip()):
+        return FieldResult(path, "missing", method)  # a blank suggestion is no suggestion
+    for block in blocks if quote else []:
+        span = locate(quote or "", block.text)
+        if span is not None:
+            # Grounded: the value is read from the document span, as for a rule-based match.
+            return decide(path, f, [Candidate(path, block, span[0], span[1], method)], method)
+    # FR-EXT-5: no locatable quote, so at best needs_review, and never any evidence.
+    raw = "" if value is None else str(value)
+    try:
+        typed = coerce(f, raw)
+    except CoercionError as exc:
+        errors = [{"loc": [], "msg": str(exc), "type": "coercion"}]
+        return FieldResult(path, "invalid", method, raw_text=raw, errors=errors)
+    errors = _check(f, typed)
+    if errors:
+        return FieldResult(path, "invalid", method, raw_text=raw, errors=errors)
+    return FieldResult(
+        path,
+        "needs_review",
+        method,
+        value=typed,
+        raw_text=raw,
+        errors=[{"loc": [], "msg": "quote not found in the document", "type": "ungrounded"}],
+    )
+
+
+def _indexes(path: str, suggestions: dict[str, Suggestion]) -> list[int]:
+    found = {int(m[1]) for p in suggestions if (m := re.match(re.escape(path) + r"\[(\d+)\]", p))}
+    return sorted(found)
+
+
+def _walk_suggested(
+    fields: list[FieldDef],
+    prefix: str,
+    suggestions: dict[str, Suggestion],
+    blocks: list[SourceBlock],
+    method: str,
+) -> list[FieldResult]:
+    results: list[FieldResult] = []
+    for f in fields:
+        path = f"{prefix}{f.name}"
+        if f.type == "object":
+            inner = _walk_suggested(f.fields or [], f"{path}.", suggestions, blocks, method)
+            results += inner + _aggregate(path, f, inner)
+        elif f.type == "array":
+            rows = _indexes(path, suggestions)
+            for n, i in enumerate(rows):  # renumbered from 0: model indexes may have gaps
+                if f.items == "object":
+                    inner = _walk_suggested(
+                        f.fields or [],
+                        f"{path}[{n}].",
+                        {k.replace(f"{path}[{i}].", f"{path}[{n}].", 1): v
+                         for k, v in suggestions.items() if k.startswith(f"{path}[{i}].")},
+                        blocks,
+                        method,
+                    )  # fmt: skip
+                    results += inner + _aggregate(f"{path}[{n}]", f, inner)
+                else:
+                    item = suggestions.get(f"{path}[{i}]")
+                    results.append(_suggested(f"{path}[{n}]", f, item, blocks, method))
+            if not rows:
+                results.append(FieldResult(path, "missing", method))
+        else:
+            results.append(_suggested(path, f, suggestions.get(path), blocks, method))
+    return results
+
+
+def extract_suggested(
+    definition: SchemaDefinition,
+    blocks: list[SourceBlock],
+    suggestions: dict[str, Suggestion],
+    method: str,
+) -> dict[str, Any]:
+    """FR-EXT-3 steps 4-6 for model suggestions: same coercion, validation and grounding."""
+    return _finish(definition, _walk_suggested(definition.fields, "", suggestions, blocks, method))

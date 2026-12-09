@@ -56,7 +56,10 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers --strict-config"
 filterwarnings = ["error"]
-markers = ["leaves_tmp: the test plants files in var/tmp on purpose (skips the cleanup check)"]
+markers = [
+  "leaves_tmp: the test plants files in var/tmp on purpose (skips the cleanup check)",
+  "ollama: talks to the real local Ollama; runs only with SAARTHI_TEST_OLLAMA=1",
+]
 
 [tool.coverage.run]
 source = ["app"]

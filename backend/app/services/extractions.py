@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import literal_column, select
 from sqlalchemy.orm import Session
 
-from app.config import Limits
+from app.config import Settings
 from app.db.models import (
     Block,
     ExtractedField,
@@ -39,7 +39,10 @@ class ExtractionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     schema_id: str
-    provider: Literal["rule_based"] = "rule_based"
+    provider: Literal["rule_based", "ollama"] = Field(
+        default="rule_based",
+        description="ollama is optional: only when the server enables it (M4-PLAN §5.4).",
+    )
 
 
 class ExtractionRunOut(BaseModel):
@@ -123,8 +126,14 @@ def _processing_run(session: Session, run_id: str) -> ProcessingRun:
     return run
 
 
-def start_extraction(session: Session, run_id: str, body: ExtractionRequest) -> ExtractionRunOut:
+def start_extraction(
+    session: Session, settings: Settings, run_id: str, body: ExtractionRequest
+) -> ExtractionRunOut:
     run = _processing_run(session, run_id)
+    if body.provider == "ollama" and settings.llm_provider != "ollama":
+        raise AppError(
+            "provider_unavailable", "The local LLM provider is not enabled on this server.", 409
+        )
     if session.get(ExtractionSchema, body.schema_id) is None:
         raise AppError("not_found", "Schema not found.", 404)
     if run.status not in READY:
@@ -137,7 +146,9 @@ def start_extraction(session: Session, run_id: str, body: ExtractionRequest) -> 
         processing_run_id=run_id,
         schema_id=body.schema_id,
         provider=body.provider,
-        provider_version=PROVIDER_VERSION,
+        provider_version=(
+            f"ollama/{settings.ollama_model}" if body.provider == "ollama" else PROVIDER_VERSION
+        ),
         status=ExtractionRunStatus.QUEUED,
     )
     session.add(row)
@@ -289,7 +300,7 @@ def review_field(
 # --- worker side ---------------------------------------------------------------------------
 
 
-def load_spec(session: Session, row: ExtractionRun, limits: Limits) -> ExtractionSpec:
+def load_spec(session: Session, row: ExtractionRun, settings: Settings) -> ExtractionSpec:
     """The job spec for the child: the stored schema and the run's normalised blocks."""
     blocks = session.execute(
         select(Block, Page.page_number)
@@ -299,7 +310,10 @@ def load_spec(session: Session, row: ExtractionRun, limits: Limits) -> Extractio
     ).all()
     return ExtractionSpec(
         run_id=row.id,
-        limits=limits,
+        limits=settings.limits,
+        provider=row.provider,
+        ollama_url=settings.ollama_url if settings.llm_provider == "ollama" else None,
+        ollama_model=settings.ollama_model if settings.llm_provider == "ollama" else None,
         definition=session.get_one(ExtractionSchema, row.schema_id).definition,
         blocks=tuple(
             SourceBlock(b.id, page, b.normalized_text, b.confidence, b.table_data)
