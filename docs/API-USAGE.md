@@ -1,4 +1,4 @@
-# API usage (M2)
+# API usage (M2, M3)
 
 Examples for the local API at `http://127.0.0.1:8000/api`. Start it with `uv run python -m app` in `backend/`. Interactive docs are at `/api/docs`.
 
@@ -53,6 +53,13 @@ curl -s -F "file=@invoice-v2.txt;type=text/plain" \
 curl -s "http://127.0.0.1:8000/api/documents?q=invoice&type=txt&limit=10"
 ```
 
+Filter by the primary language of each document's latest run (`en`, `hi`, `gu`, `mr`, `ne` or `und`). A document whose latest run has not finished, or ran before M3, has no primary language and is not matched.
+
+<!-- example: expect=200 -->
+```sh
+curl -s "http://127.0.0.1:8000/api/documents?language=hi"
+```
+
 <!-- example: expect=200 -->
 ```sh
 curl -s http://127.0.0.1:8000/api/documents/$DOC_ID
@@ -75,6 +82,7 @@ curl -s -o original.txt http://127.0.0.1:8000/api/documents/$DOC_ID/file
 Poll a run until its `status` is `completed`, `partially_completed`, `failed` or `cancelled`. While it runs, `stage` shows the current step: `parsing`, `ocr_processing` (scanned pages only), `normalizing`, then `detecting_language`.
 
 The run also reports:
+- **`primary_language`, `languages`, `content_hash`:** the document-level language and the letter shares of each supported language, plus a SHA-256 over the normalised text. All three are `null` on runs from before M3.
 - **`components`:** what produced the text. That is the parser, `normalizer` (`saarthi-norm/1`; runs from before M3 show `identity@m2`), `unicode_version`, `script_profiler` and `language_detector` with its thresholds.
 - **`stage_timings_ms`:** `normalize_ms`, `language_model_load_ms` and `detect_ms`, next to `child_ms`.
 - **`warnings`:** counts only, never text. `normalization_removed_characters` gives one entry per removed class (`control`, `soft_hyphen`, `bom`, `bidi_control`). `language_skipped_control_chars` gives the number of blocks not language-checked because they contain control characters.
@@ -92,7 +100,13 @@ Pages, with text source and OCR status:
 curl -s http://127.0.0.1:8000/api/runs/$RUN_ID/pages
 ```
 
-One page with its blocks. Each block has `original_text` (exactly as extracted), `normalized_text` (Unicode NFC plus the documented clean-up; ZWJ and ZWNJ are kept), `extraction_method`, `bbox`, `confidence` (OCR only; `null` when the engine gave none), `source_location`, `script` (an ISO 15924 code such as `Deva`, `Gujr` or `Latn`) and `language` (`en`, `hi`, `gu`, `mr`, `ne`, or `und` when undetermined).
+One page with its blocks. Each block has `original_text` (exactly as extracted), `normalized_text` (Unicode NFC plus the documented clean-up; ZWJ and ZWNJ are kept), `extraction_method`, `bbox`, `confidence` (OCR only; `null` when the engine gave none), `source_location`, `script` (an ISO 15924 code such as `Deva`, `Gujr` or `Latn`) and `language` (`en`, `hi`, `gu`, `mr`, `ne`, or `und` when undetermined). Each page also has `primary_language` and `languages`. Each block also has:
+- **`languages`:** `[{"code": "en", "share": 0.62}, {"code": "hi", "share": 0.38}]`, the share of the block's letters per supported language. The rest is unassigned.
+- **`language_uncertain`:** `true` exactly when `language` is `und`.
+- **`is_mixed`:** `true` when two languages each have a share of at least 0.2. It is derived from `languages`.
+- **`language_confidence`:** an **uncalibrated detector score**, not a probability. A value of 0.5 does not mean 50% certainty. It is `null` when no model decided, for example Gujarati, which is assigned by its script.
+
+On runs from before M3, `language`, `languages`, `language_uncertain` and `is_mixed` are `null`.
 
 <!-- example: expect=200 -->
 ```sh

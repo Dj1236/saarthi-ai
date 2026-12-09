@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, ValidationInfo, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -24,6 +24,22 @@ from app.orchestration import queue
 from app.services.documents import check_queue_capacity
 from app.storage.objects import ObjectStore
 
+CONFIDENCE_NOTE = (
+    "Uncalibrated detector score (py3langid softmax among the candidate set recorded in the"
+    " run's components); not a probability: 0.5 does not mean 50% certainty. null when no"
+    " model decided (Gujarati by script, short Latin runs), when the label is und, and on"
+    " runs from before M3."
+)
+LANGUAGES_NOTE = (
+    "Share of all letters assigned to each supported language, 4 decimal places, sorted by"
+    " share. The rest is unassigned. [] means none was assigned; null means not evaluated"
+    " (runs from before M3)."
+)
+PRIMARY_NOTE = (
+    "Top language when assigned shares cover at least half of the letters, otherwise und;"
+    " null on runs from before M3."
+)
+
 
 class RunOut(BaseModel):
     id: str
@@ -37,6 +53,9 @@ class RunOut(BaseModel):
     pipeline_version: str
     components: dict[str, Any]
     page_count: int | None
+    primary_language: str | None = Field(description=PRIMARY_NOTE)
+    languages: list[LanguageShare] | None = Field(description=LANGUAGES_NOTE)
+    content_hash: str | None
     error_code: str | None
     error_message: str | None
     warnings: list[dict[str, Any]]
@@ -236,6 +255,8 @@ class PageOut(BaseModel):
     text_source: TextSource
     ocr_status: OcrStatus
     native_text_quality: float | None
+    primary_language: str | None = Field(description=PRIMARY_NOTE)
+    languages: list[LanguageShare] | None = Field(description=LANGUAGES_NOTE)
     warnings: list[dict[str, Any]]
     block_count: int
     has_image: bool
@@ -252,8 +273,27 @@ class BlockOut(BaseModel):
     extraction_method: BlockSource
     confidence: float | None
     table_data: list[list[str | None]] | None
-    language: str | None
-    script: str | None
+    script: str | None = Field(
+        description="ISO 15924 code of the script with most letters (Zyyy: no letters)."
+    )
+    language: str | None = Field(
+        description="en, hi, gu, mr or ne; und when undetermined; null before M3."
+    )
+    language_confidence: float | None = Field(description=CONFIDENCE_NOTE)
+    languages: list[LanguageShare] | None = Field(description=LANGUAGES_NOTE)
+    language_uncertain: bool | None = Field(
+        description="true when language is und; null when not evaluated (before M3)."
+    )
+    is_mixed: bool | None = Field(
+        description="Derived: two languages each have a share of at least 0.2; null when"
+        " languages is null."
+    )
+
+    @field_validator("is_mixed", mode="after")
+    @classmethod
+    def _derive_mixed(cls, _: bool | None, info: ValidationInfo) -> bool | None:
+        languages = info.data.get("languages")
+        return None if languages is None else detect.is_mixed(_pairs(languages))
 
 
 class PageDetail(PageOut):

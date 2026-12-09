@@ -5,7 +5,7 @@ from __future__ import annotations
 import base64
 from datetime import datetime
 from pathlib import Path
-from typing import BinaryIO
+from typing import Any, BinaryIO
 
 from pydantic import BaseModel
 from sqlalchemy import and_, func, or_, select
@@ -264,6 +264,7 @@ def list_documents(
     status: RunStatus | None,
     limit: int,
     cursor: str | None,
+    language: str | None = None,
 ) -> DocumentPage:
     latest_version = (
         select(func.max(DocumentVersion.version_number))
@@ -271,15 +272,19 @@ def list_documents(
         .correlate(Document)
         .scalar_subquery()
     )
-    latest_status = (
-        select(ProcessingRun.status)
-        .join(DocumentVersion)
-        .where(DocumentVersion.document_id == Document.id)
-        .order_by(ProcessingRun.created_at.desc(), ProcessingRun.run_number.desc())
-        .limit(1)
-        .correlate(Document)
-        .scalar_subquery()
-    )
+
+    def of_latest_run(column: Any) -> Any:
+        return (
+            select(column)
+            .join(DocumentVersion)
+            .where(DocumentVersion.document_id == Document.id)
+            .order_by(ProcessingRun.created_at.desc(), ProcessingRun.run_number.desc())
+            .limit(1)
+            .correlate(Document)
+            .scalar_subquery()
+        )
+
+    latest_status = of_latest_run(ProcessingRun.status)
     stmt = (
         select(Document, DocumentVersion, latest_status)
         .join(
@@ -299,6 +304,8 @@ def list_documents(
         stmt = stmt.where(DocumentVersion.extension == file_type.lower())
     if status:
         stmt = stmt.where(latest_status == status)
+    if language:  # FR-LANG-5: the latest run's document-level primary language
+        stmt = stmt.where(of_latest_run(ProcessingRun.primary_language) == language)
     if cursor:
         ts, doc_id = _decode_cursor(cursor)
         stmt = stmt.where(
