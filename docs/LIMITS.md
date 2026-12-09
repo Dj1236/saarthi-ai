@@ -203,6 +203,12 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 - A 50-page 300 DPI scan took at most 23.8 s, within the unchanged 120 s base timeout. The M3 stages took about 0.35 s of that: `language_model_load_ms` 326, `detect_ms` 19 and `normalize_ms` 6.
 - `tests/test_m3_pipeline.py::test_fifty_page_scan_completes_within_base_timeout` repeats the 50-page check through the real worker in Linux CI. It asserts `child_ms` < 120 000 and prints the stage timings to the CI log.
 
+**Whole pipeline in Linux CI (PR 3.6):** the CI backend job runs `scripts/measure_rss.py --runs 1 --check` on ubuntu-24.04 x86_64 with 2 vCPUs (run 48329049120).
+- Every one of the 10 inputs completed under the enforced 2 GiB `RLIMIT_AS`.
+- The 50-page 300 DPI scan took 56.84 s, against the 120 s base timeout.
+- The highest job bound was 716 MiB, for the 40 MP image. The 50-page bound was 656 MiB, below NFR-3's 1.5 GB.
+- **Method limit on Linux:** `ru_maxrss` survives `exec`, so the spawned child's counter starts at the measuring parent's 524 MiB. Linux job-child figures are therefore upper bounds, not peaks. The macOS figures above are true child peaks, with a baseline of 38 MiB.
+
 **Known limits (M3-PLAN P-6):**
 - `language_confidence` is an **uncalibrated detector score**: a softmax among the candidate languages. It is not a probability, and 0.5 does not mean 50% certainty.
 - Bhojpuri and Maithili text in Devanagari is often labelled Hindi. Unsupported-language recognition is not solved. Text is set to `und` only by the abstention rules: too few letters, a full-model label outside the supported set, a low score or low coverage.
