@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from app.config import Limits
-from app.domain import LanguageShare, ParsedDocument, warning
+from app.domain import LanguageInference, LanguageShare, ParsedDocument, ParsedEntity, warning
 
 Report = Callable[..., None]
 """``report(stage=..., ocr_pages=...)`` sends progress to the parent."""
@@ -63,9 +63,26 @@ def _shares(languages: tuple[tuple[str, float], ...]) -> list[LanguageShare]:
     return [LanguageShare(code=c, share=s) for c, s in languages]
 
 
+def _inference(pairs: list[tuple[Any, str]]) -> LanguageInference:
+    from app.language import aggregate
+
+    r = aggregate.infer(pairs)
+    return LanguageInference(
+        rule=aggregate.RULE,
+        language=r.language,
+        languages=_shares(r.languages),
+        assigned_letters=r.assigned_letters,
+        denominator_letters=r.denominator_letters,
+        short_supported_letters=r.short_supported_letters,
+        reason=r.reason,
+    )
+
+
 def analyse(document: ParsedDocument, report: Report) -> ParsedDocument:
-    """M3 stages, in place: normalise and tag headers/footers, then detect languages
-    (M3-PLAN §4, §5). A failure inside a stage is a deterministic, never-retried error."""
+    """M3 and M4 stages, in place: normalise and tag headers/footers, detect languages
+    (M3-PLAN §4, §5), infer page and document language (M4-PLAN §8), then find entities
+    (M4-PLAN §5.1). A failure inside a stage is a deterministic, never-retried error."""
+    from app.entities.patterns import find_entities
     from app.language import detect  # child-only import (lazy model)
     from app.normalization.layout import find_headers_footers
     from app.normalization.text import normalize
@@ -108,19 +125,45 @@ def analyse(document: ParsedDocument, report: Report) -> ParsedDocument:
                 block.language_confidence = r.confidence
                 block.languages = _shares(r.languages)
                 block.language_uncertain = r.uncertain
-                results.append(r)
-            page.primary_language, langs = detect.distribution(results)
+                results.append((r, block.normalized_text or ""))
+            page.primary_language, langs = detect.distribution(r for r, _ in results)
             page.languages = _shares(langs)
+            page.language_inference = _inference(results)
             everything += results
-        document.primary_language, langs = detect.distribution(everything)
+        document.primary_language, langs = detect.distribution(r for r, _ in everything)
         document.languages = _shares(langs)
+        document.language_inference = _inference(everything)
     except MemoryError:
         raise
     except Exception as exc:
         raise PipelineError("language_detection_failed") from exc
     document.timings_ms["detect_ms"] = _ms(start)
-    skipped = sum(r.skipped for r in everything)
+    skipped = sum(r.skipped for r, _ in everything)
     if skipped:
         document.warnings.append(warning("language_skipped_control_chars", blocks=skipped))
+
+    report(stage="extracting_entities")
+    start = time.perf_counter()
+    try:
+        for page in document.pages:
+            for block in page.blocks:
+                block.entities = [
+                    ParsedEntity(
+                        entity_type=h.entity_type,
+                        start=h.start,
+                        end=h.end,
+                        text=h.text,
+                        normalized_value=h.normalized_value,
+                        method=h.method,
+                        checksum_valid=h.checksum_valid,
+                    )
+                    for h in find_entities(block.normalized_text or "")
+                ]
+    except MemoryError:
+        raise
+    except Exception as exc:
+        raise PipelineError("entity_extraction_failed") from exc
+    document.timings_ms["entities_ms"] = _ms(start)
+    document.entities_extracted = True
     document.analysed = True
     return document

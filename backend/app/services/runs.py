@@ -14,11 +14,12 @@ from sqlalchemy.orm import Session
 
 from app import __version__
 from app.config import Settings
-from app.db.models import Block, Document, DocumentVersion, Page, ProcessingRun
-from app.domain import LanguageShare, ParsedDocument
+from app.db.models import Block, Document, DocumentVersion, Entity, Page, ProcessingRun
+from app.domain import LanguageInference, LanguageShare, ParsedBlock, ParsedDocument
+from app.entities import patterns
 from app.enums import BlockSource, BlockType, OcrStatus, RunStatus, TextSource
 from app.errors import AppError
-from app.language import detect
+from app.language import aggregate, detect
 from app.normalization.text import NORMALIZER_VERSION, UNICODE_VERSION
 from app.orchestration import queue
 from app.services.documents import check_queue_capacity
@@ -34,6 +35,16 @@ LANGUAGES_NOTE = (
     "Share of all letters assigned to each supported language, 4 decimal places, sorted by"
     " share. The rest is unassigned. [] means none was assigned; null means not evaluated"
     " (runs from before M3)."
+)
+INFERENCE_NOTE = (
+    "Inferred from block-level evidence by rule saarthi-lang-agg/1 (docs/M4-PLAN.md §8):"
+    " short lines in a supported script are neutral, so form-like pages can get a label."
+    " A separate inference, not a detector output; primary_language keeps the M3 rule."
+    " und when evidence is insufficient or scripts conflict; null on runs from before M4."
+)
+ENTITY_COUNT_NOTE = (
+    "Entities found by the deterministic extractors; null when the run predates the entity"
+    " stage (not computed), which is different from 0 (none found)."
 )
 PRIMARY_NOTE = (
     "Top language when assigned shares cover at least half of the letters, otherwise und;"
@@ -56,6 +67,9 @@ class RunOut(BaseModel):
     primary_language: str | None = Field(description=PRIMARY_NOTE)
     languages: list[LanguageShare] | None = Field(description=LANGUAGES_NOTE)
     content_hash: str | None
+    inferred_language: str | None = Field(description=INFERENCE_NOTE)
+    language_inference: LanguageInference | None = Field(description=INFERENCE_NOTE)
+    entity_count: int | None = Field(description=ENTITY_COUNT_NOTE)
     error_code: str | None
     error_message: str | None
     warnings: list[dict[str, Any]]
@@ -67,8 +81,14 @@ class RunOut(BaseModel):
 
 def _out(session: Session, run: ProcessingRun) -> RunOut:
     version = session.get_one(DocumentVersion, run.document_version_id)
-    data = {k: getattr(run, k) for k in RunOut.model_fields if k != "document_id"}
-    return RunOut(document_id=version.document_id, **data)
+    skip = ("document_id", "entity_count")
+    data = {k: getattr(run, k) for k in RunOut.model_fields if k not in skip}
+    count = None
+    if "entity_extractor" in run.components:
+        count = session.scalar(
+            select(func.count()).select_from(Entity).where(Entity.run_id == run.id)
+        )
+    return RunOut(document_id=version.document_id, entity_count=count, **data)
 
 
 def _get(session: Session, run_id: str) -> ProcessingRun:
@@ -145,12 +165,40 @@ def _languages(languages: list[LanguageShare] | None) -> list[dict[str, Any]] | 
     return None if languages is None else [x.model_dump() for x in languages]
 
 
+def _check_inference(inference: LanguageInference | None) -> None:
+    if inference is None:
+        raise ValueError("language inference is missing")
+    pairs = _pairs(inference.languages)
+    detect.check_languages(detect.label(pairs), pairs)  # shares well-formed
+    if (inference.reason is None) != (inference.language != detect.UND):
+        raise ValueError("language inference: reason does not match the label")
+    if inference.reason is None and inference.language != detect.label(pairs):
+        raise ValueError("language inference: label does not match its shares")
+
+
+def _check_entities(block: ParsedBlock) -> None:
+    text = block.normalized_text or ""
+    for e in block.entities or []:
+        if e.entity_type not in patterns.TYPES:
+            raise ValueError("entity: unknown type")
+        if not 0 <= e.start < e.end <= len(text) or text[e.start : e.end] != e.text:
+            raise ValueError("entity: span does not match the block text")
+
+
 def _check_analysis(doc: ParsedDocument) -> None:
-    """Re-check every label against its shares (M3-PLAN §5.8). Raises ValueError."""
+    """Re-check every label against its shares (M3-PLAN §5.8), the inferred language and
+    every entity span (M4-PLAN §7). Raises ValueError."""
     detect.check_languages(doc.primary_language, _pairs(doc.languages))
+    _check_inference(doc.language_inference)
+    if not doc.entities_extracted:
+        raise ValueError("entities were not extracted")
     for page in doc.pages:
         detect.check_languages(page.primary_language, _pairs(page.languages))
+        _check_inference(page.language_inference)
         for b in page.blocks:
+            if b.entities is None:
+                raise ValueError("block entities are missing")
+            _check_entities(b)
             if b.normalized_text is None or b.languages is None or b.script is None:
                 raise ValueError("block was not analysed")
             detect.check_languages(b.language, _pairs(b.languages))
@@ -158,6 +206,29 @@ def _check_analysis(doc: ParsedDocument) -> None:
                 raise ValueError("language_uncertain does not match language")
             if b.language_uncertain and b.language_confidence is not None:
                 raise ValueError("an und block has no language confidence")
+
+
+def _store_inference(row: ProcessingRun | Page, inference: LanguageInference | None) -> None:
+    row.inferred_language = None if inference is None else inference.language
+    row.language_inference = None if inference is None else inference.model_dump(mode="json")
+
+
+def _entity(run_id: str, block_id: str, e: Any) -> Entity:
+    """Sensitive values are stored masked only: the raw value already exists once, in the
+    block text, and ``reveal`` re-derives it from there (M4-PLAN §5.1)."""
+    sensitive = e.entity_type in patterns.SENSITIVE
+    return Entity(
+        run_id=run_id,
+        block_id=block_id,
+        entity_type=e.entity_type,
+        text=patterns.mask(e.entity_type, e.text),
+        normalized_value=patterns.mask(e.entity_type, e.normalized_value),
+        char_start=e.start,
+        char_end=e.end,
+        method=e.method,
+        checksum_valid=e.checksum_valid,
+        sensitive=sensitive,
+    )
 
 
 def content_hash(doc: ParsedDocument) -> str:
@@ -185,11 +256,14 @@ def persist_result(
         "normalization_applied": True,
         "unicode_version": UNICODE_VERSION,
         **detect.components(),
+        "language_inference": aggregate.RULE,
+        "entity_extractor": patterns.EXTRACTOR_VERSION,
     }
     run.page_count = len(doc.pages)
     run.primary_language = doc.primary_language
     run.languages = _languages(doc.languages)
     run.content_hash = content_hash(doc)
+    _store_inference(run, doc.language_inference)
     run.stage_timings_ms = {**run.stage_timings_ms, **doc.timings_ms}
     run.warnings = [
         *doc.warnings,
@@ -209,9 +283,10 @@ def persist_result(
             languages=_languages(parsed.languages),
             warnings=parsed.warnings,
         )
+        _store_inference(page, parsed.language_inference)
         session.add(page)
         session.flush()
-        session.add_all(
+        blocks = [
             Block(
                 page_id=page.id,
                 run_id=run.id,
@@ -232,6 +307,13 @@ def persist_result(
                 is_mixed=bool(detect.is_mixed(_pairs(b.languages))),
             )
             for i, b in enumerate(parsed.blocks)
+        ]
+        session.add_all(blocks)
+        session.flush()
+        session.add_all(
+            _entity(run.id, block.id, e)
+            for block, parsed_block in zip(blocks, parsed.blocks, strict=True)
+            for e in parsed_block.entities or []
         )
     session.flush()
     has_text = any(p.blocks for p in doc.pages)
@@ -257,6 +339,8 @@ class PageOut(BaseModel):
     native_text_quality: float | None
     primary_language: str | None = Field(description=PRIMARY_NOTE)
     languages: list[LanguageShare] | None = Field(description=LANGUAGES_NOTE)
+    inferred_language: str | None = Field(description=INFERENCE_NOTE)
+    language_inference: LanguageInference | None = Field(description=INFERENCE_NOTE)
     warnings: list[dict[str, Any]]
     block_count: int
     has_image: bool
@@ -345,3 +429,67 @@ def page_image(session: Session, settings: Settings, run_id: str, page_number: i
     if not path.is_file():
         raise AppError("not_found", "No preview for this page.", 404)
     return path
+
+
+# --- Entities API (M4-PLAN §5.1; SPEC FR-ENT-2, FR-ENT-3) ------------------------------------
+
+
+class EntityOut(BaseModel):
+    id: str
+    block_id: str
+    page_number: int
+    entity_type: str
+    text: str = Field(description="As found in the block; masked when sensitive and not revealed.")
+    normalized_value: str | None = Field(description="Masked when sensitive and not revealed.")
+    char_start: int = Field(description="Span start in the block's normalized_text.")
+    char_end: int
+    method: str = Field(description="regex, label (anchored on a label) or heuristic.")
+    checksum_valid: bool | None = Field(
+        description="Format checksum (GSTIN mod-36, Aadhaar-like Verhoeff). true means only"
+        " that the number is well-formed: it is not identity or authenticity verification."
+        " null where no checksum is defined."
+    )
+    sensitive: bool
+    masked: bool
+
+
+def list_entities(
+    session: Session, run_id: str, entity_type: str | None, reveal: bool
+) -> list[EntityOut]:
+    _get(session, run_id)
+    query = (
+        select(Entity, Block.normalized_text, Page.page_number)
+        .join(Block, Entity.block_id == Block.id)
+        .join(Page, Block.page_id == Page.id)
+        .where(Entity.run_id == run_id)
+        .order_by(Page.page_number, Block.sequence, Entity.char_start)
+    )
+    if entity_type is not None:
+        query = query.where(Entity.entity_type == entity_type)
+    out = []
+    for entity, block_text, page_number in session.execute(query).all():
+        text, value = entity.text, entity.normalized_value
+        if entity.sensitive and reveal:
+            raw = block_text[entity.char_start : entity.char_end]
+            hit = next(
+                (h for h in patterns.find_entities(raw) if h.entity_type == entity.entity_type),
+                None,
+            )
+            text, value = raw, hit.normalized_value if hit else None
+        out.append(
+            EntityOut(
+                id=entity.id,
+                block_id=entity.block_id,
+                page_number=page_number,
+                entity_type=entity.entity_type,
+                text=text,
+                normalized_value=value,
+                char_start=entity.char_start,
+                char_end=entity.char_end,
+                method=entity.method,
+                checksum_valid=entity.checksum_valid,
+                sensitive=entity.sensitive,
+                masked=entity.sensitive and not reveal,
+            )
+        )
+    return out

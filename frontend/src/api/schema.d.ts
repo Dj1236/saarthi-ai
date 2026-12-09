@@ -179,6 +179,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/runs/{run_id}/entities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Entities
+         * @description Sensitive values (Aadhaar-like, PAN, phone) are masked unless ``reveal=true``.
+         */
+        get: operations["list_entities_api_runs__run_id__entities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/runs/{run_id}/pages": {
         parameters: {
             query?: never;
@@ -399,6 +419,48 @@ export interface components {
             /** Next Cursor */
             next_cursor: string | null;
         };
+        /** EntityOut */
+        EntityOut: {
+            /** Block Id */
+            block_id: string;
+            /** Char End */
+            char_end: number;
+            /**
+             * Char Start
+             * @description Span start in the block's normalized_text.
+             */
+            char_start: number;
+            /**
+             * Checksum Valid
+             * @description Format checksum (GSTIN mod-36, Aadhaar-like Verhoeff). true means only that the number is well-formed: it is not identity or authenticity verification. null where no checksum is defined.
+             */
+            checksum_valid: boolean | null;
+            /** Entity Type */
+            entity_type: string;
+            /** Id */
+            id: string;
+            /** Masked */
+            masked: boolean;
+            /**
+             * Method
+             * @description regex, label (anchored on a label) or heuristic.
+             */
+            method: string;
+            /**
+             * Normalized Value
+             * @description Masked when sensitive and not revealed.
+             */
+            normalized_value: string | null;
+            /** Page Number */
+            page_number: number;
+            /** Sensitive */
+            sensitive: boolean;
+            /**
+             * Text
+             * @description As found in the block; masked when sensitive and not revealed.
+             */
+            text: string;
+        };
         /**
          * FieldDef
          * @description One field. ``labels`` are the anchor phrases the rule-based provider looks for.
@@ -453,6 +515,33 @@ export interface components {
             status: "ok" | "degraded" | "error";
             /** Version */
             version: string;
+        };
+        /**
+         * LanguageInference
+         * @description Inferred page or document language, rule saarthi-lang-agg/1 (M4-PLAN §8). A separate
+         *     inference from block-level evidence, not a detector output.
+         */
+        LanguageInference: {
+            /** Assigned Letters */
+            assigned_letters: number;
+            /** Denominator Letters */
+            denominator_letters: number;
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "hi" | "gu" | "mr" | "ne" | "und";
+            /** Languages */
+            languages: components["schemas"]["LanguageShare"][];
+            /** Reason */
+            reason: ("insufficient_evidence" | "low_coverage" | "script_conflict") | null;
+            /**
+             * Rule
+             * @constant
+             */
+            rule: "saarthi-lang-agg/1";
+            /** Short Supported Letters */
+            short_supported_letters: number;
         };
         /**
          * LanguageShare
@@ -510,6 +599,13 @@ export interface components {
             /** Height */
             height: number | null;
             /**
+             * Inferred Language
+             * @description Inferred from block-level evidence by rule saarthi-lang-agg/1 (docs/M4-PLAN.md §8): short lines in a supported script are neutral, so form-like pages can get a label. A separate inference, not a detector output; primary_language keeps the M3 rule. und when evidence is insufficient or scripts conflict; null on runs from before M4.
+             */
+            inferred_language: string | null;
+            /** @description Inferred from block-level evidence by rule saarthi-lang-agg/1 (docs/M4-PLAN.md §8): short lines in a supported script are neutral, so form-like pages can get a label. A separate inference, not a detector output; primary_language keeps the M3 rule. und when evidence is insufficient or scripts conflict; null on runs from before M4. */
+            language_inference: components["schemas"]["LanguageInference"] | null;
+            /**
              * Languages
              * @description Share of all letters assigned to each supported language, 4 decimal places, sorted by share. The rest is unassigned. [] means none was assigned; null means not evaluated (runs from before M3).
              */
@@ -542,6 +638,13 @@ export interface components {
             has_image: boolean;
             /** Height */
             height: number | null;
+            /**
+             * Inferred Language
+             * @description Inferred from block-level evidence by rule saarthi-lang-agg/1 (docs/M4-PLAN.md §8): short lines in a supported script are neutral, so form-like pages can get a label. A separate inference, not a detector output; primary_language keeps the M3 rule. und when evidence is insufficient or scripts conflict; null on runs from before M4.
+             */
+            inferred_language: string | null;
+            /** @description Inferred from block-level evidence by rule saarthi-lang-agg/1 (docs/M4-PLAN.md §8): short lines in a supported script are neutral, so form-like pages can get a label. A separate inference, not a detector output; primary_language keeps the M3 rule. und when evidence is insufficient or scripts conflict; null on runs from before M4. */
+            language_inference: components["schemas"]["LanguageInference"] | null;
             /**
              * Languages
              * @description Share of all letters assigned to each supported language, 4 decimal places, sorted by share. The rest is unassigned. [] means none was assigned; null means not evaluated (runs from before M3).
@@ -601,6 +704,11 @@ export interface components {
             document_id: string;
             /** Document Version Id */
             document_version_id: string;
+            /**
+             * Entity Count
+             * @description Entities found by the deterministic extractors; null when the run predates the entity stage (not computed), which is different from 0 (none found).
+             */
+            entity_count: number | null;
             /** Error Code */
             error_code: string | null;
             /** Error Message */
@@ -609,6 +717,13 @@ export interface components {
             finished_at: string | null;
             /** Id */
             id: string;
+            /**
+             * Inferred Language
+             * @description Inferred from block-level evidence by rule saarthi-lang-agg/1 (docs/M4-PLAN.md §8): short lines in a supported script are neutral, so form-like pages can get a label. A separate inference, not a detector output; primary_language keeps the M3 rule. und when evidence is insufficient or scripts conflict; null on runs from before M4.
+             */
+            inferred_language: string | null;
+            /** @description Inferred from block-level evidence by rule saarthi-lang-agg/1 (docs/M4-PLAN.md §8): short lines in a supported script are neutral, so form-like pages can get a label. A separate inference, not a detector output; primary_language keeps the M3 rule. und when evidence is insufficient or scripts conflict; null on runs from before M4. */
+            language_inference: components["schemas"]["LanguageInference"] | null;
             /**
              * Languages
              * @description Share of all letters assigned to each supported language, 4 decimal places, sorted by share. The rest is unassigned. [] means none was assigned; null means not evaluated (runs from before M3).
@@ -775,8 +890,10 @@ export interface operations {
                 status?: components["schemas"]["RunStatus"] | null;
                 limit?: number;
                 cursor?: string | null;
-                /** @description Primary language of the document's latest run. */
+                /** @description Primary language of the document's latest run (M3 rule). */
                 language?: string | null;
+                /** @description Inferred language of the document's latest run (rule saarthi-lang-agg/1, docs/M4-PLAN.md §8). Runs from before M4 never match. */
+                inferred_language?: string | null;
             };
             header?: never;
             path?: never;
@@ -1125,6 +1242,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_entities_api_runs__run_id__entities_get: {
+        parameters: {
+            query?: {
+                type?: ("gstin" | "ifsc" | "pan" | "aadhaar_like" | "email" | "url" | "phone" | "money" | "date" | "document_number" | "organisation") | null;
+                reveal?: boolean;
+            };
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityOut"][];
                 };
             };
             /** @description Validation Error */

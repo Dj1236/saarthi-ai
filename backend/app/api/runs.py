@@ -1,13 +1,14 @@
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Path, Request, status
+from fastapi import APIRouter, Depends, Path, Query, Request, status
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.db.session import get_session
+from app.entities.patterns import TYPES
 from app.services import runs as svc
 
 router = APIRouter(tags=["runs"])
@@ -60,3 +61,17 @@ def page_image(
     """A PNG rendered in the worker child (D5); the API never parses documents."""
     path = svc.page_image(session, request.app.state.settings, run_id, page_number)
     return FileResponse(path, media_type="image/png")
+
+
+EntityType = Literal[TYPES]  # type: ignore[valid-type]
+
+
+@router.get("/runs/{run_id}/entities")
+def list_entities(
+    run_id: str,
+    session: SessionDep,
+    type: Annotated[EntityType | None, Query()] = None,
+    reveal: bool = False,
+) -> list[svc.EntityOut]:
+    """Sensitive values (Aadhaar-like, PAN, phone) are masked unless ``reveal=true``."""
+    return svc.list_entities(session, run_id, type, reveal)

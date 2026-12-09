@@ -296,7 +296,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
 | GET / POST | `/extraction-schemas` | List / create (validated) | 200 / 201 · 409 duplicate version · 422 |
 | GET | `/extraction-schemas/{sid}` | One schema | 200 |
 
-**Implemented in M2:** every row above `/runs/{rid}/entities`. **Implemented in M4 PR 4.1:** the three `/extraction-schemas` rows; the `invoice`, `letter` and `form` schemas (version 1) are installed by a data migration. The entity, extraction and schema endpoints are M3/M4 scope and do not exist yet. In M2, block `language` and `script` are always `null` and `normalized_text` equals `original_text` (M2-PLAN D4).
+**Implemented in M2:** every row above `/runs/{rid}/entities`. **Implemented in M4 PR 4.1:** the three `/extraction-schemas` rows; the `invoice`, `letter` and `form` schemas (version 1) are installed by a data migration. **Implemented in M4 PR 4.2:** `GET /runs/{rid}/entities`, plus the `inferred_language` filter and fields (M4-PLAN §8). The entity, extraction and schema endpoints are M3/M4 scope and do not exist yet. In M2, block `language` and `script` are always `null` and `normalized_text` equals `original_text` (M2-PLAN D4).
 
 **Error envelope:** `{"error": {"code": "unsupported_file_type", "message": "...", "details": {...}, "request_id": "..."}}`. Messages are safe and contain no paths, stack traces or document text. Route handlers only validate input, call a service function and map the result.
 
@@ -310,6 +310,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
   - DOCX and images: `malformed_docx`, `malformed_image`, `image_too_large` (checked again when pixels are decoded).
   - Any format: `text_limit_exceeded` (more than `max_extracted_chars_per_document` characters).
   - M3 stages: `normalization_failed`, `language_detection_failed` (an unexpected exception in normalisation or language detection; not retried).
+  - M4 entity stage: `entity_extraction_failed` (an unexpected exception in the entity extractors; not retried).
   - OCR: `ocr_unavailable`, `ocr_failed`.
   - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`, `queue_full`, `memory_limit_exceeded` (child hit `RLIMIT_AS`; Linux only), `parser_error` (a parser raised an unexpected exception; only its type is logged), `parser_unavailable` (no parser for the format).
 - **Extraction:** `invalid_schema`, `run_not_ready`, `provider_unavailable`, `provider_output_invalid`.

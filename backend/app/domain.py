@@ -23,6 +23,31 @@ class LanguageShare(BaseModel):
 Languages = list[LanguageShare]
 
 
+class LanguageInference(BaseModel):
+    """Inferred page or document language, rule saarthi-lang-agg/1 (M4-PLAN §8). A separate
+    inference from block-level evidence, not a detector output."""
+
+    rule: Literal["saarthi-lang-agg/1"]
+    language: Literal["en", "hi", "gu", "mr", "ne", "und"]
+    languages: Languages = Field(max_length=5)
+    assigned_letters: int = Field(ge=0)
+    denominator_letters: int = Field(ge=0)
+    short_supported_letters: int = Field(ge=0)
+    reason: Literal["insufficient_evidence", "low_coverage", "script_conflict"] | None
+
+
+class ParsedEntity(BaseModel):
+    """One entity hit (SPEC FR-ENT-2): a span of the block's normalized_text."""
+
+    entity_type: str = Field(max_length=32)
+    start: int = Field(ge=0)
+    end: int = Field(ge=0)
+    text: str
+    normalized_value: str
+    method: str = Field(max_length=64)
+    checksum_valid: bool | None = None
+
+
 class ParsedBlock(BaseModel):
     block_type: BlockType
     original_text: str
@@ -38,6 +63,8 @@ class ParsedBlock(BaseModel):
     language_confidence: float | None = Field(default=None, ge=0, le=1)
     languages: Languages | None = Field(default=None, max_length=5)
     language_uncertain: bool | None = None
+    # Filled by the M4 entity stage; None until then.
+    entities: list[ParsedEntity] | None = None
 
 
 class ParsedPage(BaseModel):
@@ -54,6 +81,7 @@ class ParsedPage(BaseModel):
     image_ref: str | None = None  # derived preview file, relative to the run's derived dir
     primary_language: str | None = Field(default=None, max_length=8)
     languages: Languages | None = Field(default=None, max_length=5)
+    language_inference: LanguageInference | None = None
 
 
 class ParsedDocument(BaseModel):
@@ -66,6 +94,8 @@ class ParsedDocument(BaseModel):
     analysed: bool = False  # True once normalisation and detection have run
     primary_language: str | None = Field(default=None, max_length=8)
     languages: Languages | None = Field(default=None, max_length=5)
+    language_inference: LanguageInference | None = None
+    entities_extracted: bool = False  # True once the M4 entity stage has run
     timings_ms: dict[str, float] = Field(default_factory=dict)
 
     def char_count(self) -> int:

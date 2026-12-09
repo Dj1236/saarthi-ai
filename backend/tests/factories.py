@@ -44,7 +44,7 @@ def add_run(session: Session, version: DocumentVersion, **kw: Any) -> Processing
     return run
 
 
-def add_block(session: Session, run: ProcessingRun, text: str = "Invoice INV-1") -> Block:
+def add_page(session: Session, run: ProcessingRun) -> Page:
     page = Page(
         run_id=run.id,
         page_number=1,
@@ -53,6 +53,11 @@ def add_block(session: Session, run: ProcessingRun, text: str = "Invoice INV-1")
     )
     session.add(page)
     session.flush()
+    return page
+
+
+def add_block(session: Session, run: ProcessingRun, text: str = "Invoice INV-1") -> Block:
+    page = add_page(session, run)
     block = Block(
         page_id=page.id,
         run_id=run.id,
