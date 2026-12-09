@@ -86,7 +86,7 @@ def app_client(migrated: Settings) -> Iterator[TestClient]:
 
 def test_every_api_usage_example_runs(app_client: TestClient) -> None:
     cases = examples()
-    assert len(cases) == 20, "examples were added or lost: update this count"
+    assert len(cases) == 21, "examples were added or lost: update this count"
     env: dict[str, str] = {}
     for opts, command in cases:
         req = to_request(command, env)

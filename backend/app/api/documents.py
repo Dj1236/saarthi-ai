@@ -50,9 +50,22 @@ def list_documents(
     status: RunStatus | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 25,
     cursor: Annotated[str | None, Query(max_length=200)] = None,
+    language: Annotated[
+        str | None,
+        Query(
+            pattern="^(en|hi|gu|mr|ne|und)$",
+            description="Primary language of the document's latest run.",
+        ),
+    ] = None,
 ) -> svc.DocumentPage:
     return svc.list_documents(
-        session, q=q, file_type=type, status=status, limit=limit, cursor=cursor
+        session,
+        q=q,
+        file_type=type,
+        status=status,
+        limit=limit,
+        cursor=cursor,
+        language=language,
     )
 
 

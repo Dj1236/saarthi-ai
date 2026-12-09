@@ -246,13 +246,39 @@ export interface components {
             extraction_method: components["schemas"]["BlockSource"];
             /** Id */
             id: string;
-            /** Language */
+            /**
+             * Is Mixed
+             * @description Derived: two languages each have a share of at least 0.2; null when languages is null.
+             */
+            is_mixed: boolean | null;
+            /**
+             * Language
+             * @description en, hi, gu, mr or ne; und when undetermined; null before M3.
+             */
             language: string | null;
+            /**
+             * Language Confidence
+             * @description Uncalibrated detector score (py3langid softmax among the candidate set recorded in the run's components); not a probability: 0.5 does not mean 50% certainty. null when no model decided (Gujarati by script, short Latin runs), when the label is und, and on runs from before M3.
+             */
+            language_confidence: number | null;
+            /**
+             * Language Uncertain
+             * @description true when language is und; null when not evaluated (before M3).
+             */
+            language_uncertain: boolean | null;
+            /**
+             * Languages
+             * @description Share of all letters assigned to each supported language, 4 decimal places, sorted by share. The rest is unassigned. [] means none was assigned; null means not evaluated (runs from before M3).
+             */
+            languages: components["schemas"]["LanguageShare"][] | null;
             /** Normalized Text */
             normalized_text: string;
             /** Original Text */
             original_text: string;
-            /** Script */
+            /**
+             * Script
+             * @description ISO 15924 code of the script with most letters (Zyyy: no letters).
+             */
             script: string | null;
             /** Sequence */
             sequence: number;
@@ -355,6 +381,19 @@ export interface components {
             /** Version */
             version: string;
         };
+        /**
+         * LanguageShare
+         * @description One entry of ``languages`` (M3-PLAN §5.2): a supported code and its letter share.
+         */
+        LanguageShare: {
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "en" | "hi" | "gu" | "mr" | "ne";
+            /** Share */
+            share: number;
+        };
         /** OcrProbe */
         OcrProbe: {
             /**
@@ -397,11 +436,21 @@ export interface components {
             has_image: boolean;
             /** Height */
             height: number | null;
+            /**
+             * Languages
+             * @description Share of all letters assigned to each supported language, 4 decimal places, sorted by share. The rest is unassigned. [] means none was assigned; null means not evaluated (runs from before M3).
+             */
+            languages: components["schemas"]["LanguageShare"][] | null;
             /** Native Text Quality */
             native_text_quality: number | null;
             ocr_status: components["schemas"]["OcrStatus"];
             /** Page Number */
             page_number: number;
+            /**
+             * Primary Language
+             * @description Top language when assigned shares cover at least half of the letters, otherwise und; null on runs from before M3.
+             */
+            primary_language: string | null;
             text_source: components["schemas"]["TextSource"];
             /** Unit */
             unit: string | null;
@@ -420,11 +469,21 @@ export interface components {
             has_image: boolean;
             /** Height */
             height: number | null;
+            /**
+             * Languages
+             * @description Share of all letters assigned to each supported language, 4 decimal places, sorted by share. The rest is unassigned. [] means none was assigned; null means not evaluated (runs from before M3).
+             */
+            languages: components["schemas"]["LanguageShare"][] | null;
             /** Native Text Quality */
             native_text_quality: number | null;
             ocr_status: components["schemas"]["OcrStatus"];
             /** Page Number */
             page_number: number;
+            /**
+             * Primary Language
+             * @description Top language when assigned shares cover at least half of the letters, otherwise und; null on runs from before M3.
+             */
+            primary_language: string | null;
             text_source: components["schemas"]["TextSource"];
             /** Unit */
             unit: string | null;
@@ -458,6 +517,8 @@ export interface components {
             components: {
                 [key: string]: unknown;
             };
+            /** Content Hash */
+            content_hash: string | null;
             /**
              * Created At
              * Format: date-time
@@ -475,12 +536,22 @@ export interface components {
             finished_at: string | null;
             /** Id */
             id: string;
+            /**
+             * Languages
+             * @description Share of all letters assigned to each supported language, 4 decimal places, sorted by share. The rest is unassigned. [] means none was assigned; null means not evaluated (runs from before M3).
+             */
+            languages: components["schemas"]["LanguageShare"][] | null;
             /** Max Attempts */
             max_attempts: number;
             /** Page Count */
             page_count: number | null;
             /** Pipeline Version */
             pipeline_version: string;
+            /**
+             * Primary Language
+             * @description Top language when assigned shares cover at least half of the letters, otherwise und; null on runs from before M3.
+             */
+            primary_language: string | null;
             /** Run Number */
             run_number: number;
             /** Stage Timings Ms */
@@ -595,6 +666,8 @@ export interface operations {
                 status?: components["schemas"]["RunStatus"] | null;
                 limit?: number;
                 cursor?: string | null;
+                /** @description Primary language of the document's latest run. */
+                language?: string | null;
             };
             header?: never;
             path?: never;
