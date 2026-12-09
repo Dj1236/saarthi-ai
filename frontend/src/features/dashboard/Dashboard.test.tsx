@@ -24,6 +24,7 @@ const health: Health = {
   version: "0.1.0",
   database: { status: "ok", revision: "abc123", head: "abc123" },
   ocr: { status: "degraded", engine: "tesseract", version: "5.5.5", languages: ["eng"], missing_languages: ["guj"], reason: "missing_languages" },
+  llm: { enabled: false, reachable: null, model: null },
 };
 
 function mockApi(responses: Record<string, Response | (() => Response)>) {

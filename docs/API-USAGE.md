@@ -17,6 +17,8 @@ There is no authentication: the API is for **localhost only** (SECURITY.md). Eve
 curl -s http://127.0.0.1:8000/api/health
 ```
 
+`llm` reports the optional local model: `{"enabled": false, "reachable": null, "model": null}` unless the server enables it. When it is enabled but Ollama does not answer or does not have the model, `reachable` is `false` and `status` is `degraded`.
+
 <!-- example: expect=200 -->
 ```sh
 curl -s http://127.0.0.1:8000/api/stats
@@ -212,7 +214,9 @@ curl -s -H "Content-Type: application/json" -d @bad-schema.json \
 
 ## Extraction (M4)
 
-Run a schema over a finished processing run. The run must be `completed` or `partially_completed`; otherwise the answer is `409 run_not_ready`. `extract.json` names the `invoice` schema: `{"schema_id": "6f0c2f7e-4b7a-4c1e-9d3a-000000000001"}`. `provider` defaults to `rule_based`, the only provider in this release.
+Run a schema over a finished processing run. The run must be `completed` or `partially_completed`; otherwise the answer is `409 run_not_ready`. `extract.json` names the `invoice` schema: `{"schema_id": "6f0c2f7e-4b7a-4c1e-9d3a-000000000001"}`. `provider` defaults to `rule_based`.
+
+**Optional local model.** `"provider": "ollama"` asks the local Ollama model `qwen3:4b-instruct-2507-q4_K_M` instead. It is off by default and must be enabled on the server first: start it with `SAARTHI_LLM_PROVIDER=ollama` (and, if needed, `SAARTHI_OLLAMA_URL`, which must be a loopback address such as `http://127.0.0.1:11434`). Otherwise the request returns `409 provider_unavailable`. Nothing is downloaded, and nothing leaves the machine. The model only suggests a value and a quote: a value counts as `extracted` only when its quote is found in the document, and the value is then read from the document text. Other suggestions are `needs_review` with `evidence: null`. Fields from the model have `method: "llm:ollama/<model>"`, so they are always labelled as model suggestions. A run uses one provider only. If Ollama is down the run fails with `provider_unavailable`, and unusable output fails it with `provider_output_invalid`; neither falls back to the rule-based provider.
 
 <!-- example: expect=202 save=EXTRACTION_ID:id -->
 ```sh

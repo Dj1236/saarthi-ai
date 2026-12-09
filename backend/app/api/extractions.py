@@ -16,8 +16,9 @@ SessionDep = Annotated[Session, Depends(get_session)]
 def start_extraction(
     run_id: str, body: svc.ExtractionRequest, request: Request, session: SessionDep
 ) -> svc.ExtractionRunOut:
-    """409 ``run_not_ready`` unless the run is completed or partially completed."""
-    out = svc.start_extraction(session, run_id, body)
+    """409 ``run_not_ready`` unless the run is completed or partially completed; 409
+    ``provider_unavailable`` for ``ollama`` unless the server enables it."""
+    out = svc.start_extraction(session, request.app.state.settings, run_id, body)
     request.app.state.worker.wake()
     return out
 

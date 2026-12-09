@@ -55,6 +55,8 @@ _MESSAGES = {
     "extraction_failed": "Extraction failed.",
     "invalid_schema": "The stored schema could not be compiled.",
     "memory_limit_exceeded": "The job exceeded its memory limit.",
+    "provider_unavailable": "The local LLM provider is not available.",
+    "provider_output_invalid": "The local LLM returned output that is not valid JSON.",
 }
 # Stages the child reports; the run only ever moves forward through them.
 _CHILD_STAGES = (
@@ -178,7 +180,7 @@ class Worker:
     def _extract(self, extraction_id: str) -> None:
         with self._sessions() as session:
             spec = extractions.load_spec(
-                session, session.get_one(ExtractionRun, extraction_id), self._limits
+                session, session.get_one(ExtractionRun, extraction_id), self._settings
             )
         log.info("extraction_started", extra={"run_id": extraction_id})
         outcome = run_child(
