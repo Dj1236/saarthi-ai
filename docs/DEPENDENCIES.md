@@ -7,9 +7,9 @@ no licence metadata are rejected by `scripts/licenses.py --check` in CI. Dual-li
 packages pass if any option is acceptable. Non-package assets (OCR engine, trained
 data, local models, browsers) are covered in [THIRD-PARTY-ASSETS.md](THIRD-PARTY-ASSETS.md).
 
-## Python (backend): runtime (31 packages)
+## Python (backend): runtime (33 packages)
 
-Licences: Apache-2.0: 2, Apache-2.0 OR BSD-3-Clause: 1, BSD-3-Clause: 8, BSD-3-Clause, Apache-2.0, dependency licenses: 1, MIT: 16, MIT-0: 1, MIT-CMU: 1, PSF-2.0: 1
+Licences: Apache-2.0: 2, Apache-2.0 OR BSD-3-Clause: 1, BSD-3-Clause: 9, BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0: 1, BSD-3-Clause, Apache-2.0, dependency licenses: 1, MIT: 16, MIT-0: 1, MIT-CMU: 1, PSF-2.0: 1
 
 | Package | Version | Licence |
 |---|---|---|
@@ -27,10 +27,12 @@ Licences: Apache-2.0: 2, Apache-2.0 OR BSD-3-Clause: 1, BSD-3-Clause: 8, BSD-3-C
 | lxml | 6.2.1 | BSD-3-Clause |
 | mako | 1.4.3 | MIT |
 | markupsafe | 3.0.4 | BSD-3-Clause |
+| numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
 | opentelemetry-api | 1.46.1 | Apache-2.0 |
 | pdfminer-six | 20260107 | MIT |
 | pdfplumber | 0.11.11 | MIT |
 | pillow | 13.0.0 | MIT-CMU |
+| py3langid | 0.4.0 | BSD-3-Clause |
 | pycparser | 3.12 | BSD-3-Clause |
 | pydantic | 2.14.4 | MIT |
 | pydantic-core | 2.50.5 | MIT |

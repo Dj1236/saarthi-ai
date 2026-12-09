@@ -6,8 +6,10 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20,<2",
     "fastapi>=0.165,<0.166",
+    "numpy==2.5.5",
     "pdfplumber==0.11.11",
     "pillow>=13.0,<14",
+    "py3langid==0.4.0",
     "pydantic>=2.14,<3",
     "pydantic-settings>=2.16,<3",
     "pypdfium2==5.15.2",
@@ -64,3 +66,7 @@ branch = true
 fail_under = 85
 show_missing = true
 skip_covered = true
+
+[[tool.mypy.overrides]]
+module = ["py3langid.*"]
+ignore_missing_imports = true

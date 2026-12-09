@@ -44,6 +44,8 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest --cov
+      - name: M3 detector resource gate (Linux x86_64; M3-PLAN P-8)
+        run: uv run python ../scripts/measure_detector.py --check
       - name: Dependency vulnerability audit
         run: uv run pip-audit
 
