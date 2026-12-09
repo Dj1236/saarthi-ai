@@ -72,7 +72,13 @@ curl -s -o original.txt http://127.0.0.1:8000/api/documents/$DOC_ID/file
 
 ## Processing runs
 
-Poll a run until its `status` is `completed`, `partially_completed`, `failed` or `cancelled`. While it runs, `stage` shows the current step.
+Poll a run until its `status` is `completed`, `partially_completed`, `failed` or `cancelled`. While it runs, `stage` shows the current step: `parsing`, `ocr_processing` (scanned pages only), `normalizing`, then `detecting_language`.
+
+The run also reports:
+- **`components`:** what produced the text. That is the parser, `normalizer` (`saarthi-norm/1`; runs from before M3 show `identity@m2`), `unicode_version`, `script_profiler` and `language_detector` with its thresholds.
+- **`stage_timings_ms`:** `normalize_ms`, `language_model_load_ms` and `detect_ms`, next to `child_ms`.
+- **`warnings`:** counts only, never text. `normalization_removed_characters` gives one entry per removed class (`control`, `soft_hyphen`, `bom`, `bidi_control`). `language_skipped_control_chars` gives the number of blocks not language-checked because they contain control characters.
+- **`error_code`:** a failure inside these stages is `normalization_failed` or `language_detection_failed`. Neither is retried.
 
 <!-- example: expect=200 wait=RUN_ID -->
 ```sh
@@ -86,7 +92,7 @@ Pages, with text source and OCR status:
 curl -s http://127.0.0.1:8000/api/runs/$RUN_ID/pages
 ```
 
-One page with its blocks. Each block has `original_text`, `extraction_method`, `bbox`, `confidence` (OCR only; `null` when the engine gave none) and `source_location`.
+One page with its blocks. Each block has `original_text` (exactly as extracted), `normalized_text` (Unicode NFC plus the documented clean-up; ZWJ and ZWNJ are kept), `extraction_method`, `bbox`, `confidence` (OCR only; `null` when the engine gave none), `source_location`, `script` (an ISO 15924 code such as `Deva`, `Gujr` or `Latn`) and `language` (`en`, `hi`, `gu`, `mr`, `ne`, or `und` when undetermined).
 
 <!-- example: expect=200 -->
 ```sh

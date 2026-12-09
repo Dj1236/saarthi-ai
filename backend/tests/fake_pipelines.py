@@ -11,16 +11,21 @@ import time
 from pathlib import Path
 from typing import Any
 
-from app.pipeline import JobSpec, PipelineError, Report
+from app.domain import ParsedDocument
+from app.pipeline import JobSpec, PipelineError, Report, analyse
 
 
 def _doc() -> dict[str, Any]:
-    return {
+    """An empty, analysed result: the parent only accepts normalised, detected output."""
+    raw = {
         "source_format": "txt",
         "parser": "fake",
         "parser_version": "0",
         "pages": [{"page_number": 1, "text_source": "none"}],
     }
+    doc = analyse(ParsedDocument.model_validate(raw), lambda **_: None)
+    doc.timings_ms = {}  # wall-clock values: dropped so equal calls give equal results
+    return doc.model_dump(mode="json")
 
 
 def _record(name: str, text: str) -> None:
@@ -83,6 +88,73 @@ def ocr_stage(spec: JobSpec, report: Report) -> dict[str, Any]:
     report(stage="ocr_processing", ocr_pages=1)
     time.sleep(0.3)
     return _doc()
+
+
+def m3_stages(spec: JobSpec, report: Report) -> dict[str, Any]:
+    report(stage="normalizing")
+    time.sleep(0.5)
+    report(stage="detecting_language")
+    time.sleep(0.5)
+    return _doc()
+
+
+def normalizing_then_hang(spec: JobSpec, report: Report) -> dict[str, Any]:
+    report(stage="normalizing")
+    time.sleep(3600)
+    return {}
+
+
+def detecting_then_hang(spec: JobSpec, report: Report) -> dict[str, Any]:
+    report(stage="normalizing")
+    report(stage="detecting_language")
+    time.sleep(3600)
+    return {}
+
+
+def unanalysed(spec: JobSpec, report: Report) -> dict[str, Any]:
+    return {
+        "source_format": "txt",
+        "parser": "fake",
+        "parser_version": "0",
+        "pages": [{"page_number": 1, "text_source": "none"}],
+    }
+
+
+def _leaky(target: str, attribute: str) -> dict[str, Any]:
+    """Make one M3 stage raise with document text in the message, then run the stages."""
+    import importlib
+
+    def boom(*_: Any, **__: Any) -> Any:
+        raise ValueError("SECRET-DOCUMENT-TEXT")
+
+    setattr(importlib.import_module(target), attribute, boom)
+    raw = {
+        "source_format": "txt",
+        "parser": "fake",
+        "parser_version": "0",
+        "pages": [
+            {
+                "page_number": 1,
+                "text_source": "native",
+                "blocks": [
+                    {
+                        "block_type": "paragraph",
+                        "original_text": "SECRET-DOCUMENT-TEXT",
+                        "extraction_method": "plain_text",
+                    }
+                ],
+            }
+        ],
+    }
+    return analyse(ParsedDocument.model_validate(raw), lambda **_: None).model_dump(mode="json")
+
+
+def normalization_leaks(spec: JobSpec, report: Report) -> dict[str, Any]:
+    return _leaky("app.normalization.text", "normalize")
+
+
+def detection_leaks(spec: JobSpec, report: Report) -> dict[str, Any]:
+    return _leaky("app.language.detect", "detect_block")
 
 
 def memory_hog(spec: JobSpec, report: Report) -> dict[str, Any]:

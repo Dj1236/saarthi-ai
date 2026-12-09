@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -14,9 +15,11 @@ from sqlalchemy.orm import Session
 from app import __version__
 from app.config import Settings
 from app.db.models import Block, Document, DocumentVersion, Page, ProcessingRun
-from app.domain import ParsedDocument
+from app.domain import LanguageShare, ParsedDocument
 from app.enums import BlockSource, BlockType, OcrStatus, RunStatus, TextSource
 from app.errors import AppError
+from app.language import detect
+from app.normalization.text import NORMALIZER_VERSION, UNICODE_VERSION
 from app.orchestration import queue
 from app.services.documents import check_queue_capacity
 from app.storage.objects import ObjectStore
@@ -112,8 +115,39 @@ def reprocess(session: Session, settings: Settings, version_id: str) -> RunOut:
 
 # --- Persistence (runs in the worker thread, inside the run's single transaction) --------
 
-NORMALIZER = "identity@m2"
 _OCR_PROBLEMS = {OcrStatus.UNAVAILABLE, OcrStatus.FAILED, OcrStatus.SKIPPED_LIMIT}
+
+
+def _pairs(languages: list[LanguageShare] | None) -> list[tuple[str, float]]:
+    return [(x.code, x.share) for x in languages or []]
+
+
+def _languages(languages: list[LanguageShare] | None) -> list[dict[str, Any]] | None:
+    return None if languages is None else [x.model_dump() for x in languages]
+
+
+def _check_analysis(doc: ParsedDocument) -> None:
+    """Re-check every label against its shares (M3-PLAN §5.8). Raises ValueError."""
+    detect.check_languages(doc.primary_language, _pairs(doc.languages))
+    for page in doc.pages:
+        detect.check_languages(page.primary_language, _pairs(page.languages))
+        for b in page.blocks:
+            if b.normalized_text is None or b.languages is None or b.script is None:
+                raise ValueError("block was not analysed")
+            detect.check_languages(b.language, _pairs(b.languages))
+            if b.language_uncertain != (b.language == detect.UND):
+                raise ValueError("language_uncertain does not match language")
+            if b.language_uncertain and b.language_confidence is not None:
+                raise ValueError("an und block has no language confidence")
+
+
+def content_hash(doc: ParsedDocument) -> str:
+    """SHA-256 over page number, block sequence and normalized text (M3-PLAN §5.6)."""
+    digest = hashlib.sha256()
+    for page in doc.pages:
+        for i, b in enumerate(page.blocks):
+            digest.update(f"{page.page_number}\x1f{i}\x1f{b.normalized_text}\x1e".encode())
+    return digest.hexdigest()
 
 
 def persist_result(
@@ -123,12 +157,21 @@ def persist_result(
     failure anywhere leaves no pages (AC-2.3.4). The child's output is validated again
     here: the parent never trusts data that crossed the process boundary."""
     doc = ParsedDocument.model_validate(result)
+    if not doc.analysed:
+        raise ValueError("pipeline result was not normalised and language-checked")
+    _check_analysis(doc)
     run.components = {
         "parser": {"name": doc.parser, "version": doc.parser_version},
-        "normalizer": NORMALIZER,
-        "normalization_applied": False,  # D4: original text is stored unchanged
+        "normalizer": NORMALIZER_VERSION,
+        "normalization_applied": True,
+        "unicode_version": UNICODE_VERSION,
+        **detect.components(),
     }
     run.page_count = len(doc.pages)
+    run.primary_language = doc.primary_language
+    run.languages = _languages(doc.languages)
+    run.content_hash = content_hash(doc)
+    run.stage_timings_ms = {**run.stage_timings_ms, **doc.timings_ms}
     run.warnings = [
         *doc.warnings,
         *([{"code": "metadata", **doc.metadata}] if doc.metadata else []),
@@ -143,6 +186,8 @@ def persist_result(
             text_source=parsed.text_source,
             ocr_status=parsed.ocr_status,
             native_text_quality=parsed.native_text_quality,
+            primary_language=parsed.primary_language,
+            languages=_languages(parsed.languages),
             warnings=parsed.warnings,
         )
         session.add(page)
@@ -154,12 +199,18 @@ def persist_result(
                 sequence=i,
                 block_type=b.block_type,
                 original_text=b.original_text,
-                normalized_text=b.original_text,
+                normalized_text=b.normalized_text,
                 bbox=b.bbox,
                 source_location=b.source_location,
                 extraction_method=b.extraction_method,
                 confidence=b.confidence,
                 table_data=b.table_data,
+                script=b.script,
+                language=b.language,
+                language_confidence=b.language_confidence,
+                languages=_languages(b.languages),
+                language_uncertain=b.language_uncertain,
+                is_mixed=bool(detect.is_mixed(_pairs(b.languages))),
             )
             for i, b in enumerate(parsed.blocks)
         )

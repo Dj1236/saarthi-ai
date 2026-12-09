@@ -58,6 +58,11 @@ def _model() -> Any:
     return LanguageIdentifier.from_model_file(MODEL_FILE, norm_probs=True)
 
 
+def load() -> None:
+    """Load the model now, so its load time is measured on its own (stage_timings_ms)."""
+    _model()
+
+
 def ranked(text: str) -> list[tuple[str, float]]:
     """Unrestricted model scores, best first. Tests replace this to probe thresholds."""
     return [(k, float(v)) for k, v in _model().rank(text)]
@@ -100,6 +105,23 @@ def label(languages: Sequence[tuple[str, float]]) -> str:
     """The block or page label: the top entry when stored shares cover >= MIN_COVERAGE."""
     covered = sum(Decimal(str(s)) for _, s in languages)
     return languages[0][0] if languages and covered >= Decimal(str(MIN_COVERAGE)) else UND
+
+
+def check_languages(language: str | None, languages: Sequence[tuple[str, float]]) -> None:
+    """Parent-side re-check of data that crossed the process boundary (M3-PLAN §5.8).
+    Raises ValueError; never trusts the child's label, order or rounding."""
+    codes = [c for c, _ in languages]
+    if len(codes) > len(SUPPORTED) or len(set(codes)) != len(codes):
+        raise ValueError("languages: duplicate or too many codes")
+    if any(c not in SUPPORTED for c in codes):
+        raise ValueError("languages: unsupported code")
+    if list(languages) != sorted(languages, key=lambda x: (-x[1], x[0])):
+        raise ValueError("languages: not sorted")
+    exact = [Decimal(str(s)) for _, s in languages]
+    if any(d != d.quantize(_Q) or not 0 <= d <= 1 for d in exact) or sum(exact) > 1:
+        raise ValueError("languages: share rounding or range")
+    if language != label(languages):
+        raise ValueError("language: does not match its shares")
 
 
 def detect_block(normalized: str, original: str | None = None) -> BlockLanguage:

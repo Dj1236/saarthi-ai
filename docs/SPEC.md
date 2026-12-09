@@ -309,6 +309,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
   - PDF: `encrypted_pdf`, `malformed_pdf`, `too_many_pages`.
   - DOCX and images: `malformed_docx`, `malformed_image`, `image_too_large` (checked again when pixels are decoded).
   - Any format: `text_limit_exceeded` (more than `max_extracted_chars_per_document` characters).
+  - M3 stages: `normalization_failed`, `language_detection_failed` (an unexpected exception in normalisation or language detection; not retried).
   - OCR: `ocr_unavailable`, `ocr_failed`.
   - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`, `queue_full`, `memory_limit_exceeded` (child hit `RLIMIT_AS`; Linux only), `parser_error` (a parser raised an unexpected exception; only its type is logged), `parser_unavailable` (no parser for the format).
 - **Extraction:** `invalid_schema`, `run_not_ready`, `provider_unavailable`, `provider_output_invalid`.

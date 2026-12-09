@@ -185,6 +185,45 @@ class Page(Base):
     )
 
 
+def _language_checks() -> dict[str, str]:
+    """M3-PLAN §5.8 CHECKs 1-7 on blocks. The migration holds a literal copy of this SQL
+    (tests/test_migrations.py compares them). Sums are rounded to 4 dp, like the shares,
+    so 0.1 + 0.2 + 0.7 counts as exactly 1."""
+    share = [f"json_extract(languages, '$[{i}].share')" for i in range(5)]
+    total = "round(" + " + ".join(f"coalesce({s}, 0)" for s in share) + ", 4)"
+    entries = []
+    for i in range(5):
+        entry = (
+            f"json_type(languages, '$[{i}].code') = 'text'"
+            f" AND json_type(languages, '$[{i}].share') IN ('integer', 'real')"
+            f" AND {share[i]} BETWEEN 0 AND 1"
+        )
+        if i < 4:
+            entry += f" AND coalesce({share[i + 1]}, 0) <= {share[i]}"
+        entries.append(f"(json_type(languages, '$[{i}]') IS NULL OR ({entry}))")
+    return {
+        "lang_both_or_neither": "(languages IS NULL) = (language_uncertain IS NULL)",
+        "lang_uncertain_is_und": (
+            "language_uncertain IS NULL"
+            " OR (language IS NOT NULL AND language_uncertain = (language = 'und'))"
+        ),
+        "lang_array": (
+            "languages IS NULL OR (json_valid(languages) AND json_type(languages) = 'array'"
+            " AND json_array_length(languages) <= 5)"
+        ),
+        "lang_is_mixed": f"languages IS NULL OR is_mixed = (coalesce({share[1]}, 0) >= 0.2)",
+        "lang_shares": "languages IS NULL OR (" + " AND ".join(entries) + ")",
+        "lang_sum": f"languages IS NULL OR {total} <= 1",
+        "lang_label": (
+            f"languages IS NULL OR language = CASE WHEN {total} >= 0.5"
+            " THEN json_extract(languages, '$[0].code') ELSE 'und' END"
+        ),
+    }
+
+
+LANGUAGE_CHECKS = _language_checks()
+
+
 class Block(Base):
     __tablename__ = "blocks"
 
@@ -206,6 +245,9 @@ class Block(Base):
     language_confidence: Mapped[float | None] = mapped_column(Float)
     is_mixed: Mapped[bool] = mapped_column(default=False)
     table_data: Mapped[list[list[str | None]] | None] = mapped_column(JSONValue)
+    # M3: NULL on M2 rows (not evaluated); set together on M3 rows (M3-PLAN §5.8).
+    languages: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONValue)
+    language_uncertain: Mapped[bool | None] = mapped_column()
 
     __table_args__ = (
         UniqueConstraint("page_id", "sequence"),
@@ -214,6 +256,7 @@ class Block(Base):
             "language_confidence IS NULL OR language_confidence BETWEEN 0 AND 1",
             name="lang_conf_unit",
         ),
+        *(CheckConstraint(sql, name=name) for name, sql in LANGUAGE_CHECKS.items()),
     )
 
 

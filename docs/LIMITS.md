@@ -32,7 +32,7 @@ The single source of truth is `backend/app/config.py` (`Limits`). Any limit can 
 | Ollama `qwen3:4b-instruct` Q4_K_M (optional, off by default) | ~3.5 GB |
 | **Total** | **≈ 8 GB**, leaving about half of the 16 GB for the OS, browser and IDE |
 
-These are design estimates. The parse and OCR part is now measured (next section): it peaked well below the 2 GiB per-child allowance. Language models and the LLM arrive in M3/M4 and are not measured yet.
+These are design estimates. The parse, OCR and M3 language part is now measured (below): it peaked well below the 2 GiB per-child allowance. The LLM arrives in M4 and is not measured yet.
 
 ## Measured peak memory (PR 2.7)
 
@@ -183,6 +183,25 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 
 - The model loads once per job child, lazily. The API (parent) process never imports numpy or py3langid.
 - Detection adds well under 1 s to a 50-page document. The 120-second 50-page requirement is dominated by OCR, not by detection.
+
+**Whole pipeline with the M3 stages (PR 3.3):** `scripts/measure_rss.py --runs 3` on the same Apple M5 as PR 2.7. The results file is `docs/measurements/rss-2026-12-09-64fcb70.json`. Method and caveats are as in "Measured peak memory" above; M2 used 5 runs per input, this used 3.
+
+| Input (all SYNTHETIC) | Job child peak, M2 → M3 (MiB) | Job bound, M2 → M3 (MiB) | Max seconds, M3 |
+|---|---|---|---|
+| TXT, 1 MiB, mixed scripts | 44 → 181 | 44 → 181 | 0.94 |
+| DOCX, 2 000 paragraphs | 57 → 190 | 57 → 190 | 1.46 |
+| Native PDF, English | 64 → 188 | 64 → 188 | 0.49 |
+| Native PDF, Hindi (routed to OCR) | 68 → 193 | 143 → 268 | 0.85 |
+| Scanned PDF, clean, English+Gujarati | 87 → 205 | 162 → 280 | 0.91 |
+| Scanned PDF, degraded, Hindi | 75 → 199 | 151 → 275 | 1.07 |
+| Scanned PDF, 50 A4 pages at 300 DPI | 143 → 260 | 239 → 356 | 23.82 |
+| PNG, Gujarati | 60 → 190 | 130 → 260 | 0.73 |
+| JPEG, English+Hindi | 60 → 191 | 138 → 268 | 0.98 |
+| PNG at the `max_image_pixels` limit | 171 → 293 | 442 → **564** | 2.35 |
+
+- The detector model adds 117–137 MiB to the job child, in line with the PR 3.2 measurement. The highest job bound is 564 MiB, well under the 2 GiB `RLIMIT_AS`.
+- A 50-page 300 DPI scan took at most 23.8 s, within the unchanged 120 s base timeout. The M3 stages took about 0.35 s of that: `language_model_load_ms` 326, `detect_ms` 19 and `normalize_ms` 6.
+- `tests/test_m3_pipeline.py::test_fifty_page_scan_completes_within_base_timeout` repeats the 50-page check through the real worker in Linux CI. It asserts `child_ms` < 120 000 and prints the stage timings to the CI log.
 
 **Known limits (M3-PLAN P-6):**
 - `language_confidence` is an **uncalibrated detector score**: a softmax among the candidate languages. It is not a probability, and 0.5 does not mean 50% certainty.
