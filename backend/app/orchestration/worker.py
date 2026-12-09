@@ -19,18 +19,26 @@ from typing import Any
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import Settings
-from app.db.models import DocumentVersion, ProcessingRun
-from app.enums import RunStatus
+from app.db.models import DocumentVersion, ExtractionRun, ProcessingRun
+from app.enums import ExtractionRunStatus, RunStatus, ValidationStatus
 from app.orchestration import queue
 from app.orchestration.runner import Outcome, run_child
-from app.orchestration.states import ACTIVE, STAGES, check_transition
+from app.orchestration.states import (
+    ACTIVE,
+    EXTRACTION_ACTIVE,
+    STAGES,
+    check_extraction_transition,
+    check_transition,
+)
 from app.pipeline import JobSpec
+from app.services import extractions
 from app.services.runs import persist_result
 from app.storage.objects import _PREVIEW, ObjectStore
 
 log = logging.getLogger("saarthi.worker")
 
 DEFAULT_PIPELINE = "app.pipeline:process"
+DEFAULT_EXTRACTOR = "app.extraction.run:extract"
 CANCEL_CHECK_SECONDS = 0.5
 _JOB_DIR = re.compile(r"job-[0-9a-f-]{36}")
 
@@ -44,6 +52,9 @@ _MESSAGES = {
     "normalization_failed": "Text normalisation failed.",
     "language_detection_failed": "Language detection failed.",
     "entity_extraction_failed": "Entity extraction failed.",
+    "extraction_failed": "Extraction failed.",
+    "invalid_schema": "The stored schema could not be compiled.",
+    "memory_limit_exceeded": "The job exceeded its memory limit.",
 }
 # Stages the child reports; the run only ever moves forward through them.
 _CHILD_STAGES = (
@@ -68,12 +79,14 @@ class Worker:
         pipeline: str = DEFAULT_PIPELINE,
         persist: Persist = persist_result,
         poll_seconds: float = 0.5,
+        extractor: str = DEFAULT_EXTRACTOR,
     ) -> None:
         self._sessions = session_factory
         self._settings = settings
         self._limits = settings.limits
         self._pipeline = pipeline
         self._persist = persist
+        self._extractor = extractor
         self._poll = poll_seconds
         self._store = ObjectStore(settings.data_dir)
         self._stop = threading.Event()
@@ -85,7 +98,7 @@ class Worker:
     def start(self) -> None:
         self._sweep_job_dirs()
         with self._sessions() as session:
-            counts = queue.recover(session)
+            counts = queue.recover(session, self._limits.job_max_attempts)
         log.info("worker_recovered", extra=counts)
         for i in range(self._limits.worker_concurrency):
             t = threading.Thread(target=self._loop, name=f"saarthi-worker-{i}", daemon=True)
@@ -115,18 +128,29 @@ class Worker:
             try:
                 with self._sessions() as session:
                     run_id = queue.claim(session)
+                    extraction_id = None
+                    if run_id is None:
+                        attempts = self._limits.job_max_attempts
+                        extraction_id = queue.claim_extraction(session, attempts)
             except Exception:
                 log.exception("claim_failed")
-                run_id = None
-            if run_id is None:
+                run_id = extraction_id = None
+            if run_id is None and extraction_id is None:
                 self._wake.wait(self._poll)
                 self._wake.clear()
                 continue
             try:
-                self._process(run_id)
+                if run_id is not None:
+                    self._process(run_id)
+                elif extraction_id is not None:
+                    self._extract(extraction_id)
             except Exception:
-                log.exception("job_bookkeeping_failed", extra={"run_id": run_id})
-                self._fail_safely(run_id)
+                job = run_id or extraction_id
+                log.exception("job_bookkeeping_failed", extra={"run_id": job})
+                if run_id is not None:
+                    self._fail_safely(run_id)
+                elif extraction_id is not None:
+                    self._fail_extraction_safely(extraction_id)
 
     def _fail_safely(self, run_id: str) -> None:
         """Best effort; if the DB is unusable the run stays active and restart recovers it."""
@@ -138,6 +162,77 @@ class Worker:
                     session.commit()
         except Exception:
             log.exception("job_fail_safely_failed", extra={"run_id": run_id})
+
+    def _fail_extraction_safely(self, extraction_id: str) -> None:
+        try:
+            with self._sessions() as session:
+                row = session.get_one(ExtractionRun, extraction_id)
+                if row.status in EXTRACTION_ACTIVE:
+                    self._end_extraction(row, ExtractionRunStatus.FAILED, "internal_error")
+                    session.commit()
+        except Exception:
+            log.exception("job_fail_safely_failed", extra={"run_id": extraction_id})
+
+    # --- extraction runs (M4-PLAN §5.3) -----------------------------------------------
+
+    def _extract(self, extraction_id: str) -> None:
+        with self._sessions() as session:
+            spec = extractions.load_spec(
+                session, session.get_one(ExtractionRun, extraction_id), self._limits
+            )
+        log.info("extraction_started", extra={"run_id": extraction_id})
+        outcome = run_child(
+            spec,
+            self._extractor,
+            timeout_for=lambda _pages: self._limits.job_timeout_base_seconds,
+            should_cancel=lambda: False,  # extraction runs cannot be cancelled (§5.3)
+            stopping=self._stop.is_set,
+            on_progress=lambda _p: None,
+        )
+        self._finish_extraction(extraction_id, outcome)
+
+    @staticmethod
+    def _end_extraction(row: ExtractionRun, status: ExtractionRunStatus, code: str | None) -> None:
+        check_extraction_transition(row.status, status)
+        row.status = status
+        if status is ExtractionRunStatus.FAILED:
+            row.validation_status = ValidationStatus.FAILED
+        row.error_code = code
+        row.error_message = _MESSAGES.get(code or "", "Extraction failed.") if code else None
+        row.finished_at = queue.now()
+
+    def _finish_extraction(self, extraction_id: str, outcome: Outcome) -> None:
+        extra: dict[str, Any] = {"run_id": extraction_id, "outcome": outcome.kind}
+        with self._sessions() as session:
+            row = session.get_one(ExtractionRun, extraction_id)
+            if outcome.kind == "result":
+                check_extraction_transition(row.status, ExtractionRunStatus.VALIDATING_OUTPUT)
+                row.status = ExtractionRunStatus.VALIDATING_OUTPUT
+                extractions.persist_extraction(session, row, outcome.data)
+                self._end_extraction(row, ExtractionRunStatus.COMPLETED, None)
+            elif outcome.kind == "error":
+                extra["code"] = code = str(outcome.data.get("code", "extraction_failed"))
+                self._end_extraction(row, ExtractionRunStatus.FAILED, code)
+            elif outcome.kind == "shutdown":
+                check_extraction_transition(row.status, ExtractionRunStatus.QUEUED)
+                row.status = ExtractionRunStatus.QUEUED
+                row.attempts = max(0, row.attempts - 1)
+            else:  # timeout or crashed: retried once (FR-JOB-3)
+                code = "processing_timeout" if outcome.kind == "timeout" else "worker_crashed"
+                extra["code"] = code
+                if row.attempts < self._limits.job_max_attempts:
+                    check_extraction_transition(row.status, ExtractionRunStatus.QUEUED)
+                    row.status = ExtractionRunStatus.QUEUED
+                    row.error_code = code
+                    extra["retry"] = True
+                else:
+                    self._end_extraction(row, ExtractionRunStatus.FAILED, code)
+            session.commit()
+        log.info("extraction_finished", extra=extra)
+        if outcome.kind in ("timeout", "crashed"):
+            self._wake.set()
+
+    # --- processing runs --------------------------------------------------------------
 
     def _process(self, run_id: str) -> None:
         scratch = self._store.tmp / f"job-{run_id}"

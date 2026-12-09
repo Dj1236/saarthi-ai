@@ -7,7 +7,9 @@ any active stage may end in a terminal state, and an active run may go back to
 
 from __future__ import annotations
 
-from app.enums import RunStatus
+from enum import StrEnum
+
+from app.enums import ExtractionRunStatus, RunStatus
 
 STAGES: tuple[RunStatus, ...] = (
     RunStatus.QUEUED,
@@ -25,7 +27,7 @@ ACTIVE: frozenset[RunStatus] = frozenset(STAGES[1:])
 
 
 class IllegalTransitionError(Exception):
-    def __init__(self, current: RunStatus, target: RunStatus) -> None:
+    def __init__(self, current: StrEnum, target: StrEnum) -> None:
         super().__init__(f"illegal run transition {current} -> {target}")
         self.current = current
         self.target = target
@@ -46,4 +48,22 @@ TRANSITIONS: dict[RunStatus, frozenset[RunStatus]] = {s: _allowed(s) for s in Ru
 
 def check_transition(current: RunStatus, target: RunStatus) -> None:
     if target not in TRANSITIONS[current]:
+        raise IllegalTransitionError(current, target)
+
+
+# Extraction runs (FR-JOB-1): claimed -> extracting -> validating_output -> terminal; an active
+# one goes back to queued only for a retry or restart recovery. No cancellation (M4-PLAN §5.3).
+_E = ExtractionRunStatus
+EXTRACTION_ACTIVE: frozenset[ExtractionRunStatus] = frozenset({_E.EXTRACTING, _E.VALIDATING_OUTPUT})
+EXTRACTION_TRANSITIONS: dict[ExtractionRunStatus, frozenset[ExtractionRunStatus]] = {
+    _E.QUEUED: frozenset({_E.EXTRACTING}),
+    _E.EXTRACTING: frozenset({_E.VALIDATING_OUTPUT, _E.FAILED, _E.QUEUED}),
+    _E.VALIDATING_OUTPUT: frozenset({_E.COMPLETED, _E.FAILED, _E.QUEUED}),
+    _E.COMPLETED: frozenset(),
+    _E.FAILED: frozenset(),
+}
+
+
+def check_extraction_transition(current: ExtractionRunStatus, target: ExtractionRunStatus) -> None:
+    if target not in EXTRACTION_TRANSITIONS[current]:
         raise IllegalTransitionError(current, target)

@@ -233,6 +233,8 @@ There are no new tables. §2 lists the existing ones. The one migration (§11) a
 
 That is a second, tiny batch migration, kept in PR 4.3 so that each PR owns its schema change.
 
+*As built (PR 4.3):* the same migration also makes `extracted_fields.value` nullable. M1 created it NOT NULL, which contradicted M1's own `invalid_has_no_value` CHECK and would have made `missing`, `ambiguous` and `invalid` rows impossible to store.
+
 ---
 
 ## 7. Provenance and validation

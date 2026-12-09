@@ -125,6 +125,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/extractions/{extraction_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Extraction
+         * @description Fields of a schema marked ``sensitive`` are masked unless ``reveal=true``.
+         */
+        get: operations["get_extraction_api_extractions__extraction_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/extractions/{extraction_id}/fields/{field_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Review Field
+         * @description Sets ``review_status`` only. ``accepted`` is refused (409) for a field with no evidence.
+         */
+        patch: operations["review_field_api_extractions__extraction_id__fields__field_id__patch"];
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -193,6 +233,27 @@ export interface paths {
         get: operations["list_entities_api_runs__run_id__entities_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/runs/{run_id}/extractions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Extractions */
+        get: operations["list_extractions_api_runs__run_id__extractions_get"];
+        put?: never;
+        /**
+         * Start Extraction
+         * @description 409 ``run_not_ready`` unless the run is completed or partially completed.
+         */
+        post: operations["start_extraction_api_runs__run_id__extractions_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -461,6 +522,109 @@ export interface components {
              */
             text: string;
         };
+        /** EvidenceOut */
+        EvidenceOut: {
+            /** Block Id */
+            block_id: string;
+            /** End */
+            end: number;
+            /** Page Number */
+            page_number: number;
+            /** Start */
+            start: number;
+            /**
+             * Text
+             * @description Exactly normalized_text[start:end] of the block.
+             */
+            text: string;
+        };
+        /** ExtractionDetail */
+        ExtractionDetail: {
+            /** Attempts */
+            attempts: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Error Code */
+            error_code: string | null;
+            /** Error Message */
+            error_message: string | null;
+            /** Fields */
+            fields: components["schemas"]["FieldOut"][];
+            /** Finished At */
+            finished_at: string | null;
+            /** Id */
+            id: string;
+            /** Processing Run Id */
+            processing_run_id: string;
+            /** Provider */
+            provider: string;
+            /** Provider Version */
+            provider_version: string;
+            /** Schema Id */
+            schema_id: string;
+            /** Started At */
+            started_at: string | null;
+            status: components["schemas"]["ExtractionRunStatus"];
+            /**
+             * Validated Output
+             * @description Only extracted values; set only when the compiled schema accepts it.
+             */
+            validated_output: {
+                [key: string]: unknown;
+            } | null;
+            /** @description valid only when every required field is extracted (FR-EXT-7). */
+            validation_status: components["schemas"]["ValidationStatus"] | null;
+        };
+        /** ExtractionRequest */
+        ExtractionRequest: {
+            /**
+             * Provider
+             * @default rule_based
+             * @constant
+             */
+            provider: "rule_based";
+            /** Schema Id */
+            schema_id: string;
+        };
+        /** ExtractionRunOut */
+        ExtractionRunOut: {
+            /** Attempts */
+            attempts: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Error Code */
+            error_code: string | null;
+            /** Error Message */
+            error_message: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Id */
+            id: string;
+            /** Processing Run Id */
+            processing_run_id: string;
+            /** Provider */
+            provider: string;
+            /** Provider Version */
+            provider_version: string;
+            /** Schema Id */
+            schema_id: string;
+            /** Started At */
+            started_at: string | null;
+            status: components["schemas"]["ExtractionRunStatus"];
+            /** @description valid only when every required field is extracted (FR-EXT-7). */
+            validation_status: components["schemas"]["ValidationStatus"] | null;
+        };
+        /**
+         * ExtractionRunStatus
+         * @enum {string}
+         */
+        ExtractionRunStatus: "queued" | "extracting" | "validating_output" | "completed" | "failed";
         /**
          * FieldDef
          * @description One field. ``labels`` are the anchor phrases the rule-based provider looks for.
@@ -499,6 +663,53 @@ export interface components {
             /** Values */
             values?: string[] | null;
         };
+        /** FieldOut */
+        FieldOut: {
+            /**
+             * Candidates
+             * @description Competing candidates (ambiguous, invalid or several matches), with spans.
+             */
+            candidates: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Confidence
+             * @description Always null for rule_based: it has no calibrated probability.
+             */
+            confidence: number | null;
+            /** @description null when the value is not grounded. */
+            evidence: components["schemas"]["EvidenceOut"] | null;
+            /** Id */
+            id: string;
+            /** Masked */
+            masked: boolean;
+            /** Method */
+            method: string;
+            /** Path */
+            path: string;
+            /** Raw Text */
+            raw_text: string | null;
+            review_status: components["schemas"]["ReviewStatus"];
+            /** Reviewed At */
+            reviewed_at: string | null;
+            /** Sensitive */
+            sensitive: boolean;
+            status: components["schemas"]["FieldStatus"];
+            /** Validation Errors */
+            validation_errors: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Value
+             * @description null unless extracted, needs_review or partially_extracted.
+             */
+            value: unknown;
+        };
+        /**
+         * FieldStatus
+         * @enum {string}
+         */
+        FieldStatus: "extracted" | "partially_extracted" | "missing" | "ambiguous" | "needs_review" | "invalid";
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -683,6 +894,15 @@ export interface components {
             id: string;
             latest_run_status: components["schemas"]["RunStatus"] | null;
         };
+        /** ReviewRequest */
+        ReviewRequest: {
+            review_status: components["schemas"]["ReviewStatus"];
+        };
+        /**
+         * ReviewStatus
+         * @enum {string}
+         */
+        ReviewStatus: "unreviewed" | "accepted" | "rejected";
         /** RunOut */
         RunOut: {
             /** Attempts */
@@ -849,6 +1069,11 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /**
+         * ValidationStatus
+         * @enum {string}
+         */
+        ValidationStatus: "valid" | "partial" | "failed";
         /** VersionOut */
         VersionOut: {
             /** Client Mime */
@@ -1173,6 +1398,77 @@ export interface operations {
             };
         };
     };
+    get_extraction_api_extractions__extraction_id__get: {
+        parameters: {
+            query?: {
+                reveal?: boolean;
+            };
+            header?: never;
+            path: {
+                extraction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExtractionDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_field_api_extractions__extraction_id__fields__field_id__patch: {
+        parameters: {
+            query?: {
+                reveal?: boolean;
+            };
+            header?: never;
+            path: {
+                extraction_id: string;
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_health_get: {
         parameters: {
             query?: never;
@@ -1276,6 +1572,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EntityOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_extractions_api_runs__run_id__extractions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExtractionRunOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_extraction_api_runs__run_id__extractions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtractionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExtractionRunOut"];
                 };
             };
             /** @description Validation Error */

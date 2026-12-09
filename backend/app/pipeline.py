@@ -12,13 +12,20 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from app.config import Limits
 from app.domain import LanguageInference, LanguageShare, ParsedDocument, ParsedEntity, warning
 
 Report = Callable[..., None]
 """``report(stage=..., ocr_pages=...)`` sends progress to the parent."""
+
+
+class ChildSpec(Protocol):
+    """What the child needs of any job spec: a processing ``JobSpec`` or an extraction one."""
+
+    @property
+    def limits(self) -> Limits: ...
 
 
 @dataclass(frozen=True)

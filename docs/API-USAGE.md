@@ -210,6 +210,46 @@ curl -s -H "Content-Type: application/json" -d @bad-schema.json \
   http://127.0.0.1:8000/api/extraction-schemas
 ```
 
+## Extraction (M4)
+
+Run a schema over a finished processing run. The run must be `completed` or `partially_completed`; otherwise the answer is `409 run_not_ready`. `extract.json` names the `invoice` schema: `{"schema_id": "6f0c2f7e-4b7a-4c1e-9d3a-000000000001"}`. `provider` defaults to `rule_based`, the only provider in this release.
+
+<!-- example: expect=202 save=EXTRACTION_ID:id -->
+```sh
+curl -s -H "Content-Type: application/json" -d @extract.json \
+  http://127.0.0.1:8000/api/runs/$RUN_ID/extractions
+```
+
+The extraction runs in the background: poll it until `status` is `completed` or `failed`. Each field has a `status`:
+- `extracted`: the value is valid and backed by `evidence`, which gives the block, page, character span and the exact text.
+- `needs_review`: the value comes from an OCR block with confidence under 0.60, or its evidence could not be checked. Check it before you use it.
+- `partially_extracted`: an object or table row with required parts missing.
+- `ambiguous`: different values were found; they are listed in `candidates`.
+- `invalid`: the text found is not a valid value of the field's type or pattern, so the value is `null`; see `validation_errors`.
+- `missing`: nothing was found.
+
+`validated_output` holds the `extracted` values, and is set only when every required field is `extracted` (`validation_status: valid`). `confidence` is `null`: the rule-based provider has no calibrated probability. Fields that the schema marks `sensitive` are masked unless you add `?reveal=true`.
+
+<!-- example: expect=200 wait=EXTRACTION_ID save=FIELD_ID:fields.0.id -->
+```sh
+curl -s http://127.0.0.1:8000/api/extractions/$EXTRACTION_ID
+```
+
+Review a field by accepting or rejecting it (`review.json`: `{"review_status": "rejected"}`). Values cannot be edited. A field without evidence cannot be accepted (`409 conflict`), only rejected.
+
+<!-- example: expect=200 -->
+```sh
+curl -s -X PATCH -H "Content-Type: application/json" -d @review.json \
+  http://127.0.0.1:8000/api/extractions/$EXTRACTION_ID/fields/$FIELD_ID
+```
+
+All extraction runs of a processing run:
+
+<!-- example: expect=200 -->
+```sh
+curl -s http://127.0.0.1:8000/api/runs/$RUN_ID/extractions
+```
+
 ## Error responses
 
 A file whose content is not an accepted type, whatever its name:

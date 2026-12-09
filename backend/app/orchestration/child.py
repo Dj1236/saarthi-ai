@@ -15,7 +15,7 @@ import time
 from multiprocessing.connection import Connection
 from typing import Any
 
-from app.pipeline import JobSpec, PipelineError
+from app.pipeline import ChildSpec, PipelineError
 
 PARENT_CHECK_SECONDS = 1.0
 
@@ -43,7 +43,7 @@ def _resolve(path: str) -> Any:
     return getattr(importlib.import_module(module), name)
 
 
-def child_main(conn: Connection, pipeline: str, spec: JobSpec, parent_pid: int) -> None:
+def child_main(conn: Connection, pipeline: str, spec: ChildSpec, parent_pid: int) -> None:
     # Own process group: the parent kills the whole group, so a Tesseract subprocess
     # never outlives a timed-out, cancelled or crashed job.
     os.setpgid(0, 0)

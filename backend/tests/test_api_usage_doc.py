@@ -47,6 +47,8 @@ JSON_BODIES: dict[str, Any] = {  # the JSON files the doc sends with -d @<name>
         "document_type": "receipt",
         "fields": [{"name": "mode", "type": "enum", "labels": ["Mode"]}],
     },
+    "extract.json": {"schema_id": "6f0c2f7e-4b7a-4c1e-9d3a-000000000001"},
+    "review.json": {"review_status": "rejected"},
 }  # fmt: skip
 
 
@@ -73,7 +75,8 @@ def to_request(command: str, env: dict[str, str]) -> dict[str, Any]:
             req["headers"][name] = value
         elif arg == "-d":
             req["json"] = JSON_BODIES[next(it).lstrip("@")]
-            req["method"] = "POST"
+            if req["method"] == "GET":  # curl: -d means POST unless -X says otherwise
+                req["method"] = "POST"
         elif arg == "-o":
             next(it)
         elif arg == "-F":
@@ -108,7 +111,7 @@ def app_client(migrated: Settings) -> Iterator[TestClient]:
 
 def test_every_api_usage_example_runs(app_client: TestClient) -> None:
     cases = examples()
-    assert len(cases) == 27, "examples were added or lost: update this count"
+    assert len(cases) == 31, "examples were added or lost: update this count"
     env: dict[str, str] = {}
     for opts, command in cases:
         req = to_request(command, env)
