@@ -1,4 +1,4 @@
-# API usage (M2, M3)
+# API usage (M2, M3, M4)
 
 Examples for the local API at `http://127.0.0.1:8000/api`. Start it with `uv run python -m app` in `backend/`. Interactive docs are at `/api/docs`.
 
@@ -144,6 +144,51 @@ curl -s http://127.0.0.1:8000/api/runs/$IMG_RUN_ID
 <!-- example: expect=200 -->
 ```sh
 curl -s -o page-1.png http://127.0.0.1:8000/api/runs/$IMG_RUN_ID/pages/1/image
+```
+
+## Extraction schemas (M4)
+
+A schema says which fields to extract. It is JSON, validated before it is stored, and never changed afterwards: publish a new `version` instead (SPEC FR-EXT-1). Three schemas are installed with the database: `invoice`, `letter` and `form`, each version 1.
+
+<!-- example: expect=200 save=SCHEMA_ID:0.id -->
+```sh
+curl -s http://127.0.0.1:8000/api/extraction-schemas
+```
+
+<!-- example: expect=200 -->
+```sh
+curl -s http://127.0.0.1:8000/api/extraction-schemas/$SCHEMA_ID
+```
+
+Field types are `string`, `number`, `integer`, `date`, `boolean`, `enum`, `object` and `array`. A value field needs at least one label: the anchor phrases, in any script, that the rule-based provider looks for. Rules:
+- `enum` fields need `values`.
+- `array` fields need `items`, and an array of objects also needs `fields`.
+- `pattern` is allowed only on string fields. It is at most 200 characters, and it is a regular expression without look-around or back-references.
+- `sensitive: true` marks a field whose value is masked by default.
+- Limits: 100 fields in total, 3 levels of nesting, and 64 KiB per definition.
+
+`receipt-schema.json`:
+
+```json
+{"name": "receipt", "version": 1, "document_type": "receipt",
+ "fields": [
+   {"name": "receipt_number", "type": "string", "required": true, "labels": ["Receipt No", "रसीद संख्या"]},
+   {"name": "paid_on", "type": "date", "required": true, "labels": ["Date", "તારીખ"]},
+   {"name": "amount", "type": "number", "required": true, "labels": ["Amount"]}]}
+```
+
+<!-- example: expect=201 -->
+```sh
+curl -s -H "Content-Type: application/json" -d @receipt-schema.json \
+  http://127.0.0.1:8000/api/extraction-schemas
+```
+
+Sending the same `name` and `version` again returns `409 conflict`. An invalid definition returns `422 invalid_schema`, with one `{loc, msg, type}` entry per problem. For example, `bad-schema.json` has an `enum` field without `values`:
+
+<!-- example: expect=422 code=invalid_schema -->
+```sh
+curl -s -H "Content-Type: application/json" -d @bad-schema.json \
+  http://127.0.0.1:8000/api/extraction-schemas
 ```
 
 ## Error responses

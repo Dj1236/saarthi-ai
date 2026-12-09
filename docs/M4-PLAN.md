@@ -225,7 +225,7 @@ There are no new tables. §2 lists the existing ones. The one migration (§11) a
   - A CHECK requires both columns to be null or both present.
   - The share CHECKs reuse M3's `LANGUAGE_CHECKS` pattern.
 - An index on `processing_runs(inferred_language)`, for the filter.
-- A data step that inserts the 3 seed schemas.
+- A separate data migration, in PR 4.1, that inserts the 3 seed schemas. This makes PR 4.1 usable on its own.
 
 `entities` and `extraction_*` keep their M1 shape. PR 4.3 adds two CHECKs to `extracted_fields`:
 - `review_status != 'unreviewed'` exactly when `reviewed_at` is set.
@@ -385,7 +385,8 @@ Rule `saarthi-lang-agg/1`, applied per page and per document over non-skipped bl
 **Error codes** (already in SPEC §7): `invalid_schema`, `run_not_ready`, `provider_unavailable` and `provider_output_invalid`. M4 adds `extraction_failed` for an unexpected exception in the extraction child; it is not retried.
 
 **Migrations:**
-- **PR 4.2:** inferred-language columns and CHECKs, plus the seed schemas.
+- **PR 4.1:** the seed schemas (data only).
+- **PR 4.2:** inferred-language columns and CHECKs.
 - **PR 4.3:** the `extracted_fields` CHECKs.
 
 Each migration is a batch rebuild with a literal copy of its CHECKs, like M3. Each ships with tests for up, down and up again over M3 data, CHECK-rejection tests, and `test_models_match_migrations`.
@@ -507,7 +508,7 @@ The e2e documents are native PDF, DOCX and TXT, so the CI e2e job needs no Tesse
 - *Tests:* validator, compiler, endpoints (201, 409, 422), immutability.
 
 **4.2 Pipeline additions: entities and inferred language** (needs 4.1 for migration order)
-- *Files:* `app/entities/`, `pipeline.analyse`, `services/runs.persist_result`, `language/aggregate.py`, `models.py`, the migration with seed rows, `GET /runs/{rid}/entities`, the `inferred_language` filter, `RunOut` and `PageOut`, LIMITS, SECURITY T13.
+- *Files:* `app/entities/`, `pipeline.analyse`, `services/runs.persist_result`, `language/aggregate.py`, `models.py`, the migration, `GET /runs/{rid}/entities`, the `inferred_language` filter, `RunOut` and `PageOut`, LIMITS, SECURITY T13.
 - *AC:* AC-4.4, AC-4.8, AC-4.11 (part), AC-4.14 (part).
 - *Tests:* unit and integration, migration, log capture, pathological regex input.
 - *Manual:* rerun the M3 end-to-end set and record before and after.
