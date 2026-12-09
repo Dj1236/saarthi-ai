@@ -379,3 +379,28 @@ def test_fifty_page_scan_completes_within_base_timeout(migrated: Settings) -> No
     assert {"normalize_ms", "language_model_load_ms", "detect_ms"} <= set(timings)
     assert timings["child_ms"] < base * 1000
     print("50-page scan stage_timings_ms:", json.dumps(timings))  # recorded in the CI log
+
+
+# --- pathological Unicode (SECURITY; M3-PLAN PR 3.6) -------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "language", "script"),
+    [
+        pytest.param((HINDI * 4000)[: 1024 * 1024 // 3], "hi", "Deva", id="1MiB-single-line-hi"),
+        pytest.param(("abcdefghij " * 100000)[: 1024 * 1024], "und", "Latn", id="1MiB-latin"),
+        pytest.param("क" + "़ु" * 100000, "und", "Deva", id="combining-200k"),
+        pytest.param("\u202ea\u202cb" * 60000, "und", "Latn", id="bidi-flood"),
+    ],
+)
+def test_pathological_unicode_stays_fast_and_bounded(text: str, language: str, script: str) -> None:
+    """Measured at 0.05-0.45 s on macOS; the budget is far below the 120 s job timeout."""
+    import time
+
+    start = time.perf_counter()
+    doc, _ = _analyse(_doc([_block(text)]))
+    assert time.perf_counter() - start < 5
+    block = doc.pages[0].blocks[0]
+    assert (block.language, block.script) == (language, script)
+    assert block.original_text == text
+    _check_analysis(doc)

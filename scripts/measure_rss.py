@@ -166,6 +166,12 @@ def _git_sha() -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="fail on any failed run, a job bound at or above the 2 GiB RLIMIT_AS, a 50-page"
+        " peak at or above NFR-3's 1.5 GB, or a 50-page run at or above the 120 s base timeout",
+    )
     args = parser.parse_args()
     settings = Settings()
     limits = Limits(ocr_threads_per_job=2)
@@ -228,6 +234,30 @@ def main() -> None:
     target = OUT / f"rss-{result['date']}-{result['commit']}.json"
     target.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {target.relative_to(ROOT)}")
+    if args.check:
+        problems = check(rows, limits)
+        for p in problems:
+            print(f"GATE FAILED: {p}")
+        if problems:
+            sys.exit(1)
+        print("gate passed")
+
+
+def check(rows: list[dict[str, Any]], limits: Limits) -> list[str]:
+    problems = []
+    for r in rows:
+        if r["outcome"] != "result":
+            problems.append(f"{r['input']} run {r['run']}: {r['outcome']} {r.get('data')}")
+            continue
+        bound = r["child_peak_bytes"] + (r.get("tesseract_peak_bytes") or 0)
+        if bound >= limits.child_memory_limit_bytes:
+            problems.append(f"{r['input']}: job bound {bound} B >= RLIMIT_AS")
+        if "50-pages" in r["input"]:
+            if bound >= 1.5e9:
+                problems.append(f"{r['input']}: peak {bound} B >= 1.5 GB (NFR-3)")
+            if r["seconds"] >= limits.job_timeout_base_seconds:
+                problems.append(f"{r['input']}: {r['seconds']} s >= base timeout")
+    return problems
 
 
 if __name__ == "__main__":
