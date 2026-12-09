@@ -265,6 +265,7 @@ def list_documents(
     limit: int,
     cursor: str | None,
     language: str | None = None,
+    inferred_language: str | None = None,
 ) -> DocumentPage:
     latest_version = (
         select(func.max(DocumentVersion.version_number))
@@ -306,6 +307,8 @@ def list_documents(
         stmt = stmt.where(latest_status == status)
     if language:  # FR-LANG-5: the latest run's document-level primary language
         stmt = stmt.where(of_latest_run(ProcessingRun.primary_language) == language)
+    if inferred_language:  # M4-PLAN §8: a separate filter; language= keeps its M3 meaning
+        stmt = stmt.where(of_latest_run(ProcessingRun.inferred_language) == inferred_language)
     if cursor:
         ts, doc_id = _decode_cursor(cursor)
         stmt = stmt.where(

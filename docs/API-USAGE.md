@@ -60,6 +60,13 @@ Filter by the primary language of each document's latest run (`en`, `hi`, `gu`, 
 curl -s "http://127.0.0.1:8000/api/documents?language=hi"
 ```
 
+`language=` matches the latest run's `primary_language`, which uses the M3 rule. `inferred_language=` matches a separate page- and document-level inference (rule `saarthi-lang-agg/1`, M4-PLAN §8). Under that rule, short lines in a supported script count neither for nor against a language, so a form made mostly of short lines can still get a label. It is not a detector output, and it is `und` when the evidence is thin or the scripts conflict. Runs from before M4 have `null` and never match.
+
+<!-- example: expect=200 -->
+```sh
+curl -s "http://127.0.0.1:8000/api/documents?inferred_language=hi"
+```
+
 <!-- example: expect=200 -->
 ```sh
 curl -s http://127.0.0.1:8000/api/documents/$DOC_ID
@@ -125,6 +132,18 @@ Cancel a run. A run that has already finished returns `409 conflict`.
 <!-- example: expect=202|409 -->
 ```sh
 curl -s -X POST http://127.0.0.1:8000/api/runs/$RUN3_ID/cancel
+```
+
+## Entities (M4)
+
+Deterministic extractors find email, phone, date, money, URL, PAN, GSTIN, IFSC, Aadhaar-like numbers, labelled document numbers and organisation names. Spans point into the block's `normalized_text`.
+- **Masking.** Sensitive values (Aadhaar-like, PAN, phone) are masked unless `reveal=true` is passed. The database stores only the masked form.
+- **Checksums.** `checksum_valid` is a format check only: GSTIN mod-36 and Aadhaar-like Verhoeff. It does not verify identity or authenticity.
+- **Not computed.** `entity_count` on a run is `null` when the run predates the entity stage.
+
+<!-- example: expect=200 -->
+```sh
+curl -s "http://127.0.0.1:8000/api/runs/$RUN_ID/entities?type=money"
 ```
 
 ## Images and page previews

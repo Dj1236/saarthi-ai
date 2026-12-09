@@ -61,7 +61,7 @@ def _analyse(doc: ParsedDocument) -> tuple[ParsedDocument, list[str]]:
 
 def test_analyse_normalises_detects_and_reports_stages() -> None:
     doc, stages = _analyse(_doc([_block(f"  {HINDI}\u00ad  "), _block(ENGLISH)]))
-    assert stages == ["normalizing", "detecting_language"]
+    assert stages == ["normalizing", "detecting_language", "extracting_entities"]
     hi, en = doc.pages[0].blocks
     assert hi.original_text == f"  {HINDI}\u00ad  "  # never changed
     assert hi.normalized_text == HINDI
@@ -69,7 +69,12 @@ def test_analyse_normalises_detects_and_reports_stages() -> None:
     assert (en.language, en.script) == ("en", "Latn")
     assert doc.pages[0].primary_language == doc.primary_language
     assert doc.analysed
-    assert set(doc.timings_ms) == {"normalize_ms", "language_model_load_ms", "detect_ms"}
+    assert set(doc.timings_ms) == {
+        "normalize_ms",
+        "language_model_load_ms",
+        "detect_ms",
+        "entities_ms",
+    }
     assert doc.warnings == [
         {"code": "normalization_removed_characters", "character_class": "soft_hyphen", "count": 1}
     ]

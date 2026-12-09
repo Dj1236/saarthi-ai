@@ -130,6 +130,24 @@ class DocumentVersion(Base):
     )
 
 
+# M4-PLAN §8: the inferred page/document language (rule saarthi-lang-agg/1). NULL on rows
+# from before M4. The migration holds a literal copy of this SQL.
+INFERENCE_CHECKS: dict[str, str] = {
+    "inf_both_or_neither": "(inferred_language IS NULL) = (language_inference IS NULL)",
+    "inf_label": (
+        "inferred_language IS NULL OR inferred_language IN ('en', 'hi', 'gu', 'mr', 'ne', 'und')"
+    ),
+    "inf_matches": (
+        "language_inference IS NULL OR (json_valid(language_inference)"
+        " AND json_extract(language_inference, '$.language') = inferred_language)"
+    ),
+    "inf_reason": (
+        "language_inference IS NULL OR (inferred_language = 'und')"
+        " = (json_type(language_inference, '$.reason') = 'text')"
+    ),
+}
+
+
 class ProcessingRun(Base):
     __tablename__ = "processing_runs"
 
@@ -148,6 +166,8 @@ class ProcessingRun(Base):
     primary_language: Mapped[str | None] = mapped_column(String(8))
     languages: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONValue)
     content_hash: Mapped[str | None] = mapped_column(String(64), index=True)
+    inferred_language: Mapped[str | None] = mapped_column(String(8), index=True)
+    language_inference: Mapped[dict[str, Any] | None] = mapped_column(JSONValue)
     error_code: Mapped[str | None] = mapped_column(String(64))
     error_message: Mapped[str | None] = mapped_column(Text)
     warnings: Mapped[list[dict[str, Any]]] = mapped_column(JSONValue, default=list)
@@ -160,6 +180,7 @@ class ProcessingRun(Base):
         UniqueConstraint("document_version_id", "run_number"),
         CheckConstraint("run_number >= 1", name="run_number_positive"),
         CheckConstraint("attempts >= 0 AND attempts <= max_attempts", name="attempts_bounded"),
+        *(CheckConstraint(sql, name=name) for name, sql in INFERENCE_CHECKS.items()),
     )
 
 
@@ -177,11 +198,14 @@ class Page(Base):
     native_text_quality: Mapped[float | None] = mapped_column(Float)
     primary_language: Mapped[str | None] = mapped_column(String(8))
     languages: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONValue)
+    inferred_language: Mapped[str | None] = mapped_column(String(8))
+    language_inference: Mapped[dict[str, Any] | None] = mapped_column(JSONValue)
     warnings: Mapped[list[dict[str, Any]]] = mapped_column(JSONValue, default=list)
 
     __table_args__ = (
         UniqueConstraint("run_id", "page_number"),
         CheckConstraint("page_number >= 1", name="page_number_positive"),
+        *(CheckConstraint(sql, name=name) for name, sql in INFERENCE_CHECKS.items()),
     )
 
 

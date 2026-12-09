@@ -54,7 +54,15 @@ def list_documents(
         str | None,
         Query(
             pattern="^(en|hi|gu|mr|ne|und)$",
-            description="Primary language of the document's latest run.",
+            description="Primary language of the document's latest run (M3 rule).",
+        ),
+    ] = None,
+    inferred_language: Annotated[
+        str | None,
+        Query(
+            pattern="^(en|hi|gu|mr|ne|und)$",
+            description="Inferred language of the document's latest run (rule"
+            " saarthi-lang-agg/1, docs/M4-PLAN.md §8). Runs from before M4 never match.",
         ),
     ] = None,
 ) -> svc.DocumentPage:
@@ -66,6 +74,7 @@ def list_documents(
         limit=limit,
         cursor=cursor,
         language=language,
+        inferred_language=inferred_language,
     )
 
 

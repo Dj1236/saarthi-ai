@@ -43,9 +43,15 @@ _MESSAGES = {
     "ocr_failed": "OCR failed and no text could be extracted.",
     "normalization_failed": "Text normalisation failed.",
     "language_detection_failed": "Language detection failed.",
+    "entity_extraction_failed": "Entity extraction failed.",
 }
 # Stages the child reports; the run only ever moves forward through them.
-_CHILD_STAGES = (RunStatus.OCR_PROCESSING, RunStatus.NORMALIZING, RunStatus.DETECTING_LANGUAGE)
+_CHILD_STAGES = (
+    RunStatus.OCR_PROCESSING,
+    RunStatus.NORMALIZING,
+    RunStatus.DETECTING_LANGUAGE,
+    RunStatus.EXTRACTING_ENTITIES,
+)
 
 Persist = Callable[[Session, ProcessingRun, dict[str, Any]], tuple[RunStatus, str | None]]
 
