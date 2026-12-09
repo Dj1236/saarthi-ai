@@ -1,0 +1,19 @@
+# M3 functional gate, fresh clone of branch m3/3.6-hardening at cd83f7f (setup.sh exit 0), macOS arm64, 2026-12-09.
+# The gate script was run with one fix applied after cd83f7f: 'import httpx2 as httpx' (the backend's HTTP client); committed in the next commit.
+PASS health
+PASS txt run completed
+PASS provenance
+PASS M3 stages recorded: {'child_ms': 528.2, 'normalize_ms': 0.1, 'language_model_load_ms': 430.8, 'detect_ms': 1.0}
+PASS AC-3.2 block languages: [('en', 'Latn', False, False), ('hi', 'Deva', False, False), ('gu', 'Gujr', False, False), ('mr', 'Deva', False, False), ('ne', 'Deva', False, False), ('en', 'Latn', False, True), ('und', 'Latn', True, False), ('und', 'Beng', True, False)]
+PASS gu confidence is null (by script)
+PASS AC-3.1 original byte-equal
+PASS AC-3.1 ZWJ/ZWNJ kept
+PASS AC-3.1 nukta canonical
+PASS AC-3.3 U+0000 page routed to OCR: done
+PASS routed page language: hi
+PASS reprocess creates run #2
+PASS reproducible content_hash
+PASS run #1 unchanged
+PASS language filter: ['d93fbba3-7506-4f36-94fa-879b247e09f0']
+PASS 1 MiB single-line block: 0.5 s
+M3 functional gate: PASSED

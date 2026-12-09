@@ -3,7 +3,8 @@
 **Status (2026-12-08):**
 - **M1 (engineering foundation): complete.** The project owner accepted it at its milestone handover, before M2 started. The repository has no separate committed M1 approval record.
 - **M2 (ingestion and parsing): complete.** It passed the M2 acceptance gate recorded in [docs/acceptance/M2-ACCEPTANCE.md](../acceptance/M2-ACCEPTANCE.md). That gate covers M2 only.
-- **M3 and M4: not started.** M3 is multilingual normalisation and language detection. M4 is structured extraction, entities and the product UI.
+- **M3 (multilingual normalisation and language detection): complete**, PRs #19 and #22–#27. The evidence is in [M3-ACCEPTANCE.md](../acceptance/M3-ACCEPTANCE.md). Language results are from a SYNTHETIC set that has not been reviewed, and `language_confidence` is an uncalibrated detector score.
+- **M4: not started.** M4 is structured extraction, entities and the product UI.
 - **The RAG / Q&A half: not started.**
 
 **How it was built:** with AI coding assistance (Claude Code), under the author's specification, direction and review. The author defined the requirements and specification and set the constraints (₹0 budget, local only, no AGPL). The AI assistant proposed the M2 plan and its architecture decisions (D1–D6); the author approved them. The author then authorised the assistant to merge M2 PRs on its own, under explicit conditions: all CI checks green, M2 scope only, no direct commits to `main`. GitHub records no formal PR reviews. PRs #7–#13 carry "Review log" comments posted under the author's GitHub account; the AI assistant wrote and posted them as part of its merge workflow. They are ordinary comments, not GitHub reviews, and do not record a human code review. The author reviewed the acceptance evidence and the outcomes. The AI assistant wrote most of the code, tests and documents. Every number in these portfolio documents comes from a committed file or a CI run named next to it.
@@ -120,7 +121,7 @@ These are single-font, clean, synthetic documents with simulated degradation, an
 
 - When native PDF text is garbled, it is stored next to the OCR text. Choosing between them automatically is not implemented.
 - In native PDF text, lines that mix Indic script with Latin digits come back as two lines.
-- No language or script detection and no text normalisation yet (M3). Block `language` and `script` are `null`, and `normalized_text` is a copy of `original_text`.
+- Language detection covers en, hi, gu, mr and ne only. Other languages are `und`, but Bhojpuri and Maithili are labelled `hi` and `ne`. Blocks under 20 letters are `und`, so form-like pages can have an `und` page language (M3-ACCEPTANCE §6).
 - The child memory cap (`RLIMIT_AS`) is enforced on Linux only.
 - Memory and OCR figures come from one Apple M5 machine and synthetic inputs. Only the job child and Tesseract were measured; the API process's memory was not.
 - No product UI for upload or inspection yet (M4). M2 is used through the REST API.
@@ -128,7 +129,7 @@ These are single-font, clean, synthetic documents with simulated degradation, an
 
 ## Deliberately not implemented
 
-- **M3/M4:** normalisation, language detection, entities, schema-driven extraction, the optional local LLM (Ollama, off by default), the inspection UI.
+- **M4:** entities, schema-driven extraction, the optional local LLM (Ollama, off by default), the inspection UI.
 - **Second half:** RAG, embeddings or vector databases, semantic or hybrid search, Q&A, citation verification, agents.
 - **Hosting and accounts:** cloud deployment, public hosting, authentication, multi-tenant use.
 - **Paid services:** no paid service is used, and no document is ever sent to an external API.
