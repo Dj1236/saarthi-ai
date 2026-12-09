@@ -1,6 +1,6 @@
 # Milestone 4 Plan: Structured Extraction and Initial Product UI
 
-Status: **DRAFT, awaiting owner approval.** No M4 application code exists. Decisions Q-1 to Q-5 (§15) need an answer before PR 4.1 starts.
+Status: **APPROVED 2026-12-09, with conditions.** Decisions Q-1 to Q-5 and the owner's safeguards are recorded in §15. No M4 application code exists yet. Implementation starts after PR 4.0 is merged.
 
 M4 is the last milestone of the first half (SPEC §3.1). It does not add a milestone after itself, and it builds none of SPEC §3.2: no RAG, embeddings, vector store, hybrid retrieval, Q&A, chat, answer-citation verification, auth, cloud or SaaS.
 
@@ -64,7 +64,7 @@ M4 is the last milestone of the first half (SPEC §3.1). It does not add a miles
 So M4 needs **one** small migration (§11), not a schema build-out.
 
 **Repository gaps found:**
-- SPEC §9 cites "the 20-point list from the brief" as the first-half Definition of Done, but that list is not in the repository (Q-5).
+- SPEC §9 cites "the 20-point list from the brief" as the first-half Definition of Done, but that list is not in the repository. Q-5 replaces it with the mapping in §18.
 - IMPLEMENTATION-PLAN.md and EVALUATION-PLAN.md are still headed "DRAFT". This plan supersedes their M4 sections once approved, the same way M2-PLAN and M3-PLAN did.
 
 ---
@@ -119,7 +119,9 @@ So M4 needs **one** small migration (§11), not a schema build-out.
 - **No entities** and **not computed** stay distinct. A run with no `entity_extractor` component reports `entities: null` in the API, and older runs get entities only by reprocessing. Entities are not backfilled.
 - **Masking:**
   - Sensitive types are Aadhaar-like, PAN and phone.
-  - Masking happens in the API serialiser unless `reveal=true`. The DB holds the real value, because it is local and the operator's own data.
+  - For sensitive entities, `entities.text` and `entities.normalized_value` store **only the masked form**, so the DB keeps no second raw copy. The raw value already exists once, in the block's text, which M2 stores as the document's content.
+  - `reveal=true` re-derives the raw value from `block.normalized_text[char_start:char_end]`. Without `reveal`, the API returns only the masked form.
+  - Format and checksum checks (PAN format, GSTIN mod-36, Aadhaar-like Verhoeff, IFSC format) are described **only** as format and checksum validity, never as identity or authenticity verification. The API field is `checksum_valid`; it does not say `verified`, and neither does the UI or any document.
   - The logging filter and a log-capture test cover entity values (T13).
 
 ### 5.2 Schemas (FR-EXT-1, FR-EXT-2)
@@ -156,7 +158,7 @@ Labels are in English, Hindi and Gujarati. The seeds are loaded by a data migrat
 | `candidates.py` | Label anchors and table column labels → `RawCandidate{path, raw_text, block_id, start, end}` |
 | `providers.py` | `ExtractionProvider` protocol, `RuleBasedProvider` and (PR 4.4) `OllamaProvider` |
 | `coerce.py` | Typed parse: the 4 date forms and month names (EN, HI, GU); numbers with lakh and crore grouping; Indic digits converted for parsing only |
-| `ground.py` | `Grounder.locate(quote, block) -> span or None`, which compares in `compare_form` with an offset map back to `normalized_text` |
+| `ground.py` | `Grounder.locate(quote, block) -> span or None`, which compares in `compare_form` with an offset map back to `normalized_text`. It returns only spans that really exist and never makes up a quote, offset, page or box |
 | `status.py` | The FR-EXT-6 decision table |
 | `run.py` | The child entry point |
 
@@ -183,6 +185,15 @@ Labels are in English, Hindi and Gujarati. The seeds are loaded by a data migrat
   - The rule-based provider stores `confidence=null` (ARCHITECTURE §7).
   - LLM self-reported confidence is never stored.
 - **Review:** `PATCH /extractions/{eid}/fields/{fid}` accepts `{review_status}` only and sets `reviewed_at`. Values cannot be edited.
+  - `accepted` is refused with 409 `conflict` when the field has no evidence. An unverifiable value can be rejected, but never accepted.
+- **Sensitive fields:** a field may be marked `sensitive: true` in the schema; the form seed's phone and ID number are. The API masks its `value`, `raw_text` and `evidence_text`, and the matching keys in `validated_output` and `raw_output`, unless `reveal=true`.
+  - The DB keeps the value, because the validated output is the product of the run. It is never logged, put in an error, or written to an evaluation report.
+- **Reliability tests:**
+  - Extraction-run timeout with one retry.
+  - Worker restart: `recover()` requeues a running extraction run once, then fails it.
+  - Extraction on a `partially_completed` run.
+  - Processing-run cancellation during the new `extracting_entities` stage.
+- **Extraction-run cancellation is not added.** SPEC defines no `cancelled` state for extraction runs. These runs are short and bounded by the child timeout. Adding cancellation would need a new state, a new column and a new endpoint, so it stays out of scope (§15).
 
 ### 5.4 Ollama provider (FR-EXT-4; optional, off by default; Q-2)
 - `SAARTHI_LLM_PROVIDER=off` is the default, with `SAARTHI_OLLAMA_URL` and `SAARTHI_OLLAMA_MODEL`.
@@ -191,10 +202,18 @@ Labels are in English, Hindi and Gujarati. The seeds are loaded by a data migrat
 - The prompt has a fixed system policy, the schema, and the document text inside `<document>` delimiters. Output is constrained with the JSON-schema `format`.
 - Every returned value goes through the same coercion, validation and grounding as rule-based values. An ungrounded value becomes `needs_review` with `evidence=null` (FR-EXT-5, T11).
 - `/health` adds `llm: {enabled, reachable, model}` and reports the truth.
+- **Opt-in at two levels.** The server setting must enable the provider, and each request must name `provider: "ollama"`. The rule-based provider is always the default.
+- **No external fallback.** If Ollama is unavailable, the run fails with `provider_unavailable`. It never falls back to another provider, and never quietly falls back to rule-based output under the LLM label.
+- **Failure handling:** each failure has a deterministic code, and none is retried except a timeout.
+  - Connection refused or model missing: `provider_unavailable`.
+  - Timeout: `processing_timeout`, retried once.
+  - Non-JSON or schema-violating output: `provider_output_invalid`.
+  - A model error response: `provider_unavailable`.
+- **Labelling.** Model values are labelled *model suggestion* in the API (`method` = `llm:ollama/<model>`) and in the UI, with a separate badge. They are never mixed into a rule-based run: each extraction run has exactly one provider.
 - **Testing:**
   - CI uses a fake transport only.
   - One opt-in local test is marked `ollama` and is skipped unless `SAARTHI_TEST_OLLAMA=1`.
-  - One recorded local evaluation run is labelled as optional and model-assisted.
+  - **Acceptance gate:** one genuine local run with `qwen3:4b-instruct-2507-q4_K_M` over the evaluation set, recorded with the model digest. It is required for M4 acceptance (AC-4.13).
 
 ---
 
@@ -295,7 +314,12 @@ Rule `saarthi-lang-agg/1`, applied per page and per document over non-skipped bl
 - invalid and missing counts
 - failures and per-stage latency (median and p95)
 
+**Reported separately, never blended:** precision, recall and exact match; abstention; invalid values; needs-review counts. Each is reported per language (EN, HI, GU, mixed) and per case group: form-like pages, tables, missing fields, ambiguous values, unsupported content.
+
 **Rules:**
+- Synthetic results and any future human-reviewed results go in separate files and separate tables. No human-reviewed results exist.
+- Sensitive values are masked in results files and summaries.
+- No production-accuracy claim is made.
 - Below 100 items a result is labelled **preliminary**.
 - Results are labelled synthetic, with no claim of real-world accuracy.
 - Rule-based and Ollama results are separate tables, and the Ollama table is marked optional and run locally.
@@ -325,6 +349,16 @@ Rule `saarthi-lang-agg/1`, applied per page and per document over non-skipped bl
 | Extraction | Schema picker, run, and field table: value, status, method, confidence (`—` when null), evidence snippet. Clicking a row scrolls to and highlights the source block. Ambiguous candidates are listed. Accept and reject (FR-UI-5) |
 | Schemas | List and create, with server 422 errors shown inline by `loc` (FR-UI-6) |
 | All | Text nodes only (lint ban exists, T10). Loading, empty, error and retry states through `QueryState`. Status shown with text as well as colour (FR-UI-7, NFR-10) |
+
+**Schema editor validation.** On the client, the editor only checks that the text is valid JSON. The server's validator is the only authority on the approved schema format (§5.2), and its 422 errors are shown inline at each `loc`. Repeating those rules in the client would duplicate backend business logic.
+
+**Accessibility:**
+- All controls work with a keyboard, including the field table, where Enter on a row jumps to its evidence.
+- Every input has a visible label.
+- Focus moves to the highlighted evidence block and returns to the row afterwards.
+- Run and extraction status changes are announced through an `aria-live="polite"` region.
+- `lang` attributes are set on rendered text.
+- Passing axe is reported as "no automated violations found", never as WCAG compliance. A manual keyboard walkthrough is recorded for PR 4.6.
 
 **Fonts.** Noto Sans Devanagari and Gujarati are self-hosted from `data/fonts` (OFL, already in the inventory) and copied into the build. They are not loaded from a CDN.
 
@@ -365,7 +399,7 @@ Each migration is a batch rebuild with a literal copy of its CHECKs, like M3. Ea
 - **T12 (ReDoS):** pattern length ≤ 200, compiled at creation, and run in the timed child. A catastrophic pattern must end as a clean `processing_timeout`.
 - **T13 (PII):** masking, `reveal` and log capture over an entity fixture.
 - **T10 (XSS):** an e2e fixture that contains `<script>` and `<img onerror>` text, asserted to render as text.
-- **New T23 (LLM egress):** the Ollama URL must be a loopback address, and the LLM is off by default.
+- **New T23 (LLM egress):** the Ollama URL must be a loopback address, there is no external fallback, and the LLM is off by default.
 - **New T24 (schema bombs):** limits on field count, depth, definition size and label length.
 
 **Privacy:**
@@ -376,6 +410,8 @@ Each migration is a batch rebuild with a literal copy of its CHECKs, like M3. Ea
 - Entity and extraction work runs inside the existing 2 GiB child.
 - `measure_rss.py --check` stays a CI gate, and the 50-page acceptance stays ≤ 120 s.
 - NFR-3 (peak < 1.5 GB for 50 pages) is re-measured on x86_64 CI and on macOS.
+- **Extraction overhead** is measured separately: the time and peak memory of the entity stage, and of rule-based extraction runs. Inputs are the 50-page document, a table-heavy PDF with about 200 table rows, and a pathological text input. Results go into LIMITS.
+- No existing M1–M3 test, threshold or limit is weakened.
 - The Ollama server's memory is outside the job limit. It is the operator's optional process, and this is disclosed in LIMITS.
 
 ---
@@ -411,18 +447,41 @@ The e2e documents are native PDF, DOCX and TXT, so the CI e2e job needs no Tesse
 | AC-4.10 (new) | Resources: all `measure_rss` inputs complete under 2 GiB; 50 pages ≤ 120 s; NFR-3 peak < 1.5 GB | CI `measure_rss --check`, plus LIMITS |
 | AC-4.11 (new) | Migrations go up, down and up over M3 data | `test_migrations.py` |
 | AC-4.12 (new) | A fresh clone sets up and passes the functional script with no paid services | `m4_functional` log, plus the fresh-setup CI job |
-| DoD | Every first-half Definition of Done item maps to a test, a CI run or a disclosed limitation | `M4-ACCEPTANCE.md` §DoD (Q-5) |
+| AC-4.13 (new) | One genuine local Ollama run over the evaluation set: ungrounded values are `needs_review`, model values are labelled as suggestions, and an unavailable Ollama gives `provider_unavailable` | Recorded results file with the model digest, plus a log of the unavailable case |
+| AC-4.14 (new) | Sensitive identifiers are masked by default in the API, the UI, logs, errors and evaluation reports; checksum checks are never described as identity verification | Masking and log-capture tests, a grep test over the evaluation output, and a docs wording check |
+| DoD | Every requirement in the §18 replacement mapping has implementation and verification evidence | `M4-ACCEPTANCE.md` traceability table (Q-5) |
 
 ---
 
 ## 15. Risks, limitations and decisions
 
-**Decisions for the owner:**
-- **Q-1. Inferred language.** Approve rule `saarthi-lang-agg/1` (§8): separate `inferred_language` fields, the new `inferred_language=` filter, and M3 fields and filter unchanged. The alternative is to change M3 `distribution()` in place, which I do not recommend because it silently changes an approved rule.
-- **Q-2. Ollama provider.** Include it as specified: opt-in, the existing `qwen3:4b-instruct-2507-q4_K_M`, no download, fake transport in CI, one recorded local run. The alternative is to defer it and disclose that, but then AC-4.7 can only be tested with a fake provider.
-- **Q-3. Release name.** SPEC §3.2 places "V1 release" in the second half, but the M4 brief asks for a "final v1.0 freeze". The proposal is to tag the closing `main` as `v1.0.0-first-half` and amend SPEC §3.2 to say that the first-half product freeze is v1.0 and that the second half is unbuilt. The alternative is a plain `first-half-final` tag with no version claim.
-- **Q-4. Ground-truth review.** This is not a question: per P-7, the extraction truth stays NOT REVIEWED and the results stay preliminary unless you name a reviewer.
-- **Q-5. Definition of Done.** SPEC §9 cites a 20-point list that is not in the repository. Either paste it so it can be committed and mapped, or approve mapping DoD to AC-1.1 to AC-4.12 plus NFR-1 to NFR-10.
+**Decisions approved by the owner (2026-12-09):**
+- **Q-1. Inferred language: approved.**
+  - Separate page- and document-level `inferred_language` fields, using rule `saarthi-lang-agg/1` (§8).
+  - It reuses only M3's evidence and constants.
+  - M3 block labels, fields and behaviour stay unchanged, and so does the `language=` filter. A separate `inferred_language=` filter is added.
+  - It abstains on insufficient evidence or a script conflict.
+  - Form-like documents are in the tests and the evaluation.
+- **Q-2. Ollama: approved.**
+  - Disabled by default, with explicit opt-in.
+  - It uses the installed `qwen3:4b-instruct-2507-q4_K_M` only. No download and no paid service.
+  - Loopback only, with no external fallback.
+  - Unavailable server, model errors, malformed output and timeouts are handled (§5.4).
+  - CI uses a fake provider. Final acceptance needs one genuine local run (AC-4.13).
+  - Values are labelled as model suggestions and validated against the schema and the evidence rules.
+- **Q-3. Release name: tag `first-half-final`.** Nothing is called `v1.0.0`. The full V1 release stays in the second-half roadmap (SPEC §3.2, unchanged).
+- **Q-4. Ground truth:** NOT REVIEWED until an independent human reviews it. Results are synthetic and preliminary.
+- **Q-5. Definition of Done:** the missing 20-point list is replaced by the mapping in §18 (AC-1.1 to AC-4.14 and NFR-1 to NFR-10).
+
+**Owner safeguards adopted (2026-12-09):**
+- **Sensitive data:** masking and no extra raw copies (§5.1, §5.3); never described as identity verification (AC-4.14).
+- **Evidence:** no accept without evidence (§5.3); no fabricated quotes, offsets, pages or boxes (§5.3, §7).
+- **Resources:** extraction overhead measured; cancellation, retry, timeout, restart and partial-failure tests (§5.3, §12).
+- **Accessibility:** §10.
+- **Evaluation:** separated metrics (§9).
+
+**Open items (no decision needed now):**
+- Extraction runs cannot be cancelled. SPEC defines no such state, and adding it is scope expansion (§5.3). They stay bounded by the child timeout.
 
 **Risks:**
 - **Rule-based recall on HI and GU.** Label anchors work only when the labels match. Recall will be reported per language, not hidden.
@@ -440,7 +499,7 @@ The e2e documents are native PDF, DOCX and TXT, so the CI e2e job needs no Tesse
 
 ## 16. PR sequence
 
-**PR 4.0: this plan** (docs only, Q-1 to Q-5 recorded).
+**PR 4.0: this plan** (docs only, with Q-1 to Q-5 and the safeguards recorded).
 
 **4.1 Schemas** (needs 4.0)
 - *Files:* `app/extraction/schema.py`, `api/schemas.py`, `services/schemas.py`, the seed data, `schema.d.ts`, API-USAGE.
@@ -449,7 +508,7 @@ The e2e documents are native PDF, DOCX and TXT, so the CI e2e job needs no Tesse
 
 **4.2 Pipeline additions: entities and inferred language** (needs 4.1 for migration order)
 - *Files:* `app/entities/`, `pipeline.analyse`, `services/runs.persist_result`, `language/aggregate.py`, `models.py`, the migration with seed rows, `GET /runs/{rid}/entities`, the `inferred_language` filter, `RunOut` and `PageOut`, LIMITS, SECURITY T13.
-- *AC:* AC-4.4, AC-4.8, AC-4.11 (part).
+- *AC:* AC-4.4, AC-4.8, AC-4.11 (part), AC-4.14 (part).
 - *Tests:* unit and integration, migration, log capture, pathological regex input.
 - *Manual:* rerun the M3 end-to-end set and record before and after.
 
@@ -460,7 +519,7 @@ The e2e documents are native PDF, DOCX and TXT, so the CI e2e job needs no Tesse
 
 **4.4 Optional Ollama provider** (needs 4.3)
 - *Files:* `providers.py` (Ollama), config, `/health` `llm`, SECURITY T11 and T23.
-- *AC:* AC-4.7 (LLM part).
+- *AC:* AC-4.7 (LLM part), AC-4.13 (code side; the genuine run is recorded in 4.7).
 - *Tests:* fake transport (grounded, ungrounded, invalid JSON, down), loopback-only config, opt-in local test.
 - *Manual:* one local run.
 
@@ -477,7 +536,7 @@ The e2e documents are native PDF, DOCX and TXT, so the CI e2e job needs no Tesse
 
 **4.7 Evaluation, hardening and closeout** (needs 4.1 to 4.6)
 - *Files:* the evaluation generator, runner and dataset; `docs/evaluation/*`; `m4_functional.py` with its log; `measure_rss` inputs; LIMITS, SECURITY and ARCHITECTURE; `M4-ACCEPTANCE.md`; the portfolio files (summary, architecture, demo, interview, resume); README reproducibility; SPEC status lines.
-- *AC:* AC-4.6, AC-4.10, AC-4.12, DoD.
+- *AC:* AC-4.6, AC-4.10, AC-4.12, AC-4.13, AC-4.14, DoD (§18 traceability).
 - *Tests:* the reproducibility test, plus the full CI.
 
 Each PR merges only after all 5 CI jobs are green, using `--match-head-commit`. Each PR description has Purpose, Scope, Summary, Tests run, Risks and Acceptance criteria.
@@ -488,7 +547,7 @@ Each PR merges only after all 5 CI jobs are green, using `--match-head-commit`. 
 
 M4 is complete when all of these hold:
 1. PRs 4.1 to 4.7 are merged, CI is green on each PR and on `main`, `main` equals `origin/main`, the tree is clean and no PRs are open.
-2. AC-4.1 to AC-4.12 each have the evidence named in §14, recorded in `docs/acceptance/M4-ACCEPTANCE.md`.
+2. AC-4.1 to AC-4.14 each have the evidence named in §14, and the §18 traceability table is complete. Both are recorded in `docs/acceptance/M4-ACCEPTANCE.md`.
 3. Evaluation results are committed with the dataset SHA-256, labelled SYNTHETIC, PRELIMINARY and NOT REVIEWED, with rule-based and model-assisted results in separate tables.
 4. The portfolio docs separate four things:
    - implemented and tested
@@ -498,6 +557,35 @@ M4 is complete when all of these hold:
 5. Following the demo guide on a fresh clone completes all 8 demo steps of the brief.
 
 **The freeze:**
-- An annotated tag is put on the final `main`; its name is set by Q-3.
+- An annotated tag `first-half-final` is put on the final `main`. It is not a V1 release, and no `v1.x` tag or version claim is made.
 - After the tag, only fixes for regressions found in the frozen scope are allowed, each through a PR.
 - The second half needs its own approved plan.
+
+---
+
+## 18. Definition of Done: adopted replacement mapping (Q-5)
+
+**This is not the original list.** SPEC §9 refers to a "20-point list from the brief" that was never committed. On 2026-12-09 the owner approved this mapping as its replacement.
+
+| Requirement | Implementation | Verification evidence |
+|---|---|---|
+| AC-1.1 Setup from lockfiles | `scripts/setup.sh` | Fresh-setup CI job |
+| AC-1.2 Truthful health | `api/health.py` | `test_health.py`; fresh-setup job |
+| AC-1.3 Migration round trip | `db/migrations` | `test_migrations.py` |
+| AC-1.4 Dashboard on real values | `features/dashboard` | Vitest; `dashboard.spec.ts` |
+| AC-1.5 CI gates | `.github/workflows/ci.yml` | 5 green jobs per PR |
+| AC-2.1 to AC-2.6 Ingestion and parsing | `ingestion/`, `parsers/`, `orchestration/` | M2-ACCEPTANCE.md |
+| AC-3.1 to AC-3.4 Multilingual | `normalization/`, `language/` | M3-ACCEPTANCE.md |
+| AC-4.1 to AC-4.14 | PRs 4.1 to 4.7 (§16) | §14 evidence, in M4-ACCEPTANCE.md |
+| NFR-1 Cost ₹0 | No paid dependency | `licenses.py --check`; dependency review in each PR |
+| NFR-2 Offline | Local pipeline; Ollama loopback only | No-network integration test |
+| NFR-3 Peak RSS < 1.5 GB at 50 pages | Child under `RLIMIT_AS` | `measure_rss.py --check`; LIMITS |
+| NFR-4 Throughput | Reported, not promised | LIMITS measurements |
+| NFR-5 Limits in `Limits` | `config.py` | Config tests; LIMITS |
+| NFR-6 Isolation | Child process | Hanging and crashing parser tests |
+| NFR-7 Reproducibility | `uv sync --locked`, `npm ci` | Fresh-setup job |
+| NFR-8 Observability, no text in logs | JSON logs, redaction | Log-redaction tests |
+| NFR-9 Quality gates, coverage ≥ 85% | ruff, mypy, eslint, tsc | CI; coverage report in M4-ACCEPTANCE |
+| NFR-10 Accessibility | §10 | axe in e2e (no automated violations) plus a manual keyboard walkthrough; no compliance claim |
+
+PR 4.7 fills in the final evidence column with run IDs, file paths and test names. Anything without evidence is reported as incomplete.
