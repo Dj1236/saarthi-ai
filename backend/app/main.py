@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import sessionmaker
 
 from app import __version__
-from app.api import documents, health, runs, stats
+from app.api import documents, health, runs, schemas, stats
 from app.config import Settings
 from app.db.migrate import current_revision, head_revision
 from app.db.session import database_url, make_engine
@@ -87,4 +87,5 @@ def create_app(settings: Settings | None = None, *, pipeline: str = DEFAULT_PIPE
     app.include_router(stats.router, prefix="/api")
     app.include_router(documents.router, prefix="/api")
     app.include_router(runs.router, prefix="/api")
+    app.include_router(schemas.router, prefix="/api")
     return app

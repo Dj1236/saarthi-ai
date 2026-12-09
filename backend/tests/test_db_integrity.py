@@ -15,7 +15,7 @@ from tests.factories import add_block, add_document, add_run
 def _field_parent(session: Session) -> tuple[str, str]:
     run = add_run(session, add_document(session))
     block = add_block(session, run)
-    schema = ExtractionSchema(name="invoice", version=1, document_type="invoice", definition={})
+    schema = ExtractionSchema(name="db_test", version=1, document_type="invoice", definition={})
     session.add(schema)
     session.flush()
     extraction = ExtractionRun(

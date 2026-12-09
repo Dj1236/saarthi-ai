@@ -29,6 +29,25 @@ FILES = {  # SYNTHETIC sample files named in the doc
     "scan.png": (FIXTURES / "en.png").read_bytes(),
     "program.pdf": b"MZ\x90\x00" + b"\x00" * 60 + b"PE\x00\x00",
 }
+JSON_BODIES: dict[str, Any] = {  # the JSON files the doc sends with -d @<name>
+    "receipt-schema.json": {
+        "name": "receipt",
+        "version": 1,
+        "document_type": "receipt",
+        "fields": [
+            {"name": "receipt_number", "type": "string", "required": True,
+             "labels": ["Receipt No", "रसीद संख्या"]},
+            {"name": "paid_on", "type": "date", "required": True, "labels": ["Date", "તારીખ"]},
+            {"name": "amount", "type": "number", "required": True, "labels": ["Amount"]},
+        ],
+    },
+    "bad-schema.json": {
+        "name": "receipt",
+        "version": 2,
+        "document_type": "receipt",
+        "fields": [{"name": "mode", "type": "enum", "labels": ["Mode"]}],
+    },
+}  # fmt: skip
 
 
 def examples() -> list[tuple[dict[str, str], str]]:
@@ -42,7 +61,7 @@ def examples() -> list[tuple[dict[str, str], str]]:
 def to_request(command: str, env: dict[str, str]) -> dict[str, Any]:
     args = shlex.split(re.sub(r"\$([A-Z0-9_]+)", lambda m: env[m[1]], command))
     assert args[0] == "curl"
-    req: dict[str, Any] = {"method": "GET", "headers": {}, "files": None}
+    req: dict[str, Any] = {"method": "GET", "headers": {}, "files": None, "json": None}
     it = iter(args[1:])
     for arg in it:
         if arg == "-s":
@@ -52,6 +71,9 @@ def to_request(command: str, env: dict[str, str]) -> dict[str, Any]:
         elif arg == "-H":
             name, value = next(it).split(": ", 1)
             req["headers"][name] = value
+        elif arg == "-d":
+            req["json"] = JSON_BODIES[next(it).lstrip("@")]
+            req["method"] = "POST"
         elif arg == "-o":
             next(it)
         elif arg == "-F":
@@ -68,7 +90,7 @@ def to_request(command: str, env: dict[str, str]) -> dict[str, Any]:
 
 def dig(data: Any, path: str) -> str:
     for key in path.split("."):
-        data = data[key]
+        data = data[int(key)] if isinstance(data, list) else data[key]
     return str(data)
 
 
@@ -86,7 +108,7 @@ def app_client(migrated: Settings) -> Iterator[TestClient]:
 
 def test_every_api_usage_example_runs(app_client: TestClient) -> None:
     cases = examples()
-    assert len(cases) == 21, "examples were added or lost: update this count"
+    assert len(cases) == 25, "examples were added or lost: update this count"
     env: dict[str, str] = {}
     for opts, command in cases:
         req = to_request(command, env)
@@ -96,7 +118,7 @@ def test_every_api_usage_example_runs(app_client: TestClient) -> None:
                 assert time.monotonic() < end, f"run did not finish: {command}"
                 time.sleep(0.1)
         r = app_client.request(
-            req["method"], req["url"], headers=req["headers"], files=req["files"]
+            req["method"], req["url"], headers=req["headers"], files=req["files"], json=req["json"]
         )
         allowed = {int(s) for s in opts["expect"].split("|")}
         assert r.status_code in allowed, f"{command}\n-> {r.status_code} {r.text[:300]}"
