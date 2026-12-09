@@ -1,0 +1,140 @@
+{
+ "platform": {
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "cpu_count": 2
+ },
+ "wheels": {
+  "numpy": {
+   "version": "2.5.5",
+   "this_platform_bytes": [
+    15720599
+   ],
+   "largest_any_platform_bytes": 17122494
+  },
+  "py3langid": {
+   "version": "0.4.0",
+   "this_platform_bytes": [
+    4600605
+   ],
+   "largest_any_platform_bytes": 4600605
+  }
+ },
+ "installed_bytes": {
+  "py3langid": 4613676,
+  "numpy": 52685218
+ },
+ "installed_mib_total": 54.6,
+ "rlimit_as_bytes": 2147483648,
+ "single_process_runs": [
+  {
+   "baseline": {
+    "VmPeak": 26864,
+    "VmHWM": 18788,
+    "VmRSS": 18788,
+    "Threads": 1
+   },
+   "loaded": {
+    "VmPeak": 258912,
+    "VmHWM": 137364,
+    "VmRSS": 107760,
+    "Threads": 2
+   },
+   "end": {
+    "VmPeak": 258912,
+    "VmHWM": 137364,
+    "VmRSS": 107924,
+    "Threads": 2
+   },
+   "load_s": 0.405,
+   "block_ms": {
+    "n": 2000,
+    "median": 0.1161,
+    "p99": 0.2482,
+    "max": 0.2759
+   },
+   "doc_50_pages": {
+    "blocks": 2000,
+    "seconds": 0.1772
+   },
+   "added_peak_mib": 115.8
+  },
+  {
+   "baseline": {
+    "VmPeak": 26864,
+    "VmHWM": 18696,
+    "VmRSS": 18696,
+    "Threads": 1
+   },
+   "loaded": {
+    "VmPeak": 258912,
+    "VmHWM": 137248,
+    "VmRSS": 107680,
+    "Threads": 2
+   },
+   "end": {
+    "VmPeak": 258912,
+    "VmHWM": 137248,
+    "VmRSS": 107844,
+    "Threads": 2
+   },
+   "load_s": 0.4021,
+   "block_ms": {
+    "n": 2000,
+    "median": 0.1161,
+    "p99": 0.1821,
+    "max": 0.2396
+   },
+   "doc_50_pages": {
+    "blocks": 2000,
+    "seconds": 0.1696
+   },
+   "added_peak_mib": 115.8
+  },
+  {
+   "baseline": {
+    "VmPeak": 26864,
+    "VmHWM": 18676,
+    "VmRSS": 18676,
+    "Threads": 1
+   },
+   "loaded": {
+    "VmPeak": 258912,
+    "VmHWM": 137340,
+    "VmRSS": 107676,
+    "Threads": 2
+   },
+   "end": {
+    "VmPeak": 258912,
+    "VmHWM": 137340,
+    "VmRSS": 107840,
+    "Threads": 2
+   },
+   "load_s": 0.3941,
+   "block_ms": {
+    "n": 2000,
+    "median": 0.1164,
+    "p99": 0.1598,
+    "max": 0.2249
+   },
+   "doc_50_pages": {
+    "blocks": 2000,
+    "seconds": 0.1742
+   },
+   "added_peak_mib": 115.9
+  }
+ ],
+ "two_concurrent_processes": {
+  "rss_mib": [
+   104.6,
+   104.7
+  ],
+  "pss_mib": [
+   94.7,
+   94.7
+  ],
+  "sum_pss_mib": 189.4
+ },
+ "source": "GitHub Actions run 48213999918, backend job 147997058008 (PR #23 head 879a012), ubuntu-24.04 x86_64"
+}

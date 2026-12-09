@@ -162,3 +162,29 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 - **Languages:** the configured `ocr_languages` are probed once per document. Missing packs give the run warning `ocr_languages_missing`. If none are installed, or the binary is missing, pages are `unavailable`, and the run is `partially_completed`, or `failed` with `ocr_unavailable` if there is no text at all.
 - **Measured (Apple M5, Tesseract 5.5.5):** a dense synthetic A4 page of 45 lines at 300 DPI (2550×3301 px) took 0.81 s with `eng` and 1.16 s with `eng+hin+guj`. `OMP_THREAD_LIMIT` 1 vs 2 made no difference for this build. This is one synthetic page, not a benchmark; PR 2.6 measures latency across the evaluation set.
 
+
+## Language detection (M3 PR 3.2)
+
+`scripts/measure_detector.py --check` runs in the CI backend job (Linux x86_64, ubuntu-24.04, 2 vCPUs, Python 3.12.3) under the 2 GiB `RLIMIT_AS`. It fails the build if a wheel exceeds 150 MB, if the detector adds more than 300 MiB of peak RSS, or if the import fails (M3-PLAN P-8).
+
+**Results file:** `docs/evaluation/m3-detector-benchmark/results/linux-x86_64-ci.json` (run 48213999918, PR #23).
+
+| Measure | Linux x86_64 (CI, gate) | Linux arm64 (colima, M3-PLAN §9) | macOS arm64 (dev) | Limit |
+|---|---|---|---|---|
+| Wheels, this platform | py3langid 4.60 MB, numpy 15.72 MB | py3langid 4.60 MB, numpy 15.28 MB | — | 150 MB each |
+| Largest numpy wheel, any platform | 17.12 MB | — | — | 150 MB |
+| Installed size (py3langid + numpy) | 54.6 MiB | 68.6 MiB | 24.1 MiB | — |
+| Added peak RSS (VmHWM − baseline) | 115.8–115.9 MiB (3 runs) | 116.2 MiB | 130.7 MiB | 300 MiB |
+| VmPeak (virtual) of the loaded child | 253 MiB | 427 MiB | — | 2 GiB `RLIMIT_AS` |
+| Model load | 0.39–0.41 s | 0.25 s | — | — |
+| Median block latency | 0.116 ms | 0.041 ms | 0.052 ms | — |
+| 50 pages × 40 blocks (2,000 blocks) | 0.17–0.18 s | 0.041 s | 0.074 s | 120 s for the whole 50-page acceptance run |
+| Two concurrent workers, sum of PSS | 189.4 MiB | 190.7 MiB | — | — |
+
+- The model loads once per job child, lazily. The API (parent) process never imports numpy or py3langid.
+- Detection adds well under 1 s to a 50-page document. The 120-second 50-page requirement is dominated by OCR, not by detection.
+
+**Known limits (M3-PLAN P-6):**
+- `language_confidence` is an **uncalibrated detector score**: a softmax among the candidate languages. It is not a probability, and 0.5 does not mean 50% certainty.
+- Bhojpuri and Maithili text in Devanagari is often labelled Hindi. Unsupported-language recognition is not solved. Text is set to `und` only by the abstention rules: too few letters, a full-model label outside the supported set, a low score or low coverage.
+- Evaluation so far is synthetic and preliminary. The ground truth is **NOT REVIEWED** by native speakers (P-7).
