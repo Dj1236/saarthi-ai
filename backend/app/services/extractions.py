@@ -174,10 +174,6 @@ def _field_def(fields: list[FieldDef], path: str) -> list[FieldDef]:
     return chain
 
 
-def _is_sensitive(definition: SchemaDefinition, path: str) -> bool:
-    return any(f.sensitive for f in _field_def(definition.fields, path))
-
-
 def _mask(value: Any) -> Any:
     """Every scalar inside ``value`` replaced by its masked text."""
     if value is None:
@@ -207,9 +203,18 @@ def _mask_output(fields: list[FieldDef], data: Any) -> Any:
 
 
 def _field_out(
-    row: ExtractedField, candidates: list[dict[str, Any]], sensitive: bool, reveal: bool
+    row: ExtractedField,
+    candidates: list[dict[str, Any]],
+    definition: SchemaDefinition,
+    reveal: bool,
 ) -> FieldOut:
+    chain = _field_def(definition.fields, row.path)
+    sensitive = any(f.sensitive for f in chain)
     hide = sensitive and not reveal
+    value = _mask(row.value) if hide else row.value
+    if not reveal and not hide and chain and isinstance(value, dict):
+        # a partially_extracted object or row: its sensitive children are masked one by one
+        value = _mask_output(chain[-1].fields or [], value)
     evidence = None
     if row.evidence_block_id is not None and row.evidence_start is not None:
         evidence = EvidenceOut(
@@ -228,7 +233,7 @@ def _field_out(
         path=row.path,
         status=row.status,
         method=row.method,
-        value=_mask(row.value) if hide else row.value,
+        value=value,
         raw_text=mask_text(row.raw_text) if hide and row.raw_text else row.raw_text,
         confidence=row.confidence,
         evidence=evidence,
@@ -257,10 +262,7 @@ def get_extraction(session: Session, extraction_id: str, reveal: bool) -> Extrac
     return ExtractionDetail(
         **_run_out(row).model_dump(),
         validated_output=output,
-        fields=[
-            _field_out(f, candidates.get(f.path, []), _is_sensitive(definition, f.path), reveal)
-            for f in fields
-        ],
+        fields=[_field_out(f, candidates.get(f.path, []), definition, reveal) for f in fields],
     )
 
 
@@ -281,7 +283,7 @@ def review_field(
     session.commit()
     definition = _definition(session, row)
     candidates = (row.raw_output or {}).get("candidates", {}).get(field.path, [])
-    return _field_out(field, candidates, _is_sensitive(definition, field.path), reveal)
+    return _field_out(field, candidates, definition, reveal)
 
 
 # --- worker side ---------------------------------------------------------------------------

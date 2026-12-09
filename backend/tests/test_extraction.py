@@ -37,6 +37,7 @@ from app.orchestration.states import (
     check_extraction_transition,
 )
 from app.pipeline import PipelineError
+from app.services.extractions import persist_extraction
 from tests import factories
 
 VERSIONS = Path(__file__).parents[1] / "app" / "db" / "migrations" / "versions"
@@ -565,3 +566,52 @@ def test_processing_runs_are_claimed_before_extraction_runs(session: Session) ->
     assert queue.claim_extraction(session, 2) is not None
     assert session.scalar(select(ExtractionRun.status)) == ExtractionRunStatus.EXTRACTING
     assert session.execute(text("SELECT attempts FROM extraction_runs")).scalar() == 1
+
+
+def test_sensitive_child_inside_a_partial_object_is_masked(
+    session: Session, client: TestClient
+) -> None:
+    """A partially_extracted object row carries its found children: sensitive ones stay masked."""
+    schema = client.post(
+        "/api/extraction-schemas",
+        json={
+            "name": "contact",
+            "version": 1,
+            "document_type": "form",
+            "fields": [
+                {
+                    "name": "contact",
+                    "type": "object",
+                    "fields": [
+                        {"name": "phone", "type": "string", "labels": ["Phone"], "sensitive": True},
+                        {"name": "city", "type": "string", "required": True, "labels": ["City"]},
+                    ],
+                }
+            ],
+        },
+    ).json()
+    version = factories.add_document(session)
+    run = factories.add_run(session, version, status=RunStatus.COMPLETED)
+    block = factories.add_block(session, run, "Phone: 98765 43210")
+    row = ExtractionRun(
+        processing_run_id=run.id,
+        schema_id=schema["id"],
+        provider="rule_based",
+        provider_version="t",
+        status=ExtractionRunStatus.VALIDATING_OUTPUT,
+    )
+    session.add(row)
+    session.flush()
+    definition = SchemaDefinition.model_validate(schema["definition"])
+    blocks = [SourceBlock(block.id, 1, block.normalized_text)]
+    persist_extraction(session, row, extract_rule_based(definition, blocks))
+    session.commit()
+    body = client.get(f"/api/extractions/{row.id}")
+    assert "98765 43210" not in body.text
+    fields = {f["path"]: f for f in body.json()["fields"]}
+    assert fields["contact"]["status"] == "partially_extracted"
+    assert fields["contact"]["value"] == {"phone": "XXXXX X3210"}
+    revealed = client.get(f"/api/extractions/{row.id}?reveal=true").json()
+    assert {f["path"]: f for f in revealed["fields"]}["contact"]["value"] == {
+        "phone": "98765 43210"
+    }
