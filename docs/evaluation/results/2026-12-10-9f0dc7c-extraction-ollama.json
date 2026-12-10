@@ -2838,7 +2838,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -2855,7 +2855,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "address",
@@ -2864,7 +2864,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -2881,7 +2881,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     }
    ],
    "extra_extracted": [],
@@ -2916,7 +2916,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -2933,7 +2933,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "address",
@@ -2942,7 +2942,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -2959,7 +2959,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     }
    ],
    "extra_extracted": [],
@@ -2994,7 +2994,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -3011,7 +3011,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "address",
@@ -3020,7 +3020,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -3037,7 +3037,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     }
    ],
    "extra_extracted": [],
@@ -3332,7 +3332,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -3349,7 +3349,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "address",
@@ -3358,7 +3358,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -3375,7 +3375,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     }
    ],
    "extra_extracted": [],
@@ -3434,7 +3434,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -3485,7 +3485,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -3502,7 +3502,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "address",
@@ -3511,7 +3511,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -3528,7 +3528,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     }
    ],
    "extra_extracted": [],
@@ -3564,7 +3564,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -3590,7 +3590,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -3850,7 +3850,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "GSTIN: 04KCEID5130H1ZD Buyer: Mehta Stationery House Currency: INR"
+     "got": "XXXXX: XXXXXXXXXXXXXXX XXXXX: XXXXX XXXXXXXXXX XXXXX XXXXXXXy: INR"
     },
     {
      "path": "total_amount",
@@ -4192,7 +4192,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -4207,7 +4207,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "address",
@@ -4216,7 +4216,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -4233,7 +4233,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": true,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     }
    ],
    "extra_extracted": [],

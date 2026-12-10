@@ -3314,7 +3314,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -3389,7 +3389,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -3414,7 +3414,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",
@@ -3466,7 +3466,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "date_of_birth",
@@ -3491,7 +3491,7 @@
      "table": false,
      "correct": false,
      "evidence_ok": false,
-     "got": "(withheld)"
+     "got": "(XXXXheld)"
     },
     {
      "path": "id_type",

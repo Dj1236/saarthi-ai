@@ -40,7 +40,7 @@ import httpx2 as httpx
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
-from app.entities.patterns import mask_text  # noqa: E402
+from app.entities.patterns import find_entities, mask_text  # noqa: E402
 
 DATA = ROOT / "data" / "evaluation" / "extraction"
 RESULTS = ROOT / "docs" / "evaluation" / "results"
@@ -50,6 +50,7 @@ PRELIMINARY_BELOW = 100
 STATUSES = ["extracted", "needs_review", "partially_extracted", "ambiguous", "invalid",
             "missing", "absent"]
 ENTITY_TYPES = ["gstin", "pan", "phone", "email", "aadhaar_like"]
+ID_TYPES = {*ENTITY_TYPES, "ifsc"}
 # Values of these paths are safe to show in the results; every other string is masked.
 PLAIN_PATHS = {"invoice_number", "seller_name", "buyer_name", "currency", "reference_number",
                "sender_organisation", "subject", "id_type"}
@@ -140,8 +141,9 @@ def _shown(path: str, value: Any) -> Any:
     if value is None or isinstance(value, (int, float, bool)):
         return value
     base = path.rsplit(".", 1)[-1].split("[")[0]
-    if base in PLAIN_PATHS or base == "description" or _is_date(value):
-        return value
+    has_id = any(h.entity_type in ID_TYPES for h in find_entities(str(value)))
+    if not has_id and (base in PLAIN_PATHS or base == "description" or _is_date(value)):
+        return value  # a model can put an ID into a name field: then it is masked too
     return mask_text(str(value)) if str(value).isascii() else "(withheld)"
 
 
