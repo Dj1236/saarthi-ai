@@ -32,7 +32,7 @@ The single source of truth is `backend/app/config.py` (`Limits`). Any limit can 
 | Ollama `qwen3:4b-instruct` Q4_K_M (optional, off by default) | ~3.5 GB |
 | **Total** | **≈ 8 GB**, leaving about half of the 16 GB for the OS, browser and IDE |
 
-These are design estimates. The parse, OCR and M3 language part is now measured (below): it peaked well below the 2 GiB per-child allowance. The LLM arrives in M4 and is not measured yet.
+These are design estimates. The parse, OCR, M3 language and M4 rule-extraction part is measured (below): it peaked well below the 2 GiB per-child allowance. Ollama is measured separately (below): about 3.7 GiB resident at the app's context size, close to the estimate.
 
 ## Measured peak memory (PR 2.7)
 
@@ -208,6 +208,32 @@ Before `zipfile` parses the archive, the end-of-central-directory record must sh
 - The 50-page 300 DPI scan took 56.84 s, against the 120 s base timeout.
 - The highest job bound was 716 MiB, for the 40 MP image. The 50-page bound was 656 MiB, below NFR-3's 1.5 GB.
 - **Method limit on Linux:** `ru_maxrss` survives `exec`, so the spawned child's counter starts at the measuring parent's 524 MiB. Linux job-child figures are therefore upper bounds, not peaks. The macOS figures above are true child peaks, with a baseline of 38 MiB.
+
+**Whole pipeline with M4 rule extraction (PR 4.7c):** `scripts/measure_rss.py --runs 3 --check` on the same Apple M5 (macOS, Python 3.12.14, Tesseract 5.5.5). The results file is `docs/measurements/rss-2026-12-10-0fb3233.json`. Each job child now also runs the rule-based invoice extraction over its parsed blocks. The worker runs extraction as a separate job, so these figures are an upper bound for either job alone. A table-heavy DOCX (500 rows) was added.
+
+| Input (all SYNTHETIC) | Job child peak (MiB) | Job bound (MiB) | Max seconds, whole job | Max seconds, extraction |
+|---|---|---|---|---|
+| TXT, 1 MiB, mixed scripts, a label on every line | 252 | 252 | 2.36 | 0.26 |
+| DOCX, 2 000 paragraphs | 211 | 211 | 1.49 | 0.26 |
+| DOCX, table with 500 rows | 208 | 208 | 0.48 | 0.03 |
+| Native PDF, English | 210 | 210 | 0.47 | 0.00 |
+| Native PDF, Hindi (routed to OCR) | 215 | 290 | 0.75 | 0.00 |
+| Scanned PDF, clean, English+Gujarati | 227 | 302 | 0.79 | 0.00 |
+| Scanned PDF, degraded, Hindi | 221 | 297 | 0.90 | 0.00 |
+| Scanned PDF, 50 A4 pages at 300 DPI | 281 | 377 | **18.04** | 0.05 |
+| PNG, Gujarati | 212 | 282 | 0.66 | 0.00 |
+| JPEG, English+Hindi | 212 | 289 | 0.72 | 0.00 |
+| PNG at the `max_image_pixels` limit | 314 | **585** | 1.89 | 0.01 |
+
+- **Gate:** all 33 runs completed. The highest job bound was 585 MiB, against the 2 GiB cap and NFR-3's 1.5 GB target. The 50-page scan took at most 18.0 s, against the 120 s requirement (NFR-1).
+- **Defect found and fixed:** the first run with extraction included (`rss-2026-12-10-5e4afe4.json`, script then uncommitted) timed out on the 1 MiB TXT in all 3 runs. Label search was quadratic in the number of label hits in a block. `df0216d` made it linear (0.26 s); the extraction eval's outcome hash is unchanged, and `test_injection.py::test_label_search_is_linear_in_block_size` guards it.
+- **Not measured here:** Linux. `RLIMIT_AS` is not enforced on macOS, and GitHub Actions was unavailable for M4 PR 4.7 (account billing), so the Linux CI figure is still the PR 3.6 one above.
+
+**Ollama, measured separately (PR 4.7c):** `docs/measurements/ollama-2026-12-10-0fb3233.json`. Ollama 0.40.16 with `qwen3:4b-instruct-2507-q4_K_M` (digest recorded) loaded with the app's options (`num_ctx` 16 384, temperature 0), on loopback only.
+- `ollama ps` reports 3.9 GB, 100% on the GPU (Apple unified memory).
+- The `llama-server` process had 3.66 GiB resident (RSS, which includes the memory-mapped weights). Its macOS physical footprint, which excludes file-backed pages, was 1.3 GB. `ollama serve` itself used 27 MiB.
+- Per document, model extraction took a median of 12.4 s and a p95 of 19.1 s on the 52-document evaluation set (`2026-12-10-54cfd79-extraction-ollama.json`). The model runs in the Ollama process, outside the 2 GiB job child, so `RLIMIT_AS` does not bound it; the job timeout bounds the call.
+- Worst case with the model loaded: about 0.2 GB API + 2 × 0.6 GB measured job bounds + 3.9 GB model ≈ 5.3 GB, inside the 8 GB budget above. One machine, one load: not a benchmark.
 
 **Known limits (M3-PLAN P-6):**
 - `language_confidence` is an **uncalibrated detector score**: a softmax among the candidate languages. It is not a probability, and 0.5 does not mean 50% certainty.

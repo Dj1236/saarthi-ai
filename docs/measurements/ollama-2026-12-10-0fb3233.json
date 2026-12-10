@@ -1,0 +1,17 @@
+{
+  "note": "Ollama measured separately from the job child. One load of the model with the app's options (temperature 0, num_ctx 16384) and a 4-token SYNTHETIC prompt on loopback. Times per document come from the extraction eval, not from this file.",
+  "date": "2026-12-10",
+  "commit": "0fb3233",
+  "platform": "Darwin 27.2.0 arm64, Apple M5 (Mac17,3), 16 GiB unified memory",
+  "ollama_version": "0.40.16",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "num_ctx": 16384,
+  "ollama_ps_size": "3.9 GB",
+  "ollama_ps_processor": "100% GPU",
+  "llama_server_rss_kib": 3840688,
+  "llama_server_phys_footprint_mb": 1331,
+  "ollama_serve_rss_kib": 27888,
+  "cold_load_seconds_at_num_ctx_4096": 1.56,
+  "extraction_seconds_per_document_from_eval": {"median": 12.404, "p95": 19.068, "source": "docs/evaluation/results/2026-12-10-54cfd79-extraction-ollama.json"}
+}

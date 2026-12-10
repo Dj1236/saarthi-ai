@@ -1,0 +1,612 @@
+{
+  "note": "SYNTHETIC inputs. Kernel ru_maxrss high-water marks; see scripts/measure_rss.py",
+  "date": "2026-12-10",
+  "commit": "0fb3233",
+  "platform": "Darwin 27.2.0 arm64",
+  "python": "3.12.14",
+  "tesseract": "tesseract 5.5.5",
+  "ocr_languages": [
+    "eng",
+    "hin",
+    "guj"
+  ],
+  "ocr_threads_per_job": 2,
+  "ocr_render_dpi": 300,
+  "runs_per_input": 3,
+  "rows": [
+    {
+      "input": "txt-1mib",
+      "bytes": 1048635,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 2.36,
+      "child_baseline_bytes": 39878656,
+      "child_process_peak_bytes": 200867840,
+      "child_peak_bytes": 264732672,
+      "extract_seconds": 0.253,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "txt-1mib",
+      "bytes": 1048635,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 2.28,
+      "child_baseline_bytes": 40091648,
+      "child_process_peak_bytes": 200802304,
+      "child_peak_bytes": 264667136,
+      "extract_seconds": 0.257,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "txt-1mib",
+      "bytes": 1048635,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 2.25,
+      "child_baseline_bytes": 39960576,
+      "child_process_peak_bytes": 200654848,
+      "child_peak_bytes": 264552448,
+      "extract_seconds": 0.252,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "docx-2000-paragraphs",
+      "bytes": 42578,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 1.49,
+      "child_baseline_bytes": 40075264,
+      "child_process_peak_bytes": 206127104,
+      "child_peak_bytes": 221036544,
+      "extract_seconds": 0.257,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "docx-2000-paragraphs",
+      "bytes": 42578,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 1.48,
+      "child_baseline_bytes": 39976960,
+      "child_process_peak_bytes": 206045184,
+      "child_peak_bytes": 220938240,
+      "extract_seconds": 0.255,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "docx-2000-paragraphs",
+      "bytes": 42578,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 1.48,
+      "child_baseline_bytes": 39862272,
+      "child_process_peak_bytes": 205979648,
+      "child_peak_bytes": 220938240,
+      "extract_seconds": 0.257,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "docx-table-500-rows",
+      "bytes": 42003,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 0.48,
+      "child_baseline_bytes": 39960576,
+      "child_process_peak_bytes": 192118784,
+      "child_peak_bytes": 217923584,
+      "extract_seconds": 0.025,
+      "extract_fields": 1507,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "docx-table-500-rows",
+      "bytes": 42003,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 0.48,
+      "child_baseline_bytes": 39796736,
+      "child_process_peak_bytes": 192086016,
+      "child_peak_bytes": 218152960,
+      "extract_seconds": 0.025,
+      "extract_fields": 1507,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "docx-table-500-rows",
+      "bytes": 42003,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 0.48,
+      "child_baseline_bytes": 40075264,
+      "child_process_peak_bytes": 192397312,
+      "child_peak_bytes": 218136576,
+      "extract_seconds": 0.025,
+      "extract_fields": 1507,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "pdf-native-en",
+      "bytes": 20695,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 0.47,
+      "child_baseline_bytes": 39845888,
+      "child_process_peak_bytes": 197689344,
+      "child_peak_bytes": 220479488,
+      "extract_seconds": 0.001,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "pdf-native-en",
+      "bytes": 20695,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 0.44,
+      "child_baseline_bytes": 39895040,
+      "child_process_peak_bytes": 197902336,
+      "child_peak_bytes": 220725248,
+      "extract_seconds": 0.001,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "pdf-native-en",
+      "bytes": 20695,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 0.44,
+      "child_baseline_bytes": 39731200,
+      "child_process_peak_bytes": 197804032,
+      "child_peak_bytes": 220545024,
+      "extract_seconds": 0.001,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 0,
+      "pages": 1,
+      "ocr_pages": 0,
+      "ocr_statuses": [
+        "not_needed"
+      ]
+    },
+    {
+      "input": "pdf-native-hi (routed to OCR)",
+      "bytes": 41461,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 0.75,
+      "child_baseline_bytes": 39731200,
+      "child_process_peak_bytes": 202768384,
+      "child_peak_bytes": 225624064,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 78528512,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-native-hi (routed to OCR)",
+      "bytes": 41461,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 0.74,
+      "child_baseline_bytes": 40009728,
+      "child_process_peak_bytes": 202883072,
+      "child_peak_bytes": 225574912,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 77529088,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-native-hi (routed to OCR)",
+      "bytes": 41461,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 0.74,
+      "child_baseline_bytes": 40108032,
+      "child_process_peak_bytes": 202850304,
+      "child_peak_bytes": 225591296,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 77414400,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-clean-en+gu",
+      "bytes": 140032,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 0.79,
+      "child_baseline_bytes": 39813120,
+      "child_process_peak_bytes": 215121920,
+      "child_peak_bytes": 238157824,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 78659584,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-clean-en+gu",
+      "bytes": 140032,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 0.78,
+      "child_baseline_bytes": 39829504,
+      "child_process_peak_bytes": 214990848,
+      "child_peak_bytes": 238043136,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 78741504,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-clean-en+gu",
+      "bytes": 140032,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 0.78,
+      "child_baseline_bytes": 39780352,
+      "child_process_peak_bytes": 215121920,
+      "child_peak_bytes": 238288896,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 78708736,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-degraded-hi",
+      "bytes": 138826,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 0.9,
+      "child_baseline_bytes": 39829504,
+      "child_process_peak_bytes": 208994304,
+      "child_peak_bytes": 231964672,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 79659008,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-degraded-hi",
+      "bytes": 138826,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 0.9,
+      "child_baseline_bytes": 39862272,
+      "child_process_peak_bytes": 209043456,
+      "child_peak_bytes": 232112128,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 78692352,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-degraded-hi",
+      "bytes": 138826,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 0.89,
+      "child_baseline_bytes": 39862272,
+      "child_process_peak_bytes": 208961536,
+      "child_peak_bytes": 231981056,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 78495744,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-a4-300dpi-50-pages",
+      "bytes": 10159260,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 17.91,
+      "child_baseline_bytes": 39813120,
+      "child_process_peak_bytes": 274022400,
+      "child_peak_bytes": 294797312,
+      "extract_seconds": 0.052,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 100663296,
+      "pages": 50,
+      "ocr_pages": 50,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-a4-300dpi-50-pages",
+      "bytes": 10159260,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 17.9,
+      "child_baseline_bytes": 40042496,
+      "child_process_peak_bytes": 274071552,
+      "child_peak_bytes": 294780928,
+      "extract_seconds": 0.052,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 100417536,
+      "pages": 50,
+      "ocr_pages": 50,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "pdf-scan-a4-300dpi-50-pages",
+      "bytes": 10159260,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 18.04,
+      "child_baseline_bytes": 39862272,
+      "child_process_peak_bytes": 273924096,
+      "child_peak_bytes": 294666240,
+      "extract_seconds": 0.053,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 100679680,
+      "pages": 50,
+      "ocr_pages": 50,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "png-gu",
+      "bytes": 82023,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 0.66,
+      "child_baseline_bytes": 39763968,
+      "child_process_peak_bytes": 198623232,
+      "child_peak_bytes": 222101504,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 73498624,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "png-gu",
+      "bytes": 82023,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 0.66,
+      "child_baseline_bytes": 40009728,
+      "child_process_peak_bytes": 198836224,
+      "child_peak_bytes": 222232576,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 73515008,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "png-gu",
+      "bytes": 82023,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 0.66,
+      "child_baseline_bytes": 39829504,
+      "child_process_peak_bytes": 198639616,
+      "child_peak_bytes": 222035968,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 72761344,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "jpeg-en+hi",
+      "bytes": 138331,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 0.72,
+      "child_baseline_bytes": 39862272,
+      "child_process_peak_bytes": 198983680,
+      "child_peak_bytes": 222314496,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 81100800,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "jpeg-en+hi",
+      "bytes": 138331,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 0.72,
+      "child_baseline_bytes": 39813120,
+      "child_process_peak_bytes": 199114752,
+      "child_peak_bytes": 222461952,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 79446016,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "jpeg-en+hi",
+      "bytes": 138331,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 0.72,
+      "child_baseline_bytes": 39763968,
+      "child_process_peak_bytes": 199016448,
+      "child_peak_bytes": 222396416,
+      "extract_seconds": 0.002,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 81100800,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "png-40mp-limit",
+      "bytes": 496018,
+      "run": 1,
+      "outcome": "result",
+      "seconds": 1.89,
+      "child_baseline_bytes": 39829504,
+      "child_process_peak_bytes": 306200576,
+      "child_peak_bytes": 329400320,
+      "extract_seconds": 0.007,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 283541504,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "png-40mp-limit",
+      "bytes": 496018,
+      "run": 2,
+      "outcome": "result",
+      "seconds": 1.88,
+      "child_baseline_bytes": 40091648,
+      "child_process_peak_bytes": 306593792,
+      "child_peak_bytes": 329711616,
+      "extract_seconds": 0.007,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 283688960,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    },
+    {
+      "input": "png-40mp-limit",
+      "bytes": 496018,
+      "run": 3,
+      "outcome": "result",
+      "seconds": 1.89,
+      "child_baseline_bytes": 39895040,
+      "child_process_peak_bytes": 306315264,
+      "child_peak_bytes": 329531392,
+      "extract_seconds": 0.007,
+      "extract_fields": 8,
+      "tesseract_peak_bytes": 283934720,
+      "pages": 1,
+      "ocr_pages": 1,
+      "ocr_statuses": [
+        "done"
+      ]
+    }
+  ]
+}
