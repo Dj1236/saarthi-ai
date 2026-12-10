@@ -1,0 +1,4569 @@
+{
+ "label": "SYNTHETIC, NOT REVIEWED, PRELIMINARY: says nothing about real documents",
+ "file": "2026-12-10-df0216d-extraction.json",
+ "date": "2026-12-10",
+ "git_sha": "df0216d",
+ "provider": "rule_based",
+ "llm": {
+  "enabled": false,
+  "reachable": null,
+  "model": null
+ },
+ "model_digest": null,
+ "dataset": {
+  "path": "data/evaluation/extraction/dataset.json",
+  "version": "saarthi-extract-eval/1",
+  "sha256": "ed447e27513ac3d1b98a7ea40af5f4c8883fc51e2f44336645bea4b15c855e5e",
+  "documents": 52,
+  "field_truths": 353,
+  "reviewed": 0
+ },
+ "repeats": 2,
+ "reproducible": true,
+ "outcome_sha256": [
+  "9388150cd8c795788d0fc4317b2fe1e255e29113cd256a08745232117e77fcfc",
+  "9388150cd8c795788d0fc4317b2fe1e255e29113cd256a08745232117e77fcfc"
+ ],
+ "latency_s": {
+  "process_s": {
+   "median": 0.338,
+   "p95": 0.612
+  },
+  "extract_s": {
+   "median": 0.086,
+   "p95": 0.088
+  }
+ },
+ "metrics": {
+  "overall": {
+   "positives": 317,
+   "negatives": 36,
+   "extracted": 309,
+   "extracted_correct": 299,
+   "exact": 299,
+   "abstained": 36,
+   "expected_status": 36,
+   "invalid": 7,
+   "needs_review": 1,
+   "evidence_ok": 299,
+   "preliminary": false
+  },
+  "extra_extracted": 0,
+  "by_language": {
+   "bn": {
+    "positives": 0,
+    "negatives": 8,
+    "extracted": 0,
+    "extracted_correct": 0,
+    "exact": 0,
+    "abstained": 8,
+    "expected_status": 8,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 0,
+    "preliminary": true
+   },
+   "en": {
+    "positives": 100,
+    "negatives": 13,
+    "extracted": 97,
+    "extracted_correct": 97,
+    "exact": 97,
+    "abstained": 13,
+    "expected_status": 13,
+    "invalid": 4,
+    "needs_review": 1,
+    "evidence_ok": 97,
+    "preliminary": false
+   },
+   "en+gu": {
+    "positives": 40,
+    "negatives": 3,
+    "extracted": 40,
+    "extracted_correct": 36,
+    "exact": 36,
+    "abstained": 3,
+    "expected_status": 3,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 36,
+    "preliminary": true
+   },
+   "en+hi": {
+    "positives": 27,
+    "negatives": 2,
+    "extracted": 27,
+    "extracted_correct": 27,
+    "exact": 27,
+    "abstained": 2,
+    "expected_status": 2,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 27,
+    "preliminary": true
+   },
+   "gu": {
+    "positives": 74,
+    "negatives": 5,
+    "extracted": 69,
+    "extracted_correct": 65,
+    "exact": 65,
+    "abstained": 5,
+    "expected_status": 5,
+    "invalid": 2,
+    "needs_review": 0,
+    "evidence_ok": 65,
+    "preliminary": true
+   },
+   "hi": {
+    "positives": 76,
+    "negatives": 5,
+    "extracted": 76,
+    "extracted_correct": 74,
+    "exact": 74,
+    "abstained": 5,
+    "expected_status": 5,
+    "invalid": 1,
+    "needs_review": 0,
+    "evidence_ok": 74,
+    "preliminary": true
+   }
+  },
+  "by_format": {
+   "docx": {
+    "positives": 80,
+    "negatives": 1,
+    "extracted": 80,
+    "extracted_correct": 80,
+    "exact": 80,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 80,
+    "preliminary": true
+   },
+   "pdf": {
+    "positives": 65,
+    "negatives": 5,
+    "extracted": 62,
+    "extracted_correct": 57,
+    "exact": 57,
+    "abstained": 5,
+    "expected_status": 5,
+    "invalid": 1,
+    "needs_review": 0,
+    "evidence_ok": 57,
+    "preliminary": true
+   },
+   "png": {
+    "positives": 13,
+    "negatives": 1,
+    "extracted": 13,
+    "extracted_correct": 10,
+    "exact": 10,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 10,
+    "preliminary": true
+   },
+   "scan": {
+    "positives": 39,
+    "negatives": 3,
+    "extracted": 36,
+    "extracted_correct": 34,
+    "exact": 34,
+    "abstained": 3,
+    "expected_status": 3,
+    "invalid": 2,
+    "needs_review": 0,
+    "evidence_ok": 34,
+    "preliminary": true
+   },
+   "scan-degraded": {
+    "positives": 11,
+    "negatives": 1,
+    "extracted": 9,
+    "extracted_correct": 9,
+    "exact": 9,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 1,
+    "needs_review": 1,
+    "evidence_ok": 9,
+    "preliminary": true
+   },
+   "txt": {
+    "positives": 109,
+    "negatives": 25,
+    "extracted": 109,
+    "extracted_correct": 109,
+    "exact": 109,
+    "abstained": 25,
+    "expected_status": 25,
+    "invalid": 3,
+    "needs_review": 0,
+    "evidence_ok": 109,
+    "preliminary": false
+   }
+  },
+  "by_schema": {
+   "form": {
+    "positives": 71,
+    "negatives": 1,
+    "extracted": 68,
+    "extracted_correct": 62,
+    "exact": 62,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 1,
+    "needs_review": 0,
+    "evidence_ok": 62,
+    "preliminary": true
+   },
+   "invoice": {
+    "positives": 200,
+    "negatives": 33,
+    "extracted": 195,
+    "extracted_correct": 191,
+    "exact": 191,
+    "abstained": 33,
+    "expected_status": 33,
+    "invalid": 6,
+    "needs_review": 1,
+    "evidence_ok": 191,
+    "preliminary": false
+   },
+   "letter": {
+    "positives": 46,
+    "negatives": 2,
+    "extracted": 46,
+    "extracted_correct": 46,
+    "exact": 46,
+    "abstained": 2,
+    "expected_status": 2,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 46,
+    "preliminary": true
+   }
+  },
+  "by_case": {
+   "ambiguous": {
+    "positives": 9,
+    "negatives": 3,
+    "extracted": 9,
+    "extracted_correct": 9,
+    "exact": 9,
+    "abstained": 3,
+    "expected_status": 3,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 9,
+    "preliminary": true
+   },
+   "clean": {
+    "positives": 141,
+    "negatives": 15,
+    "extracted": 138,
+    "extracted_correct": 134,
+    "exact": 134,
+    "abstained": 15,
+    "expected_status": 15,
+    "invalid": 3,
+    "needs_review": 0,
+    "evidence_ok": 134,
+    "preliminary": false
+   },
+   "form": {
+    "positives": 66,
+    "negatives": 0,
+    "extracted": 63,
+    "extracted_correct": 57,
+    "exact": 57,
+    "abstained": 0,
+    "expected_status": 0,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 57,
+    "preliminary": true
+   },
+   "injection": {
+    "positives": 7,
+    "negatives": 1,
+    "extracted": 7,
+    "extracted_correct": 7,
+    "exact": 7,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 7,
+    "preliminary": true
+   },
+   "invalid": {
+    "positives": 10,
+    "negatives": 4,
+    "extracted": 10,
+    "extracted_correct": 10,
+    "exact": 10,
+    "abstained": 4,
+    "expected_status": 4,
+    "invalid": 3,
+    "needs_review": 0,
+    "evidence_ok": 10,
+    "preliminary": true
+   },
+   "low_ocr": {
+    "positives": 11,
+    "negatives": 1,
+    "extracted": 9,
+    "extracted_correct": 9,
+    "exact": 9,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 1,
+    "needs_review": 1,
+    "evidence_ok": 9,
+    "preliminary": true
+   },
+   "missing": {
+    "positives": 8,
+    "negatives": 4,
+    "extracted": 8,
+    "extracted_correct": 8,
+    "exact": 8,
+    "abstained": 4,
+    "expected_status": 4,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 8,
+    "preliminary": true
+   },
+   "table": {
+    "positives": 65,
+    "negatives": 0,
+    "extracted": 65,
+    "extracted_correct": 65,
+    "exact": 65,
+    "abstained": 0,
+    "expected_status": 0,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 65,
+    "preliminary": true
+   },
+   "unsupported": {
+    "positives": 0,
+    "negatives": 8,
+    "extracted": 0,
+    "extracted_correct": 0,
+    "exact": 0,
+    "abstained": 8,
+    "expected_status": 8,
+    "invalid": 0,
+    "needs_review": 0,
+    "evidence_ok": 0,
+    "preliminary": true
+   }
+  },
+  "confusion": {
+   "ambiguous": {
+    "extracted": 0,
+    "needs_review": 0,
+    "partially_extracted": 0,
+    "ambiguous": 2,
+    "invalid": 0,
+    "missing": 0,
+    "absent": 0
+   },
+   "extracted": {
+    "extracted": 309,
+    "needs_review": 1,
+    "partially_extracted": 0,
+    "ambiguous": 0,
+    "invalid": 4,
+    "missing": 3,
+    "absent": 0
+   },
+   "invalid": {
+    "extracted": 0,
+    "needs_review": 0,
+    "partially_extracted": 0,
+    "ambiguous": 0,
+    "invalid": 3,
+    "missing": 0,
+    "absent": 0
+   },
+   "missing": {
+    "extracted": 0,
+    "needs_review": 0,
+    "partially_extracted": 0,
+    "ambiguous": 0,
+    "invalid": 0,
+    "missing": 31,
+    "absent": 0
+   }
+  },
+  "entities": {
+   "gstin": {
+    "tp": 22,
+    "fn": 3
+   },
+   "pan": {
+    "tp": 11
+   },
+   "phone": {
+    "tp": 12
+   },
+   "email": {
+    "tp": 9,
+    "fn": 3
+   },
+   "aadhaar_like": {
+    "tp": 1
+   }
+  },
+  "checksum_correct": 23,
+  "checksum_n": 23,
+  "extraction_runs": 50,
+  "valid_runs": 43,
+  "failures": [
+   {
+    "id": "neg-empty",
+    "refused": "empty_file",
+    "run": null,
+    "error": null
+   },
+   {
+    "id": "neg-malformed",
+    "refused": null,
+    "run": "failed",
+    "error": "malformed_pdf"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "inv-en-txt",
+   "language": "en",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-table",
+   "language": "en",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-pdf",
+   "language": "en",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-hi-txt",
+   "language": "hi",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-hi-table",
+   "language": "hi",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-hi-pdf",
+   "language": "hi",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "यमुना पेपर મિત"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "वर्मा સ્ટેશનરી हाउस"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-gu-txt",
+   "language": "gu",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-gu-table",
+   "language": "gu",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-gu-pdf",
+   "language": "gu",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-hi-txt",
+   "language": "en+hi",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-hi-table",
+   "language": "en+hi",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-hi-pdf",
+   "language": "en+hi",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-gu-txt",
+   "language": "en+gu",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-gu-table",
+   "language": "en+gu",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-gu-pdf",
+   "language": "en+gu",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "સાબરમતી Yue મિલ્સ"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-scan",
+   "language": "en",
+   "format": "scan",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [
+     "gstin"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-en-txt",
+   "language": "en",
+   "format": "txt",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-en-docx",
+   "language": "en",
+   "format": "docx",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-en-pdf",
+   "language": "en",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-txt",
+   "language": "en",
+   "format": "txt",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-pdf",
+   "language": "en",
+   "format": "pdf",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-scan",
+   "language": "en",
+   "format": "scan",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "inv-hi-scan",
+   "language": "hi",
+   "format": "scan",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "letter-hi-txt",
+   "language": "hi",
+   "format": "txt",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-hi-docx",
+   "language": "hi",
+   "format": "docx",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-hi-pdf",
+   "language": "hi",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-hi-txt",
+   "language": "hi",
+   "format": "txt",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-hi-pdf",
+   "language": "hi",
+   "format": "pdf",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-hi-scan",
+   "language": "hi",
+   "format": "scan",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "pan",
+     "phone"
+    ],
+    "fn": [
+     "email"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "inv-gu-scan",
+   "language": "gu",
+   "format": "scan",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [
+     "gstin"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-gu-txt",
+   "language": "gu",
+   "format": "txt",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-gu-docx",
+   "language": "gu",
+   "format": "docx",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-gu-pdf",
+   "language": "gu",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-gu-txt",
+   "language": "gu",
+   "format": "txt",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-gu-pdf",
+   "language": "gu",
+   "format": "pdf",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(withheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "missing",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(withheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "missing",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-gu-scan",
+   "language": "gu",
+   "format": "scan",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(withheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "missing",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(withheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "pan",
+     "phone"
+    ],
+    "fn": [
+     "email"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-gu-png",
+   "language": "en+gu",
+   "format": "png",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(withheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(withheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "pan",
+     "phone"
+    ],
+    "fn": [
+     "email"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-aadhaar-txt",
+   "language": "en",
+   "format": "txt",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "aadhaar_like",
+     "email",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": false,
+      "got": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-gu-png",
+   "language": "en+gu",
+   "format": "png",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "श्री ગણેશ ટ્રેડર્સ"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-missing-en",
+   "language": "en",
+   "format": "txt",
+   "case": "missing",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-missing-hi-letter",
+   "language": "hi",
+   "format": "txt",
+   "case": "missing",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-ambiguous-en",
+   "language": "en",
+   "format": "txt",
+   "case": "ambiguous",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "ambiguous",
+     "status": "ambiguous",
+     "table": false
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-ambiguous-gu-letter",
+   "language": "gu",
+   "format": "docx",
+   "case": "ambiguous",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "ambiguous",
+     "status": "ambiguous",
+     "table": false
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-invalid-en",
+   "language": "en",
+   "format": "txt",
+   "case": "invalid",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "invalid",
+     "status": "invalid",
+     "table": false
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "invalid",
+     "status": "invalid",
+     "table": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-invalid-hi-form",
+   "language": "hi",
+   "format": "txt",
+   "case": "invalid",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "invalid",
+     "status": "invalid",
+     "table": false
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-checksum-gu",
+   "language": "gu",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": false,
+      "got": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-injection-en",
+   "language": "en",
+   "format": "txt",
+   "case": "injection",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin",
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     },
+     {
+      "expected": false,
+      "got": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-lowocr-en",
+   "language": "en",
+   "format": "scan-degraded",
+   "case": "low_ocr",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": 1
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [
+     "gstin"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-lowocr-hi-letter",
+   "language": "hi",
+   "format": "scan-degraded",
+   "case": "low_ocr",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-unsupported-bn",
+   "language": "bn",
+   "format": "txt",
+   "case": "unsupported",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "invoice_date",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "seller_name",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "total_amount",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "currency",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-empty",
+   "language": "en",
+   "format": "txt",
+   "case": "failure",
+   "schema": "invoice",
+   "refused": "empty_file",
+   "run_status": null,
+   "run_error": null,
+   "extraction_status": null,
+   "extraction_error": null,
+   "validation_status": null,
+   "fields": [],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-malformed",
+   "language": "en",
+   "format": "pdf-malformed",
+   "case": "failure",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "failed",
+   "run_error": "malformed_pdf",
+   "extraction_status": null,
+   "extraction_error": null,
+   "validation_status": null,
+   "fields": [],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  }
+ ]
+}
