@@ -164,12 +164,12 @@ def _label_candidates(
     found: list[Candidate] = []
     for block in blocks:
         t = block.text
-        taken: list[tuple[int, int]] = []
+        taken: set[int] = set()  # offsets covered by a longer label; a set keeps this linear
         for label in sorted(f.labels, key=len, reverse=True):  # "Invoice Date" before "Date"
             for ls, le in _label_spans(t, label):
-                if any(ls < e and le > s for s, e in taken):
+                if not taken.isdisjoint(range(ls, le)):
                     continue
-                taken.append((ls, le))
+                taken.update(range(ls, le))
                 if not (_delimited(t, le) and _at_field_start(t, ls, block.line_end_set)):
                     continue  # a label word in prose is not a field (threat model above)
                 vs = le
