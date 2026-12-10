@@ -74,16 +74,28 @@ _DEHYPHEN = re.compile(f"(?<={_L})-\n(?={_L})")
 _REFLOW = re.compile(f"(?<={_LP})\n(?={_LP})")
 
 
-def normalize(original: str) -> Normalized:
+def _before_reflow(original: str) -> tuple[str, Counter[str]]:
     text = original.replace("\r\n", "\n").replace("\r", "\n")
     removed = Counter(removal_class(c) or "" for c in _REMOVABLE.findall(text))
     text = unicodedata.normalize("NFC", _REMOVABLE.sub("", text))
     # A run containing a tab becomes one tab; other runs of 2+ become one space; singles stay.
     text = _SPACE_RUN.sub(" ", _TAB_RUN.sub("\t", text))
     text = _EDGE.sub("", text)
-    # Latin only (FR-NORM-3): de-hyphenation, then reflow of a single newline.
-    text = _REFLOW.sub(" ", _DEHYPHEN.sub("", text))
+    return _DEHYPHEN.sub("", text), removed  # Latin de-hyphenation (FR-NORM-3)
+
+
+def normalize(original: str) -> Normalized:
+    text, removed = _before_reflow(original)
+    # Latin only (FR-NORM-3): reflow of a single newline.
+    text = _REFLOW.sub(" ", text)
     return Normalized(text=text, removed=dict(sorted(removed.items())))
+
+
+def soft_breaks(original: str) -> tuple[int, ...]:
+    """Offsets in ``normalize(original).text`` where reflow turned a line break into a space.
+    Reflow swaps one character for one, so the offsets are exact (M4 extraction line ends)."""
+    text, _ = _before_reflow(original)
+    return tuple(m.start() for m in _REFLOW.finditer(text))
 
 
 def compare_form(s: str) -> str:

@@ -316,7 +316,7 @@ def load_spec(session: Session, row: ExtractionRun, settings: Settings) -> Extra
         ollama_model=settings.ollama_model if settings.llm_provider == "ollama" else None,
         definition=session.get_one(ExtractionSchema, row.schema_id).definition,
         blocks=tuple(
-            SourceBlock(b.id, page, b.normalized_text, b.confidence, b.table_data)
+            SourceBlock(b.id, page, b.normalized_text, b.confidence, b.table_data, b.original_text)
             for b, page in blocks
         ),
     )
