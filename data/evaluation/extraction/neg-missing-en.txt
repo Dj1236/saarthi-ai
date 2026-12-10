@@ -1,0 +1,7 @@
+SYNTHETIC TEST DOCUMENT
+Tax Invoice
+Invoice No: INV-2026-0167
+Invoice Date: 12/09/2026
+GSTIN: 04KCEID5130H1ZD
+Buyer: Mehta Stationery House
+Currency: INR

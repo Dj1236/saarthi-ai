@@ -1,7 +1,8 @@
 // Step 1 of the OCR evaluation dataset (PR 2.6, D3): renders every SYNTHETIC document in
 // scripts/eval/documents.json to a native PDF with Playwright Chromium and the committed
 // Noto fonts. Timestamps are overwritten (same length) so reruns are byte-identical.
-// Run from the repo root:  node scripts/eval/gen_pdfs.mjs [outDir]
+// Run from the repo root:  node scripts/eval/gen_pdfs.mjs [outDir] [spec.json]
+// The M4 extraction set (gen_extract_dataset.py) passes its own spec file.
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -14,7 +15,7 @@ const { chromium } = require("@playwright/test");
 
 const out = resolve(process.argv[2] ?? resolve(root, "data/evaluation/ocr"));
 mkdirSync(out, { recursive: true });
-const { documents } = JSON.parse(readFileSync(resolve(here, "documents.json"), "utf8"));
+const { documents } = JSON.parse(readFileSync(process.argv[3] ? resolve(process.argv[3]) : resolve(here, "documents.json"), "utf8"));
 const font = (name) => pathToFileURL(resolve(root, "data/fonts", `${name}-Regular.ttf`)).href;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

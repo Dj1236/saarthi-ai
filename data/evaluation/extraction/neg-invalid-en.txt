@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT
+Tax Invoice
+Invoice No: INV-2026-0169
+Invoice Date: 31/02/2026
+Seller: Narmada Agro Supplies
+GSTIN: 23aelax0800d1z
+Buyer: Desai Kirana Bhandar
+Total Amount: 1,275.00
+Currency: INR

@@ -1,0 +1,8 @@
+SYNTHETIC TEST DOCUMENT
+Applicant Name: Ramesh Kumar Shah
+Date of Birth: 05/01/1990
+Mobile: 99829 22659
+Email: applicant0@example.com
+Address: 9 Lake View Society, Gandhinagar
+ID Type: PAN
+ID Number: BUYPU6436Z

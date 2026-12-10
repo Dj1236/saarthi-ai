@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT
+Tax Invoice
+Invoice No: INV-2026-0150
+Invoice Date: 13/04/2026
+विक्रेता: श्री गणेश ट्रेडर्स
+GSTIN: 32DZKBP0918Q1ZM
+क्रेता: पटेल हार्डवेयर स्टोर्स
+कुल राशि: 1,275.00
+Currency: INR
