@@ -193,6 +193,11 @@ export function DocumentDetail() {
                 </button>
               )
             )}
+            {latest && (latest.status === "completed" || latest.status === "partially_completed") && (
+              <Link to={`/documents/${id}/extract`} className="button-link">
+                Extract fields
+              </Link>
+            )}
           </div>
           {actionError && (
             <p role="alert" className="notice notice--error">

@@ -12,6 +12,10 @@ export type PageOut = components["schemas"]["PageOut"];
 export type PageDetail = components["schemas"]["PageDetail"];
 export type BlockOut = components["schemas"]["BlockOut"];
 export type EntityOut = components["schemas"]["EntityOut"];
+export type SchemaOut = components["schemas"]["SchemaOut"];
+export type ExtractionRunOut = components["schemas"]["ExtractionRunOut"];
+export type ExtractionDetail = components["schemas"]["ExtractionDetail"];
+export type FieldOut = components["schemas"]["FieldOut"];
 
 /** A run in one of these states will not change again (SPEC FR-JOB-1). */
 export const TERMINAL: readonly RunStatus[] = ["completed", "partially_completed", "failed", "cancelled"];
@@ -28,18 +32,26 @@ export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
   readonly requestId: string | null;
+  readonly details: Record<string, unknown>;
 
-  constructor(status: number, code: string, message: string, requestId: string | null) {
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    requestId: string | null,
+    details: Record<string, unknown> = {},
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
     this.requestId = requestId;
+    this.details = details;
   }
 }
 
 interface ErrorEnvelope {
-  error?: { code?: unknown; message?: unknown; request_id?: unknown };
+  error?: { code?: unknown; message?: unknown; request_id?: unknown; details?: unknown };
 }
 
 async function toApiError(response: Response): Promise<ApiError> {
@@ -53,7 +65,8 @@ async function toApiError(response: Response): Promise<ApiError> {
   const code = typeof body.error?.code === "string" ? body.error.code : "http_error";
   const message =
     typeof body.error?.message === "string" ? body.error.message : `Request failed (${response.status}).`;
-  return new ApiError(response.status, code, message, requestId);
+  const details = typeof body.error?.details === "object" && body.error.details !== null ? body.error.details : {};
+  return new ApiError(response.status, code, message, requestId, details as Record<string, unknown>);
 }
 
 export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
