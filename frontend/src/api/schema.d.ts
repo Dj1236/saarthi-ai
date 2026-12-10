@@ -457,8 +457,14 @@ export interface components {
             display_name: string;
             /** Id */
             id: string;
+            /** Inferred Language */
+            inferred_language?: string | null;
             latest_run_status: components["schemas"]["RunStatus"] | null;
             latest_version: components["schemas"]["VersionOut"];
+            /** Page Count */
+            page_count?: number | null;
+            /** Primary Language */
+            primary_language?: string | null;
         };
         /** DocumentOut */
         DocumentOut: {

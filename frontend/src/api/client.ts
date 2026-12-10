@@ -3,6 +3,20 @@ import type { components } from "./schema";
 export type Health = components["schemas"]["Health"];
 export type Stats = components["schemas"]["Stats"];
 export type RunStatus = components["schemas"]["RunStatus"];
+export type DocumentPage = components["schemas"]["DocumentPage"];
+export type DocumentListItem = components["schemas"]["DocumentListItem"];
+export type DocumentOut = components["schemas"]["DocumentOut"];
+export type UploadResult = components["schemas"]["UploadResult"];
+export type RunOut = components["schemas"]["RunOut"];
+export type PageOut = components["schemas"]["PageOut"];
+export type PageDetail = components["schemas"]["PageDetail"];
+export type BlockOut = components["schemas"]["BlockOut"];
+export type EntityOut = components["schemas"]["EntityOut"];
+
+/** A run in one of these states will not change again (SPEC FR-JOB-1). */
+export const TERMINAL: readonly RunStatus[] = ["completed", "partially_completed", "failed", "cancelled"];
+export const isActive = (status: RunStatus | null | undefined): boolean =>
+  status != null && !TERMINAL.includes(status);
 
 /** Run count for a status; the API returns every status, but the schema types it as a map. */
 export function runCount(stats: Stats, status: RunStatus): number {
@@ -52,4 +66,49 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
   }
   if (!response.ok) throw await toApiError(response);
   return (await response.json()) as T;
+}
+
+/** POST/PATCH with an optional JSON body; errors become ApiError like apiGet. */
+export async function apiSend<T>(method: "POST" | "PATCH", path: string, body?: unknown): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`, {
+      method,
+      headers: { Accept: "application/json", ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
+      body: body === undefined ? null : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(0, "network_error", "Cannot reach the Saarthi API. Is the backend running?", null);
+  }
+  if (!response.ok) throw await toApiError(response);
+  return (await response.json()) as T;
+}
+
+/** Multipart upload with progress (fetch has no upload progress, so this uses XHR). */
+export function uploadFile(path: string, file: File, onProgress: (fraction: number) => void): Promise<UploadResult> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `/api${path}`);
+    xhr.setRequestHeader("Accept", "application/json");
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(e.loaded / e.total);
+    };
+    xhr.onerror = () => {
+      reject(new ApiError(0, "network_error", "Cannot reach the Saarthi API. Is the backend running?", null));
+    };
+    xhr.onload = () => {
+      const response = new Response(xhr.responseText, {
+        status: xhr.status,
+        headers: { "x-request-id": xhr.getResponseHeader("x-request-id") ?? "" },
+      });
+      if (xhr.status >= 200 && xhr.status < 300) {
+        resolve(JSON.parse(xhr.responseText) as UploadResult);
+      } else {
+        void toApiError(response).then(reject);
+      }
+    };
+    const form = new FormData();
+    form.append("file", file);
+    xhr.send(form);
+  });
 }

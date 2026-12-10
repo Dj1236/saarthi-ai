@@ -10,6 +10,8 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 5173,
     strictPort: true,
+    // The self-hosted fonts live in the repo's data/fonts (OFL), outside the frontend root.
+    fs: { allow: [".", "../data/fonts"] },
     // Same-origin /api in the browser; the backend's Host allowlist accepts "localhost"/"127.0.0.1".
     proxy: { "/api": { target: API_TARGET, changeOrigin: false } },
   },

@@ -70,6 +70,10 @@ class DocumentListItem(BaseModel):
     created_at: datetime
     latest_version: VersionOut
     latest_run_status: RunStatus | None
+    # Of the latest run, for the library view (M4 PR 4.5); null before it has finished.
+    page_count: int | None = None
+    primary_language: str | None = None
+    inferred_language: str | None = None
 
 
 class DocumentPage(BaseModel):
@@ -287,7 +291,14 @@ def list_documents(
 
     latest_status = of_latest_run(ProcessingRun.status)
     stmt = (
-        select(Document, DocumentVersion, latest_status)
+        select(
+            Document,
+            DocumentVersion,
+            latest_status,
+            of_latest_run(ProcessingRun.page_count),
+            of_latest_run(ProcessingRun.primary_language),
+            of_latest_run(ProcessingRun.inferred_language),
+        )
         .join(
             DocumentVersion,
             and_(
@@ -322,8 +333,11 @@ def list_documents(
             created_at=d.created_at,
             latest_version=_version_out(v),
             latest_run_status=s,
+            page_count=pages,
+            primary_language=primary,
+            inferred_language=inferred,
         )
-        for d, v, s in rows[:limit]
+        for d, v, s, pages, primary, inferred in rows[:limit]
     ]
     next_cursor = None
     if len(rows) > limit:
