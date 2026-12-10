@@ -125,4 +125,21 @@ def test_no_sensitive_value_leaks_into_results_or_report() -> None:
 def test_checksum_is_never_called_identity_verification() -> None:
     text = DOC.read_text(encoding="utf-8").lower()
     for m in re.finditer(r"(identity|authenticity) verification", text):
-        assert "not" in text[max(0, m.start() - 60) : m.start()], m.group(0)
+        before = text[max(0, m.start() - 60) : m.start()].split()
+        assert {"not", "never"} & set(before), m.group(0)  # only ever as a denial
+
+
+infer = _load("run_infer_eval")
+INFER_DOC = ROOT / "docs" / "evaluation" / "INFERRED-LANGUAGE.md"
+
+
+def test_inferred_language_report_embeds_its_results() -> None:
+    """AC-4.8: the before (M3) and after (inferred) table is generated from committed JSON."""
+    text = INFER_DOC.read_text(encoding="utf-8")
+    [name] = re.findall(r"<!-- results:(\S+) -->", text)
+    res = json.loads((RESULTS / name).read_text())
+    assert infer.render_summary(res) in text
+    assert res["label"].startswith("SYNTHETIC, NOT REVIEWED, PRELIMINARY")
+    rows = res["rows"]
+    assert {r["set"] for r in rows} == {"M3 end-to-end", "M4 forms", "M4-PLAN §8 cases"}
+    assert any(r["known_limit"] for r in rows)  # Bhojpuri: disclosed, not fixed

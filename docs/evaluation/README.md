@@ -3,6 +3,8 @@
 > **All data here is SYNTHETIC and the results are preliminary.** There are 16 single-page documents, 80 inputs and 144 measured samples. The documents use clean layouts with one font per script, and the degradation is simulated. Real scans, photos and fonts will do worse. These numbers show what the pipeline does on easy inputs; they are not an accuracy claim.
 
 - M3 language evaluation (SYNTHETIC, not reviewed): [LANGUAGE.md](LANGUAGE.md)
+- M4 extraction evaluation (SYNTHETIC, not reviewed): [EXTRACTION.md](EXTRACTION.md)
+- M4 inferred document language (SYNTHETIC, not reviewed): [INFERRED-LANGUAGE.md](INFERRED-LANGUAGE.md)
 - What is measured, and how: [METRICS.md](METRICS.md)
 - How the dataset is built and regenerated: [DATASET.md](DATASET.md)
 - Raw per-sample output, including every predicted text: `results/<date>-<sha>.json`
