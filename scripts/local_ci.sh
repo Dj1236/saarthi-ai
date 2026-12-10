@@ -20,7 +20,7 @@ mkdir -p data/fonts && cp -R "$SRC"/data/fonts/. data/fonts/ 2>/dev/null || true
 job fresh-setup bash -c 'scripts/setup.sh && (cd backend && SAARTHI_PORT=8099 uv run python -m app > ../api.log 2>&1 &) &&
   for _ in $(seq 1 30); do curl -sf http://127.0.0.1:8099/api/health > health.json && break; sleep 1; done;
   pkill -f "SAARTHI_PORT=8099" ; lsof -ti tcp:8099 | xargs kill 2>/dev/null;
-  python3 -c "import json; h=json.load(open(\"health.json\")); assert h[\"database\"][\"status\"]==\"ok\", h; assert h[\"ocr\"][\"status\"] in (\"ok\",\"unavailable\"), h; print(\"health ok\", h[\"ocr\"][\"status\"])"'
+  python3 -c "import json; h=json.load(open(\"health.json\")); assert h[\"database\"][\"status\"]==\"ok\", h; assert h[\"ocr\"][\"status\"] in (\"available\",\"unavailable\"), h; print(\"health ok\", h[\"ocr\"][\"status\"])"'
 job backend bash -c 'cd backend && uv sync --locked -q && uv run ruff check . && uv run ruff format --check . &&
   uv run mypy && uv run pytest --cov -q && uv run python ../scripts/measure_detector.py --check &&
   uv run python ../scripts/measure_rss.py --runs 1 --check && uv run pip-audit'
