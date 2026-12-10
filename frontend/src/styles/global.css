@@ -102,3 +102,17 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .block__meta, .block__text { margin: 0; }
 .block__text { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 800px) { .page { grid-template-columns: 1fr; } }
+.workspace { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
+.table-scroll { overflow-x: auto; }
+.fields tbody tr[tabindex] { cursor: pointer; }
+.row--selected { background: #eef5fa; }
+.candidates td { padding-top: 0; }
+.review { white-space: nowrap; }
+.badge--llm { border-color: var(--warn); color: var(--warn); }
+.pill--field-extracted { color: var(--ok); }
+.pill--field-needs_review, .pill--field-partially_extracted, .pill--field-ambiguous { color: var(--warn); }
+.pill--field-invalid { color: var(--error); }
+.pill--field-missing { color: var(--muted); }
+.editor { width: 100%; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+.evidence .page { grid-template-columns: 1fr; }
+@media (max-width: 1000px) { .workspace { grid-template-columns: 1fr; } }

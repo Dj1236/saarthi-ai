@@ -12,6 +12,7 @@ export function Layout() {
             Dashboard
           </NavLink>
           <NavLink to="/documents">Documents</NavLink>
+          <NavLink to="/schemas">Schemas</NavLink>
         </nav>
       </header>
       <main className="content">
