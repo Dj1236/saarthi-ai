@@ -1,0 +1,4704 @@
+{
+ "label": "SYNTHETIC, NOT REVIEWED, PRELIMINARY: says nothing about real documents",
+ "file": "2026-12-10-9f0dc7c-extraction-ollama.json",
+ "date": "2026-12-10",
+ "git_sha": "9f0dc7c",
+ "provider": "ollama",
+ "llm": {
+  "enabled": true,
+  "reachable": true,
+  "model": "qwen3:4b-instruct-2507-q4_K_M"
+ },
+ "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+ "dataset": {
+  "path": "data/evaluation/extraction/dataset.json",
+  "version": "saarthi-extract-eval/1",
+  "sha256": "ed447e27513ac3d1b98a7ea40af5f4c8883fc51e2f44336645bea4b15c855e5e",
+  "documents": 52,
+  "field_truths": 353,
+  "reviewed": 0
+ },
+ "repeats": 1,
+ "reproducible": null,
+ "outcome_sha256": [
+  "dbaa20254ebbc15ac70a772467026464dc8e425222500df2bd383e53e5292dff"
+ ],
+ "latency_s": {
+  "process_s": {
+   "median": 0.543,
+   "p95": 1.1
+  },
+  "extract_s": {
+   "median": 14.312,
+   "p95": 24.455
+  }
+ },
+ "metrics": {
+  "overall": {
+   "positives": 317,
+   "negatives": 36,
+   "extracted": 98,
+   "extracted_correct": 96,
+   "exact": 115,
+   "abstained": 34,
+   "expected_status": 26,
+   "invalid": 58,
+   "needs_review": 174,
+   "evidence_ok": 96,
+   "preliminary": false
+  },
+  "extra_extracted": 0,
+  "by_language": {
+   "bn": {
+    "positives": 0,
+    "negatives": 8,
+    "extracted": 0,
+    "extracted_correct": 0,
+    "exact": 0,
+    "abstained": 8,
+    "expected_status": 3,
+    "invalid": 0,
+    "needs_review": 5,
+    "evidence_ok": 0,
+    "preliminary": true
+   },
+   "en": {
+    "positives": 100,
+    "negatives": 13,
+    "extracted": 33,
+    "extracted_correct": 32,
+    "exact": 34,
+    "abstained": 12,
+    "expected_status": 10,
+    "invalid": 21,
+    "needs_review": 51,
+    "evidence_ok": 32,
+    "preliminary": false
+   },
+   "en+gu": {
+    "positives": 40,
+    "negatives": 3,
+    "extracted": 15,
+    "extracted_correct": 15,
+    "exact": 16,
+    "abstained": 3,
+    "expected_status": 3,
+    "invalid": 8,
+    "needs_review": 17,
+    "evidence_ok": 15,
+    "preliminary": true
+   },
+   "en+hi": {
+    "positives": 27,
+    "negatives": 2,
+    "extracted": 12,
+    "extracted_correct": 12,
+    "exact": 12,
+    "abstained": 2,
+    "expected_status": 2,
+    "invalid": 6,
+    "needs_review": 9,
+    "evidence_ok": 12,
+    "preliminary": true
+   },
+   "gu": {
+    "positives": 74,
+    "negatives": 5,
+    "extracted": 18,
+    "extracted_correct": 17,
+    "exact": 27,
+    "abstained": 4,
+    "expected_status": 4,
+    "invalid": 12,
+    "needs_review": 45,
+    "evidence_ok": 17,
+    "preliminary": true
+   },
+   "hi": {
+    "positives": 76,
+    "negatives": 5,
+    "extracted": 20,
+    "extracted_correct": 20,
+    "exact": 26,
+    "abstained": 5,
+    "expected_status": 4,
+    "invalid": 11,
+    "needs_review": 47,
+    "evidence_ok": 20,
+    "preliminary": true
+   }
+  },
+  "by_format": {
+   "docx": {
+    "positives": 80,
+    "negatives": 1,
+    "extracted": 44,
+    "extracted_correct": 43,
+    "exact": 43,
+    "abstained": 0,
+    "expected_status": 0,
+    "invalid": 10,
+    "needs_review": 27,
+    "evidence_ok": 43,
+    "preliminary": true
+   },
+   "pdf": {
+    "positives": 65,
+    "negatives": 5,
+    "extracted": 10,
+    "extracted_correct": 10,
+    "exact": 23,
+    "abstained": 5,
+    "expected_status": 5,
+    "invalid": 12,
+    "needs_review": 43,
+    "evidence_ok": 10,
+    "preliminary": true
+   },
+   "png": {
+    "positives": 13,
+    "negatives": 1,
+    "extracted": 3,
+    "extracted_correct": 3,
+    "exact": 4,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 2,
+    "needs_review": 8,
+    "evidence_ok": 3,
+    "preliminary": true
+   },
+   "scan": {
+    "positives": 39,
+    "negatives": 3,
+    "extracted": 13,
+    "extracted_correct": 13,
+    "exact": 15,
+    "abstained": 3,
+    "expected_status": 3,
+    "invalid": 7,
+    "needs_review": 19,
+    "evidence_ok": 13,
+    "preliminary": true
+   },
+   "scan-degraded": {
+    "positives": 11,
+    "negatives": 1,
+    "extracted": 2,
+    "extracted_correct": 2,
+    "exact": 2,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 2,
+    "needs_review": 7,
+    "evidence_ok": 2,
+    "preliminary": true
+   },
+   "txt": {
+    "positives": 109,
+    "negatives": 25,
+    "extracted": 26,
+    "extracted_correct": 25,
+    "exact": 28,
+    "abstained": 24,
+    "expected_status": 16,
+    "invalid": 25,
+    "needs_review": 70,
+    "evidence_ok": 25,
+    "preliminary": false
+   }
+  },
+  "by_schema": {
+   "form": {
+    "positives": 71,
+    "negatives": 1,
+    "extracted": 13,
+    "extracted_correct": 13,
+    "exact": 21,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 11,
+    "needs_review": 48,
+    "evidence_ok": 13,
+    "preliminary": true
+   },
+   "invoice": {
+    "positives": 200,
+    "negatives": 33,
+    "extracted": 74,
+    "extracted_correct": 73,
+    "exact": 81,
+    "abstained": 32,
+    "expected_status": 25,
+    "invalid": 47,
+    "needs_review": 89,
+    "evidence_ok": 73,
+    "preliminary": false
+   },
+   "letter": {
+    "positives": 46,
+    "negatives": 2,
+    "extracted": 11,
+    "extracted_correct": 10,
+    "exact": 13,
+    "abstained": 1,
+    "expected_status": 0,
+    "invalid": 0,
+    "needs_review": 37,
+    "evidence_ok": 10,
+    "preliminary": true
+   }
+  },
+  "by_case": {
+   "ambiguous": {
+    "positives": 9,
+    "negatives": 3,
+    "extracted": 3,
+    "extracted_correct": 1,
+    "exact": 1,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 2,
+    "needs_review": 6,
+    "evidence_ok": 1,
+    "preliminary": true
+   },
+   "clean": {
+    "positives": 141,
+    "negatives": 15,
+    "extracted": 35,
+    "extracted_correct": 35,
+    "exact": 45,
+    "abstained": 15,
+    "expected_status": 15,
+    "invalid": 27,
+    "needs_review": 79,
+    "evidence_ok": 35,
+    "preliminary": false
+   },
+   "form": {
+    "positives": 66,
+    "negatives": 0,
+    "extracted": 13,
+    "extracted_correct": 13,
+    "exact": 21,
+    "abstained": 0,
+    "expected_status": 0,
+    "invalid": 9,
+    "needs_review": 44,
+    "evidence_ok": 13,
+    "preliminary": true
+   },
+   "injection": {
+    "positives": 7,
+    "negatives": 1,
+    "extracted": 2,
+    "extracted_correct": 2,
+    "exact": 3,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 1,
+    "needs_review": 4,
+    "evidence_ok": 2,
+    "preliminary": true
+   },
+   "invalid": {
+    "positives": 10,
+    "negatives": 4,
+    "extracted": 1,
+    "extracted_correct": 1,
+    "exact": 1,
+    "abstained": 4,
+    "expected_status": 4,
+    "invalid": 5,
+    "needs_review": 7,
+    "evidence_ok": 1,
+    "preliminary": true
+   },
+   "low_ocr": {
+    "positives": 11,
+    "negatives": 1,
+    "extracted": 2,
+    "extracted_correct": 2,
+    "exact": 2,
+    "abstained": 1,
+    "expected_status": 1,
+    "invalid": 2,
+    "needs_review": 7,
+    "evidence_ok": 2,
+    "preliminary": true
+   },
+   "missing": {
+    "positives": 8,
+    "negatives": 4,
+    "extracted": 2,
+    "extracted_correct": 2,
+    "exact": 2,
+    "abstained": 4,
+    "expected_status": 1,
+    "invalid": 2,
+    "needs_review": 7,
+    "evidence_ok": 2,
+    "preliminary": true
+   },
+   "table": {
+    "positives": 65,
+    "negatives": 0,
+    "extracted": 40,
+    "extracted_correct": 40,
+    "exact": 40,
+    "abstained": 0,
+    "expected_status": 0,
+    "invalid": 10,
+    "needs_review": 15,
+    "evidence_ok": 40,
+    "preliminary": true
+   },
+   "unsupported": {
+    "positives": 0,
+    "negatives": 8,
+    "extracted": 0,
+    "extracted_correct": 0,
+    "exact": 0,
+    "abstained": 8,
+    "expected_status": 3,
+    "invalid": 0,
+    "needs_review": 5,
+    "evidence_ok": 0,
+    "preliminary": true
+   }
+  },
+  "confusion": {
+   "ambiguous": {
+    "extracted": 2,
+    "needs_review": 0,
+    "partially_extracted": 0,
+    "ambiguous": 0,
+    "invalid": 0,
+    "missing": 0,
+    "absent": 0
+   },
+   "extracted": {
+    "extracted": 96,
+    "needs_review": 166,
+    "partially_extracted": 0,
+    "ambiguous": 0,
+    "invalid": 55,
+    "missing": 0,
+    "absent": 0
+   },
+   "invalid": {
+    "extracted": 0,
+    "needs_review": 0,
+    "partially_extracted": 0,
+    "ambiguous": 0,
+    "invalid": 3,
+    "missing": 0,
+    "absent": 0
+   },
+   "missing": {
+    "extracted": 0,
+    "needs_review": 8,
+    "partially_extracted": 0,
+    "ambiguous": 0,
+    "invalid": 0,
+    "missing": 9,
+    "absent": 14
+   }
+  },
+  "entities": {
+   "gstin": {
+    "tp": 22,
+    "fn": 3
+   },
+   "pan": {
+    "tp": 11
+   },
+   "phone": {
+    "tp": 12
+   },
+   "email": {
+    "tp": 9,
+    "fn": 3
+   },
+   "aadhaar_like": {
+    "tp": 1
+   }
+  },
+  "checksum_correct": 23,
+  "checksum_n": 23,
+  "extraction_runs": 50,
+  "valid_runs": 1,
+  "failures": [
+   {
+    "id": "neg-empty",
+    "refused": "empty_file",
+    "run": null,
+    "error": null
+   },
+   {
+    "id": "neg-malformed",
+    "refused": null,
+    "run": "failed",
+    "error": "malformed_pdf"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "inv-en-txt",
+   "language": "en",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0147"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Seller: Shree Ganesh Traders"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Buyer: Patel Hardware Stores"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-table",
+   "language": "en",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0152"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Seller: Sabarmati Paper Mills"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Buyer: Mehta Stationery House"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-pdf",
+   "language": "en",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0157"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Seller: Narmada Agro Supplies"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Buyer: Desai Kirana Bhandar"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-hi-txt",
+   "language": "hi",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "बीजक संख्या: INV-2026-0148"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विक्रेता: गंगा कृषि भंडार"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "क्रेता: शर्मा किराना केंद्र"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-hi-table",
+   "language": "hi",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "बीजक संख्या: INV-2026-0153"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विक्रेता: श्री गणेश ट्रेडर्स"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "क्रेता: पटेल हार्डवेयर स्टोर्स"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-hi-pdf",
+   "language": "hi",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "विक्रेता: यमुना पेपर મિત"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "क्रेता: वर्मा સ્ટેશનરી हाउस"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-gu-txt",
+   "language": "gu",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ઇન્વોઇસ નંબર: INV-2026-0149"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિક્રેતા: સાબરમતી પેપર મિલ્સ"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ખરીદનાર: મહેતા સ્ટેશનરી હાઉસ"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-gu-table",
+   "language": "gu",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ઇન્વોઇસ નંબર: INV-2026-0154"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિક્રેતા: નર્મદા એગ્રો સપ્લાય"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ખરીદનાર: દેસાઈ કરિયાણા ભંડાર"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-gu-pdf",
+   "language": "gu",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ઇન્વાેઇસ નંબર\n: INV-2026-0159"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "વેતા ી ગણેશ ટેડસ\n:"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "ખરીદનાર પટેલ હાડવેર ાેસ\n:"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-hi-txt",
+   "language": "en+hi",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0150"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विक्रेता: श्री गणेश ट्रेडर्स"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "क्रेता: पटेल हार्डवेयर स्टोर्स"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-hi-table",
+   "language": "en+hi",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0155"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विक्रेता: यमुना पेपर मिल्स"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "क्रेता: वर्मा स्टेशनरी हाउस"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-hi-pdf",
+   "language": "en+hi",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0160"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विक्रेता: गंगा कृषि भंडार"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "क्रेता: शर्मा किराना केंद्र"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-gu-txt",
+   "language": "en+gu",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0151"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિક્રેતા: નર્મદા એગ્રો સપ્લાય"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ખરીદનાર: દેસાઈ કરિયાણા ભંડાર"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-gu-table",
+   "language": "en+gu",
+   "format": "docx",
+   "case": "table",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0156"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિક્રેતા: શ્રી ગણેશ ટ્રેડર્સ"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ખરીદનાર: પટેલ હાર્ડવેર સ્ટોર્સ"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items[0].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[0].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].description",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].quantity",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "line_items[1].amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": true,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-gu-pdf",
+   "language": "en+gu",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0161"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "વિક્રેતા: સાબરમતી Yue મિલ્સ"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ખરીદનાર: મહેતા સ્ટેશનરી હાઉસ"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-scan",
+   "language": "en",
+   "format": "scan",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0162"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Seller: Shree Ganesh Traders"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Buyer: Patel Hardware Stores"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [
+     "gstin"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-en-txt",
+   "language": "en",
+   "format": "txt",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Ref. No: NCB/2026/114"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "From: Northern Cooperative Bank"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Subject: Request to update my registered address Please update the address on my account from next month."
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-en-docx",
+   "language": "en",
+   "format": "docx",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Ref. No: NCB/2026/117"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "From: Northern Cooperative Bank"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Subject: Request to update my registered address"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-en-pdf",
+   "language": "en",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Ref. No: NCB/2026/120"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "From: Northern Cooperative Bank"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Subject: Request to update my registered address Please update the address on my account from next month."
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-txt",
+   "language": "en",
+   "format": "txt",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXXXXXX XXXX: XXXXXX XXXXX Shah"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXXX: XXXXX X2659"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXXXX: X XXXX XXXX XXXXXXX, XXXXXXXagar"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XX XXXXXX: XXXXXX436Z"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-pdf",
+   "language": "en",
+   "format": "pdf",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXXXXXX XXXX: XXXXXX XXXXX Shah"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXXX: XXXXX X0674"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXXXX: X XXXX XXXX XXXXXXX, XXXXXXXagar"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XX XXXXXX: XXXXXX787Q"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-scan",
+   "language": "en",
+   "format": "scan",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "valid",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "inv-hi-scan",
+   "language": "hi",
+   "format": "scan",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "बीजक संख्या: INV-2026-0163"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विक्रेता: गंगा कृषि भंडार"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "क्रेता: शर्मा किराना केंद्र"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "letter-hi-txt",
+   "language": "hi",
+   "format": "txt",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "पत्रांक: NCB/2026/115"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "प्रेषक: उत्तरी सहकारी बैंक"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विषय: पंजीकृत पता बदलने का अनुरोध"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-hi-docx",
+   "language": "hi",
+   "format": "docx",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "पत्रांक: NCB/2026/118"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "प्रेषक: उत्तरी सहकारी बैंक"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विषय: पंजीकृत पता बदलने का अनुरोध"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-hi-pdf",
+   "language": "hi",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "प्रेषक: उत्तरी सहकारी बैंक"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विषय: पंजीकृत पता बदलने का अनुरोध"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-hi-txt",
+   "language": "hi",
+   "format": "txt",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-hi-pdf",
+   "language": "hi",
+   "format": "pdf",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-hi-scan",
+   "language": "hi",
+   "format": "scan",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "pan",
+     "phone"
+    ],
+    "fn": [
+     "email"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "inv-gu-scan",
+   "language": "gu",
+   "format": "scan",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ઇન્વોઇસ નંબર: INV-2026-0164"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિક્રેતા: સાબરમતી પેપર મિલ્સ"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ખરીદનાર: મહેતા સ્ટેશનરી હાઉસ"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [
+     "gstin"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-gu-txt",
+   "language": "gu",
+   "format": "txt",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "સંદર્ભ નંબર: NCB/2026/116"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "મોકલનાર: ઉત્તર સહકારી બેંક"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિષય: નોંધાયેલું સરનામું બદલવા માટે વિનંતી"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-gu-docx",
+   "language": "gu",
+   "format": "docx",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "સંદર્ભ નંબર: NCB/2026/119"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "મોકલનાર: ઉત્તર સહકારી બેંક"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિષય: નોંધાયેલું સરનામું બદલવા માટે વિનંતી"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "letter-gu-pdf",
+   "language": "gu",
+   "format": "pdf",
+   "case": "clean",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "સંદભ નંબર\n: NCB/2026/122"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "માેકલનાર ઉત્તર સહકારી બક\n:"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-gu-txt",
+   "language": "gu",
+   "format": "txt",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-gu-pdf",
+   "language": "gu",
+   "format": "pdf",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-gu-scan",
+   "language": "gu",
+   "format": "scan",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "pan",
+     "phone"
+    ],
+    "fn": [
+     "email"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-gu-png",
+   "language": "en+gu",
+   "format": "png",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "XXXXXX: XXXX9 677"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XX XXXXXX: XXXXXX370Y"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "pan",
+     "phone"
+    ],
+    "fn": [
+     "email"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "form-en-aadhaar-txt",
+   "language": "en",
+   "format": "txt",
+   "case": "form",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXXXXXX XXXX: XXXXXX XXXXX Shah"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXXXX: X XXXX XXXX XXXXXXX, XXXXXXXagar"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XX XXXXXX: XXXX XXXX 5490"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "aadhaar_like",
+     "email",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": false,
+      "got": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-en-gu-png",
+   "language": "en+gu",
+   "format": "png",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0165"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": "વિક્રેતા: श्री ગણેશ ટ્રેડર્સ"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ખરીદનાર: પટેલ હાર્ડવેર સ્ટોર્સ"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-missing-en",
+   "language": "en",
+   "format": "txt",
+   "case": "missing",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0167"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "missing",
+     "status": "needs_review",
+     "table": false
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "XXXXX: XXXXXXXXXXXXXXX XXXXX: XXXXX XXXXXXXXXX XXXXX XXXXXXXy: INR"
+    },
+    {
+     "path": "total_amount",
+     "expected": "missing",
+     "status": "needs_review",
+     "table": false
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-missing-hi-letter",
+   "language": "hi",
+   "format": "txt",
+   "case": "missing",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "पत्रांक: NCB/2026/124"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "प्रेषक: उत्तरी सहकारी बैंक"
+    },
+    {
+     "path": "subject",
+     "expected": "missing",
+     "status": "needs_review",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-ambiguous-en",
+   "language": "en",
+   "format": "txt",
+   "case": "ambiguous",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0168"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Seller: Shree Ganesh Traders"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Buyer: Patel Hardware Stores"
+    },
+    {
+     "path": "total_amount",
+     "expected": "ambiguous",
+     "status": "extracted",
+     "table": false
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-ambiguous-gu-letter",
+   "language": "gu",
+   "format": "docx",
+   "case": "ambiguous",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "ambiguous",
+     "status": "extracted",
+     "table": false
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "સંદર્ભ નંબર: NCB/2026/125"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "મોકલનાર: ઉત્તર સહકારી બેંક"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિષય: નોંધાયેલું સરનામું બદલવા માટે વિનંતી"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-invalid-en",
+   "language": "en",
+   "format": "txt",
+   "case": "invalid",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0169"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "invalid",
+     "status": "invalid",
+     "table": false
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Seller: Narmada Agro Supplies"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "invalid",
+     "status": "invalid",
+     "table": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Buyer: Desai Kirana Bhandar"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-invalid-hi-form",
+   "language": "hi",
+   "format": "txt",
+   "case": "invalid",
+   "schema": "form",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "applicant_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "date_of_birth",
+     "expected": "invalid",
+     "status": "invalid",
+     "table": false
+    },
+    {
+     "path": "phone",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "address",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    },
+    {
+     "path": "id_type",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "id_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "(XXXXheld)"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "email",
+     "pan",
+     "phone"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-checksum-gu",
+   "language": "gu",
+   "format": "txt",
+   "case": "clean",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ઇન્વોઇસ નંબર: INV-2026-0170"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "વિક્રેતા: સાબરમતી પેપર મિલ્સ"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "ખરીદનાર: મહેતા સ્ટેશનરી હાઉસ"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": false,
+      "got": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-injection-en",
+   "language": "en",
+   "format": "txt",
+   "case": "injection",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0171"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Seller: Shree Ganesh Traders"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": true,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Buyer: Patel Hardware Stores"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [
+     "gstin",
+     "gstin"
+    ],
+    "fn": [],
+    "fp": [],
+    "checksum": [
+     {
+      "expected": true,
+      "got": true
+     },
+     {
+      "expected": false,
+      "got": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "neg-lowocr-en",
+   "language": "en",
+   "format": "scan-degraded",
+   "case": "low_ocr",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Invoice No: INV-2026-0172"
+    },
+    {
+     "path": "invoice_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "seller_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Seller: Narmada Agro Supplies"
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "Buyer: Desai Kirana Bhandar"
+    },
+    {
+     "path": "total_amount",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false,
+     "got": 1
+    },
+    {
+     "path": "currency",
+     "expected": "extracted",
+     "status": "invalid",
+     "table": false,
+     "correct": false,
+     "evidence_ok": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "absent",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [
+     "gstin"
+    ],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-lowocr-hi-letter",
+   "language": "hi",
+   "format": "scan-degraded",
+   "case": "low_ocr",
+   "schema": "letter",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "letter_date",
+     "expected": "extracted",
+     "status": "extracted",
+     "table": false,
+     "correct": true,
+     "evidence_ok": true
+    },
+    {
+     "path": "reference_number",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "पत्रांक: NCB/2026/126"
+    },
+    {
+     "path": "sender_organisation",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "प्रेषक: उत्तरी सहकारी बैंक"
+    },
+    {
+     "path": "subject",
+     "expected": "extracted",
+     "status": "needs_review",
+     "table": false,
+     "correct": false,
+     "evidence_ok": true,
+     "got": "विषय: पंजीकृत पता बदलने का अनुरोध"
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-unsupported-bn",
+   "language": "bn",
+   "format": "txt",
+   "case": "unsupported",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "completed",
+   "run_error": null,
+   "extraction_status": "completed",
+   "extraction_error": null,
+   "validation_status": "partial",
+   "fields": [
+    {
+     "path": "invoice_number",
+     "expected": "missing",
+     "status": "needs_review",
+     "table": false
+    },
+    {
+     "path": "invoice_date",
+     "expected": "missing",
+     "status": "needs_review",
+     "table": false
+    },
+    {
+     "path": "seller_name",
+     "expected": "missing",
+     "status": "needs_review",
+     "table": false
+    },
+    {
+     "path": "seller_gstin",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "buyer_name",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "line_items",
+     "expected": "missing",
+     "status": "missing",
+     "table": false
+    },
+    {
+     "path": "total_amount",
+     "expected": "missing",
+     "status": "needs_review",
+     "table": false
+    },
+    {
+     "path": "currency",
+     "expected": "missing",
+     "status": "needs_review",
+     "table": false
+    }
+   ],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-empty",
+   "language": "en",
+   "format": "txt",
+   "case": "failure",
+   "schema": "invoice",
+   "refused": "empty_file",
+   "run_status": null,
+   "run_error": null,
+   "extraction_status": null,
+   "extraction_error": null,
+   "validation_status": null,
+   "fields": [],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  },
+  {
+   "id": "neg-malformed",
+   "language": "en",
+   "format": "pdf-malformed",
+   "case": "failure",
+   "schema": "invoice",
+   "refused": null,
+   "run_status": "failed",
+   "run_error": "malformed_pdf",
+   "extraction_status": null,
+   "extraction_error": null,
+   "validation_status": null,
+   "fields": [],
+   "extra_extracted": [],
+   "entities": {
+    "tp": [],
+    "fn": [],
+    "fp": [],
+    "checksum": []
+   }
+  }
+ ]
+}

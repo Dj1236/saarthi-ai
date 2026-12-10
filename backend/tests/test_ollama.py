@@ -181,16 +181,26 @@ def test_ungrounded_values_need_review_and_never_carry_evidence() -> None:
 
 
 def test_line_items_from_suggestions_are_renumbered_and_grounded() -> None:
-    blocks = [SourceBlock("t", 1, "Rice 25kg 2 2,400.00\nDal 5 1,250")]
+    text = "Description Qty Amount\nRice 25kg 2 2,400.00\nDal 5 1,250"
+    table: list[list[str | None]] = [
+        ["Description", "Qty", "Amount"],
+        ["Rice 25kg", "2", "2,400.00"],
+        ["Dal", "5", "1,250"],
+    ]
     suggestions = {
         "line_items[3].description": ("Rice 25kg", "Rice 25kg"),
         "line_items[3].amount": (2400, "2,400.00"),
         "line_items[7].description": ("Dal", "Dal"),
     }
+    blocks = [SourceBlock("t", 1, text, table=table)]
     fields = _by_path(extract_suggested(INVOICE, blocks, suggestions, METHOD))
     assert fields["line_items[0].amount"]["value"] == 2400.0
     assert fields["line_items[1].description"]["status"] == "extracted"
     assert fields["line_items[1]"]["status"] == "partially_extracted"  # amount is required
+    # The same quotes from plain text are real but not table cells: review, never accepted.
+    plain = _by_path(extract_suggested(INVOICE, [SourceBlock("t", 1, text)], suggestions, METHOD))
+    assert plain["line_items[0].amount"]["status"] == "needs_review"
+    assert plain["line_items[0].amount"]["validation_errors"][0]["type"] == "not_a_field"
 
 
 def test_parse_rejects_malformed_output() -> None:

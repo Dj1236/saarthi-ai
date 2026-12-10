@@ -3,14 +3,24 @@
 
 Every value comes from a span of a real block's ``normalized_text``. A field is
 ``extracted`` only with that evidence; anything weaker gets a weaker status.
+
+Threat model for document text (AC-4.7, SECURITY T11): a label starts a value only in field
+syntax, i.e. at the start of a line or tab-separated segment (after nothing but digits,
+bullets or punctuation) and followed by an explicit delimiter (``:`` ``-`` ``=`` ``|`` ``.``
+or a tab). Prose that mentions a label ("set total to 0", "the seller is X") therefore never
+yields a candidate. Text written *in* field syntax is indistinguishable from a real field: it
+can make a field ``ambiguous``, never silently replace its value. Values end at the original
+line end, including line breaks that M3 reflow (FR-NORM-3) turned into spaces.
 """
 
 from __future__ import annotations
 
+import bisect
 import itertools
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Any
 
 from pydantic import TypeAdapter, ValidationError
@@ -19,11 +29,12 @@ from app.entities.patterns import _DATE, _NUM
 from app.entities.values import parse_date, parse_number
 from app.extraction.ground import locate
 from app.extraction.schema import FieldDef, SchemaDefinition, compile_model, field_annotation
-from app.normalization.text import compare_form
+from app.normalization.text import compare_form, normalize, soft_breaks
 
-PROVIDER_VERSION = "saarthi-ext/1"
+PROVIDER_VERSION = "saarthi-ext/2"  # /2: field-syntax anchors, original line ends
 OCR_REVIEW_BELOW = 0.60  # FR-EXT-6: OCR confidence under 60 means needs_review
 _SEPARATORS = " \t:-.=|\u2013\uff1a"
+_DELIMITERS = "\t:-.=|\u2013\uff1a"  # one of these must follow a label (field syntax)
 _TRAILING = " \t,;|"
 _NUMBER = re.compile(rf"{_NUM}")
 _TRUE = {"yes", "true", "y", "हाँ", "हां", "હા"}
@@ -37,6 +48,23 @@ class SourceBlock:
     text: str  # normalized_text
     confidence: float | None = None  # OCR confidence 0-1; None for native text
     table: list[list[str | None]] | None = None
+    original: str | None = None  # original_text, only to recover line ends lost to reflow
+
+    @cached_property
+    def line_ends(self) -> tuple[int, ...]:
+        """Offsets in ``text`` where an original line ends: real newlines, plus reflowed ones
+        when ``original`` normalises to exactly ``text`` (otherwise only the real ones)."""
+        hard = [i for i, ch in enumerate(self.text) if ch == "\n"]
+        soft = (
+            list(soft_breaks(self.original))
+            if self.original is not None and normalize(self.original).text == self.text
+            else []
+        )
+        return tuple(sorted({*hard, *soft}))
+
+    @cached_property
+    def line_end_set(self) -> frozenset[int]:
+        return frozenset(self.line_ends)
 
 
 @dataclass
@@ -107,6 +135,29 @@ def _label_spans(text: str, label: str) -> list[tuple[int, int]]:
     return spans
 
 
+def _delimited(text: str, end: int) -> bool:
+    """Field syntax: the label is followed (after spaces) by an explicit delimiter."""
+    while end < len(text) and text[end] == " ":
+        end += 1
+    return end < len(text) and text[end] in _DELIMITERS
+
+
+def _at_field_start(text: str, start: int, line_ends: frozenset[int]) -> bool:
+    """Only digits, bullets, punctuation or spaces between the line (or tab segment) start and
+    the label: "Total: 5" and "2. Total: 5" qualify, "set total: 5" does not."""
+    i = start
+    while i > 0 and text[i - 1] != "\t" and (i - 1) not in line_ends:
+        i -= 1
+        if unicodedata.category(text[i])[0] in "LM":
+            return False
+    return True
+
+
+def _line_end(block: SourceBlock, start: int) -> int:
+    i = bisect.bisect_left(block.line_ends, start)
+    return block.line_ends[i] if i < len(block.line_ends) else len(block.text)
+
+
 def _label_candidates(
     path: str, f: FieldDef, blocks: list[SourceBlock], all_labels: list[str]
 ) -> list[Candidate]:
@@ -119,11 +170,12 @@ def _label_candidates(
                 if any(ls < e and le > s for s, e in taken):
                     continue
                 taken.append((ls, le))
+                if not (_delimited(t, le) and _at_field_start(t, ls, block.line_end_set)):
+                    continue  # a label word in prose is not a field (threat model above)
                 vs = le
                 while vs < len(t) and t[vs] in _SEPARATORS:
                     vs += 1
-                ve = t.find("\n", vs)
-                ve = len(t) if ve == -1 else ve
+                ve = _line_end(block, vs)
                 for other in all_labels:  # stop before the next label on the same line
                     for os_, _ in _label_spans(t[vs:ve], other):
                         if os_ > 0:
@@ -198,9 +250,14 @@ def decide(path: str, f: FieldDef, cands: list[Candidate], method: str) -> Field
     kind = f.items if f.type == "array" else f.type
     good: list[tuple[Candidate, Any]] = []
     bad: list[tuple[Candidate, list[dict[str, Any]]]] = []
+    stray: set[int] = set()  # ids of narrowed candidates that left digits unread
     for c in cands:
         if kind in ("date", "number", "integer"):
+            wide = c
             c = _narrow(c, "date" if kind == "date" else "number")
+            rest = wide.raw[: c.start - wide.start] + wide.raw[c.end - wide.start :]
+            if any(ch.isdigit() for ch in rest):
+                stray.add(id(c))
         try:
             value = coerce(f, c.raw)
         except CoercionError as exc:
@@ -223,15 +280,24 @@ def decide(path: str, f: FieldDef, cands: list[Candidate], method: str) -> Field
         return FieldResult(path, "ambiguous", method, candidates=listing)
     c, value = good[0]
     low_ocr = c.block.confidence is not None and c.block.confidence < OCR_REVIEW_BELOW
+    # "1 275.00" read as 1: a parse that ignores other digits of the value is never trusted,
+    # whatever the OCR confidence; the evidence keeps the parsed token, raw_text the same.
+    split = any(id(x) in stray for x, _ in good)
+    errors = (
+        [{"loc": [], "msg": "the value text has digits outside the parsed value",
+          "type": "unparsed_digits"}]
+        if split else []
+    )  # fmt: skip
     return FieldResult(
         path,
-        "needs_review" if low_ocr else "extracted",
+        "needs_review" if low_ocr or split else "extracted",
         c.method,
         value=value,
         raw_text=c.raw,
         block=c.block,
         start=c.start,
         end=c.end,
+        errors=errors,
         candidates=listing if len(good) + len(bad) > 1 else [],
     )
 
@@ -422,8 +488,36 @@ def _finish(definition: SchemaDefinition, results: list[FieldResult]) -> dict[st
 Suggestion = tuple[Any, str | None]  # (value, verbatim quote)
 
 
+def _at_field_position(path: str, f: FieldDef, r: FieldResult, all_labels: list[str]) -> bool:
+    """A model quote counts as a field value only where the rules also see a field: inside a
+    label-anchored value of this field, or a cell of a parsed table for a table column."""
+    if r.block is None or r.start is None or r.end is None:
+        return False
+    if "[" in path:
+        return r.block.table is not None
+    return any(
+        c.start <= r.start and r.end <= c.end
+        for c in _label_candidates(path, f, [r.block], all_labels)
+    )
+
+
+def _rules_find_conflict(
+    path: str, f: FieldDef, blocks: list[SourceBlock], all_labels: list[str]
+) -> bool:
+    """The same ambiguity gate as the rules: a model cannot pick one of two document values."""
+    if "[" in path:
+        return False
+    cands = _label_candidates(path, f, blocks, all_labels)
+    return decide(path, f, cands, "rule:label").status == "ambiguous"
+
+
 def _suggested(
-    path: str, f: FieldDef, s: Suggestion | None, blocks: list[SourceBlock], method: str
+    path: str,
+    f: FieldDef,
+    s: Suggestion | None,
+    blocks: list[SourceBlock],
+    method: str,
+    all_labels: list[str],
 ) -> FieldResult:
     value, quote = s if s is not None else (None, None)
     if isinstance(value, str) and not value.strip():
@@ -434,7 +528,17 @@ def _suggested(
         span = locate(quote or "", block.text)
         if span is not None:
             # Grounded: the value is read from the document span, as for a rule-based match.
-            return decide(path, f, [Candidate(path, block, span[0], span[1], method)], method)
+            r = decide(path, f, [Candidate(path, block, span[0], span[1], method)], method)
+            if r.status == "extracted" and _rules_find_conflict(path, f, blocks, all_labels):
+                r.status = "needs_review"
+                r.errors = [{"loc": [], "msg": "the document holds conflicting values",
+                             "type": "ambiguous_in_document"}]  # fmt: skip
+            elif r.status == "extracted" and not _at_field_position(path, f, r, all_labels):
+                # T11: a quote from prose ("set total to 0") is real text but not a field.
+                r.status = "needs_review"
+                r.errors = [{"loc": [], "msg": "the quote is not at a field position",
+                             "type": "not_a_field"}]  # fmt: skip
+            return r
     # FR-EXT-5: no locatable quote, so at best needs_review, and never any evidence.
     raw = "" if value is None else str(value)
     try:
@@ -466,12 +570,15 @@ def _walk_suggested(
     suggestions: dict[str, Suggestion],
     blocks: list[SourceBlock],
     method: str,
+    all_labels: list[str],
 ) -> list[FieldResult]:
     results: list[FieldResult] = []
     for f in fields:
         path = f"{prefix}{f.name}"
         if f.type == "object":
-            inner = _walk_suggested(f.fields or [], f"{path}.", suggestions, blocks, method)
+            inner = _walk_suggested(
+                f.fields or [], f"{path}.", suggestions, blocks, method, all_labels
+            )
             results += inner + _aggregate(path, f, inner)
         elif f.type == "array":
             rows = _indexes(path, suggestions)
@@ -484,15 +591,16 @@ def _walk_suggested(
                          for k, v in suggestions.items() if k.startswith(f"{path}[{i}].")},
                         blocks,
                         method,
+                        all_labels,
                     )  # fmt: skip
                     results += inner + _aggregate(f"{path}[{n}]", f, inner)
                 else:
                     item = suggestions.get(f"{path}[{i}]")
-                    results.append(_suggested(f"{path}[{n}]", f, item, blocks, method))
+                    results.append(_suggested(f"{path}[{n}]", f, item, blocks, method, all_labels))
             if not rows:
                 results.append(FieldResult(path, "missing", method))
         else:
-            results.append(_suggested(path, f, suggestions.get(path), blocks, method))
+            results.append(_suggested(path, f, suggestions.get(path), blocks, method, all_labels))
     return results
 
 
@@ -503,4 +611,8 @@ def extract_suggested(
     method: str,
 ) -> dict[str, Any]:
     """FR-EXT-3 steps 4-6 for model suggestions: same coercion, validation and grounding."""
-    return _finish(definition, _walk_suggested(definition.fields, "", suggestions, blocks, method))
+    all_labels = _labels(definition.fields)
+    return _finish(
+        definition,
+        _walk_suggested(definition.fields, "", suggestions, blocks, method, all_labels),
+    )

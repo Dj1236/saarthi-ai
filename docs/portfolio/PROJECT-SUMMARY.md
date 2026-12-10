@@ -1,135 +1,80 @@
 # Saarthi AI: project summary
 
-**Status (2026-12-08):**
-- **M1 (engineering foundation): complete.** The project owner accepted it at its milestone handover, before M2 started. The repository has no separate committed M1 approval record.
-- **M2 (ingestion and parsing): complete.** It passed the M2 acceptance gate recorded in [docs/acceptance/M2-ACCEPTANCE.md](../acceptance/M2-ACCEPTANCE.md). That gate covers M2 only.
-- **M3 (multilingual normalisation and language detection): complete**, PRs #19 and #22–#27. The evidence is in [M3-ACCEPTANCE.md](../acceptance/M3-ACCEPTANCE.md). Language results are from a SYNTHETIC set that has not been reviewed, and `language_confidence` is an uncalibrated detector score.
-- **M4: not started.** M4 is structured extraction, entities and the product UI.
-- **The RAG / Q&A half: not started.**
+**Status (2026-12-10): first half complete and frozen at tag `first-half-final`.** M1 to M4 are done. The evidence is in [docs/acceptance/](../acceptance/), and M4 is recorded in [M4-ACCEPTANCE.md](../acceptance/M4-ACCEPTANCE.md), which lists every PASS, PARTIAL and limitation. The second half (retrieval, grounded Q&A) is not started.
 
-**How it was built:** with AI coding assistance (Claude Code), under the author's specification, direction and review. The author defined the requirements and specification and set the constraints (₹0 budget, local only, no AGPL). The AI assistant proposed the M2 plan and its architecture decisions (D1–D6); the author approved them. The author then authorised the assistant to merge M2 PRs on its own, under explicit conditions: all CI checks green, M2 scope only, no direct commits to `main`. GitHub records no formal PR reviews. PRs #7–#13 carry "Review log" comments posted under the author's GitHub account; the AI assistant wrote and posted them as part of its merge workflow. They are ordinary comments, not GitHub reviews, and do not record a human code review. The author reviewed the acceptance evidence and the outcomes. The AI assistant wrote most of the code, tests and documents. Every number in these portfolio documents comes from a committed file or a CI run named next to it.
+**How it was built:** with AI coding assistance (Claude Code), under the author's specification, direction and review.
+- **The author** defined the requirements and constraints (₹0, local only, no AGPL), approved each milestone plan and decision, and reviewed the acceptance evidence.
+- **The AI assistant** wrote most of the code, tests and documents. It merged PRs under explicit conditions set by the author.
+- **Review:** GitHub records no formal PR reviews.
+- **CI:** the last M4 PRs were merged on a local mirror of the 5 CI jobs, with the owner's approval, because GitHub Actions could not start jobs (account billing). Their logs are recorded.
 
-## Problem
+## What it does
 
-Indian organisations handle documents that mix English, Hindi and Gujarati. They arrive as native PDFs, scans, Word files and phone photos. Generic "chat with your PDF" tools have three problems:
-- they lose track of which page a piece of text came from
-- they quietly corrupt Indic text through broken PDF font mappings
-- they present guesses as facts
+It is a local, ₹0, CPU-only document-intelligence platform for English, Hindi and Gujarati. Supported inputs are PDF (native and scanned), DOCX, TXT, PNG and JPEG.
 
-## Purpose and target use
+1. **Ingest:**
+   - Content-sniffed type checks, size and decompression-bomb limits.
+   - SHA-256 dedupe, versioning and reprocessing with full run history.
+2. **Parse:**
+   - Page and block provenance; Tesseract OCR (`eng+hin+guj`) for scans and images.
+   - Native PDF pages whose text layer is garbled are routed to OCR.
+   - Every parse runs in a killable child process (2 GiB `RLIMIT_AS`, timeouts, one retry, cancellation, crash recovery).
+3. **Normalise and detect:**
+   - Script-safe normalisation keeps `original_text` and never strips ZWJ/ZWNJ.
+   - Per-block language with mixed-language shares.
+   - A separate *inferred* page and document language for form-like pages.
+4. **Entities:** GSTIN, PAN, Aadhaar-like numbers, phone, email, dates, money, IFSC and document numbers.
+   - Sensitive values are masked by default in the API, UI, logs and evaluation output.
+   - GSTIN and Verhoeff checksums are **format checks only**, never identity or authenticity verification.
+5. **Schema-based extraction:**
+   - User-defined JSON schemas (nested objects, tables as arrays, enums, dates, numbers).
+   - Every value is `extracted`, `missing`, `ambiguous`, `invalid`, `needs_review` or `partially_extracted`.
+   - A value is `extracted` only with verified evidence: block, page and exact span, re-checked against the DB before it is stored.
+6. **Optional local model:** Ollama `qwen3:4b-instruct-2507-q4_K_M`, off by default, loopback only, no fallback.
+   - Model values pass the same grounding, schema, field-position and ambiguity gates.
+   - They are labelled as suggestions.
+7. **Review UI** (React):
+   - Library, upload and document views.
+   - An extraction workspace: select a field to see its source block highlighted; accept or reject with keyboard support.
+   - A schema editor.
 
-Saarthi AI is a **local-first, ₹0** document-ingestion foundation for a single operator on a laptop. It:
-- turns PDF, DOCX, TXT, PNG and JPEG into pages and text blocks
-- records where each block came from
-- records how the text was obtained: native PDF text, DOCX XML, plain text or Tesseract OCR
+## Evaluation (SYNTHETIC, NOT REVIEWED, PRELIMINARY)
 
-Everything runs offline on CPU. No document leaves the machine.
+All data was generated by the assistant and checked by no one. Nothing here is a production-accuracy claim.
 
-## What is implemented (M1 + M2)
+- **Extraction** ([EXTRACTION.md](../evaluation/EXTRACTION.md)): 52 documents, 353 field truths. Rule-based, after the M4 fixes:
 
-**Upload:**
-- Streams the file with a size cap.
-- Detects the file type from its content, not its name. Rejects spoofed extensions, macro-enabled Office files, ZIP bombs and image bombs.
-- Removes duplicates by SHA-256. Supports versions.
-- Caps the number of simultaneous uploads, and caps the queue.
+  | Metric | Result |
+  |---|---|
+  | Precision | 299/309 |
+  | Recall | 299/317 |
+  | Negatives abstained (missing, ambiguous, invalid, unsupported) | 36/36 |
+  | Identical across two runs | yes |
 
-**Jobs:**
-- A durable job queue in SQLite.
-- Every document is parsed in an isolated child process, which has:
-  - a timeout, and one retry for transient failures
-  - cancellation
-  - process-group kill, so a Tesseract subprocess never outlives its job
-  - recovery after a crash
-  - self-exit if the API process dies
+  The baseline before the fixes was precision 288/300 and recall 288/317.
+- **Local model** (one genuine run, Ollama `qwen3:4b-instruct-2507-q4_K_M`): precision 96/96, recall 96/317, exact match 115/317 (19 correct values held as `needs_review`), 36/36 negatives kept out of `extracted`. Median extraction 12.4 s per document. Safe on this set but not useful alone: most values included the label and were held for review.
+- **Inferred language** ([INFERRED-LANGUAGE.md](../evaluation/INFERRED-LANGUAGE.md)): on the M3 end-to-end set, 25/32 → 28/32 correct, with no new wrong labels.
+- **OCR (M2)** and **language detection (M3):** see [docs/evaluation/](../evaluation/).
 
-**Parsers:**
-- TXT: encoding-checked.
-- DOCX: XXE-safe, keeps body order and tables.
-- PDF: pdfplumber and pypdfium2, page by page, with a native-text quality check.
-- PNG and JPEG: EXIF orientation applied, pixel limits enforced.
-
-**OCR:**
-- Tesseract 5 CLI, called directly with a fixed argv and no shell. Image on stdin, TSV on stdout, so no temp files.
-- Per-page timeout, capped output, an OCR page budget, and `eng+hin+guj` by default.
-- Word boxes and Tesseract's own confidences are kept. When Tesseract reports none, confidence is `null`.
-
-**Results:**
-- Each block stores `original_text`, `extraction_method`, `bbox`, `confidence` and `source_location`.
-- Each run stores its parser versions, warnings and timings.
-- Runs end `completed`, `partially_completed` (for example, OCR unavailable but native text kept) or `failed` with a stable error code.
-- Reprocessing never overwrites an earlier run.
-
-**Housekeeping:**
-- One database transaction per run.
-- Orphaned stored files are reconciled at startup with a grace period, safely while uploads are in flight.
-- Temp files are swept at startup.
-
-**API:** a REST API documented in [docs/API-USAGE.md](../API-USAGE.md). A test runs every one of its 20 curl examples.
-
-**Evaluation:** a reproducible, SYNTHETIC OCR evaluation. It has 16 documents, 80 inputs and 144 measured samples, with CER and WER by language, input type and OCR language set.
-
-## Architecture in one paragraph
-
-Saarthi AI is a modular monolith.
-- One FastAPI process with a worker thread.
-- One SQLite database (WAL), changed only through Alembic migrations.
-- A content-addressed file store on the local disk.
-- Short-lived spawn child processes that do all parsing, rendering and OCR.
-
-The child never touches the database. The parent re-validates the child's output and persists it in one transaction. See [ARCHITECTURE.md](ARCHITECTURE.md).
-
-## Technology
-
-| Area | Choice |
-|---|---|
-| Backend | Python 3.12, FastAPI 0.165, Pydantic 2.14, SQLAlchemy 2.1, Alembic 1.20, SQLite (WAL), uv |
-| Parsing | pdfplumber 0.11.11, pypdfium2 5.15.2, python-docx 1.2.0, Pillow 13.0.0 |
-| OCR | Tesseract 5.5.5 CLI with `eng`, `hin` and `guj` (pytesseract deliberately not used) |
-| Frontend (M1 dashboard) | React 19.3, TypeScript 5.9, Vite 8.4, TanStack Query 5, React Router 8 |
-| Quality | pytest + coverage (≥ 85% enforced), mypy strict, ruff, Vitest, Playwright, pip-audit, npm audit, licence policy script, gitleaks |
-| CI | GitHub Actions: backend, frontend, e2e, licences and fresh-setup jobs |
-
-## Test and gate results (commit `1c5e1ec`)
-
-| Evidence | Result | Source |
-|---|---|---|
-| Backend tests, Linux CI | 328 passed, 0 skipped, coverage 95.94% | CI run 47957043219 |
-| Backend tests, macOS | 327 passed, 1 skipped (Linux-only memory-limit test) | M2-ACCEPTANCE §5 |
-| Frontend | 10 Vitest tests, 2 Playwright e2e tests, all passing | M2-ACCEPTANCE §5 |
-| Functional API gate on a fresh clone | 178 / 178 checks | `docs/acceptance/m2-functional-2026-12-08-1c5e1ec.log` |
-| Security | pip-audit and npm audit: 0 known vulnerabilities; gitleaks: no leaks; licence policy passes | M2-ACCEPTANCE §5 |
-| Peak memory, job child + Tesseract | ≤ 442 MiB over 10 synthetic inputs × 5 runs; 239 MiB for a 50-page 300 DPI scan | `docs/measurements/rss-2026-12-07-3cbae9b.json`, LIMITS.md |
-
-## OCR evaluation findings (SYNTHETIC, preliminary)
-
-Source: `docs/evaluation/results/2026-12-07-2ef22a1.json`, reproduced exactly in `2026-12-08-1c5e1ec.json`.
-
-1. **Chromium-made Hindi and Gujarati PDFs have a badly garbled text layer.** Some glyphs map to U+0000. The quality check originally missed this; it was fixed in M2 by routing such pages to OCR. On those pages, the text from each source compares as follows:
-
-   | Language | PDF text layer CER | OCR CER |
-   |---|---|---|
-   | Hindi | 29.7% | 1.1% |
-   | Gujarati | 29.6% | 3.0% |
-   | English + Hindi | 45.1% | 1.5% |
-   | English + Gujarati | 35.4% | 0.3% |
-
-2. **OCR on these clean synthetic inputs:** CER is at most 7.4% across all 128 OCR samples, with 0 failures.
-
-These are single-font, clean, synthetic documents with simulated degradation, and n is 2–4 per cell. They do **not** measure accuracy on real documents.
+## Defects the evaluation found, and what was done
+1. **Prompt-injection prose changed rule-based output (AC-4.7).**
+   - Fixed: a label starts a value only in field syntax, at a line start and before a delimiter.
+   - 67 adversarial regression tests compare the full result.
+   - Text written *in* field syntax can still make a field `ambiguous`. Arbitrary injection is not claimed solved.
+2. **Values crossed line boundaries after the M3 reflow.**
+   - Fixed in M4 without changing M3: the exact reflowed line ends are recovered from `original_text`.
+3. **A degraded scan's total, `1 275.00`, was read as 1** and accepted at OCR confidence 0.88.
+   - Fixed: digits left unparsed mean `needs_review`. The value is never corrected.
+4. **The local model could pick one of two conflicting values.** The genuine run found this.
+   - Fixed: model values now pass the rules' ambiguity gate.
 
 ## Known limitations
+- PDF text layers and OCR still garble some Hindi and Gujarati names and addresses. Some GSTINs are misread; those are reported `invalid`, never extracted wrong.
+- Two fields on one line separated only by a space: only the first is read, so the second abstains.
+- Forms made only of short lines stay `und` for the inferred language. Hindi forms can be labelled `mr` (an M3 detector limit). Bhojpuri is labelled `hi`.
+- The local model's recall is low on this set. Its values mostly end in `needs_review`.
+- Accessibility: axe reports no serious or critical violations, and keyboard flows are tested. This is **not** a compliance claim, and no screen-reader audit has been done.
+- Not deployed, no users, no authentication: it is a single-user local tool.
 
-- When native PDF text is garbled, it is stored next to the OCR text. Choosing between them automatically is not implemented.
-- In native PDF text, lines that mix Indic script with Latin digits come back as two lines.
-- Language detection covers en, hi, gu, mr and ne only. Other languages are `und`, but Bhojpuri and Maithili are labelled `hi` and `ne`. Blocks under 20 letters are `und`, so form-like pages can have an `und` page language (M3-ACCEPTANCE §6).
-- The child memory cap (`RLIMIT_AS`) is enforced on Linux only.
-- Memory and OCR figures come from one Apple M5 machine and synthetic inputs. Only the job child and Tesseract were measured; the API process's memory was not.
-- No product UI for upload or inspection yet (M4). M2 is used through the REST API.
-- Single local user, no authentication, localhost only, one instance per data directory.
-
-## Deliberately not implemented
-
-- **M4:** entities, schema-driven extraction, the optional local LLM (Ollama, off by default), the inspection UI.
-- **Second half:** RAG, embeddings or vector databases, semantic or hybrid search, Q&A, citation verification, agents.
-- **Hosting and accounts:** cloud deployment, public hosting, authentication, multi-tenant use.
-- **Paid services:** no paid service is used, and no document is ever sent to an external API.
+## Deliberately not implemented (second half)
+RAG, vector search, embeddings, grounded Q&A, chat with documents, citation verification, multi-tenant SaaS and authentication.
