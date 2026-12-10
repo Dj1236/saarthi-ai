@@ -1,4 +1,4 @@
-# Saarthi AI: architecture (as built at the end of M2)
+# Saarthi AI: architecture (as built at the end of M4, the first-half freeze)
 
 This is the interview-level walkthrough. The maintained reference is [docs/ARCHITECTURE.md](../ARCHITECTURE.md); limits and measurements are in [docs/LIMITS.md](../LIMITS.md). Module paths are relative to `backend/app/`. The code was written with AI coding assistance under the author's specification and direction; the author reviewed the acceptance evidence (see PROJECT-SUMMARY).
 
@@ -6,12 +6,13 @@ This is the interview-level walkthrough. The maintained reference is [docs/ARCHI
 
 ```mermaid
 flowchart LR
-    UI["React dashboard (M1)"] -->|"/api"| MW
+    UI["React UI: library, detail,<br/>extraction review, schemas"] -->|"/api"| MW
     CLI["curl / Swagger"] -->|"/api"| MW
     subgraph API["API process (uvicorn + FastAPI)"]
         MW["middleware.py<br/>request ID, Origin check,<br/>body cap, upload cap"] --> R["api/ routes (thin)"]
         R --> S["services/<br/>documents, runs, maintenance, stats"]
         S --> ING["ingestion/<br/>stream, sha256, sniff"]
+        S --> SCH["extraction/schema.py<br/>schema compiler"]
         S --> DB[("SQLite, WAL<br/>SQLAlchemy + Alembic")]
         S --> ST[["storage/objects.py<br/>var/storage/objects, derived"]]
         W["orchestration/worker.py<br/>worker threads"] --> DB
@@ -21,7 +22,10 @@ flowchart LR
     subgraph CHILD["Child process (own process group, one per run)"]
         CH["child.py → pipeline.process"] --> P["parsers/<br/>txt, docx, pdf, image"]
         P --> O["parsers/ocr.py → ocr/tesseract.py"]
+        CH --> N["normalization/, language/ (M3)<br/>entities/ (M4)"]
+        CH --> X["extraction/run.py (M4 job)<br/>engine.py rules + ground.py"]
     end
+    X -.->|"optional, loopback only"| OL["Ollama<br/>qwen3:4b-instruct"]
     O -->|"PNG on stdin, TSV on stdout"| T["tesseract CLI"]
     CH -->|"ParsedDocument JSON over a pipe"| RUN
 ```
@@ -90,8 +94,8 @@ stateDiagram-v2
 - **Checked transitions:** every move the worker makes goes through `check_transition`. Claiming (`queue.claim`), cancelling a queued run (`queue.request_cancel`) and restart recovery (`queue.recover`) write the status directly in SQL, guarded by `WHERE` clauses, so the table does not check them.
 - **Exercised transitions:** the diagram shows only moves the code makes. A queued run is only claimed or cancelled; restart recovery and the worker's internal-error handler act only on in-progress runs. The table used to permit `queued → failed`, which nothing used; it was removed and a test now rejects it.
 - `validating` is committed when a run is claimed. Restart recovery and the internal-error handler can therefore also end a `validating` run: requeued, `failed` (`worker_crashed` or `internal_error`) or `cancelled`. Those three edges are left out of the diagram for readability.
-- `normalizing` is passed through only while results are persisted; real normalisation is M3.
-- `detecting_language` and `extracting_entities` exist in the schema for M3/M4. They are never entered in M2.
+- After parsing, the child reports `normalizing` and `detecting_language` (M3), then `extracting_entities` (M4); the worker records each stage with its duration.
+- **Extraction runs** are separate jobs with their own table: `queued → extracting → validating_output → completed | failed`, with retry back to `queued` (`orchestration/states.py`). They run in the same spawned, time-limited child.
 
 ## 4. Process isolation, timeouts and cancellation
 
@@ -101,7 +105,7 @@ stateDiagram-v2
 - **Cancellation:** `POST /runs/{id}/cancel` sets `cancel_requested`. A queued run is cancelled at once. For a running job, the worker polls every 0.5 s and kills the group.
 - **Parent death:** a thread in the child checks its parent PID every second. If the API process was killed, the child kills its own group. Verified in the gate with SIGKILL to the API during OCR.
 - **Memory:** `RLIMIT_AS` = 2 GiB on Linux. macOS does not enforce it, so the timeout and the page and pixel limits are the backstop there.
-  - Measured peaks for job child + Tesseract: up to 442 MiB.
+  - Measured job bound (child + Tesseract) on macOS: up to 442 MiB in M2, 585 MiB with the M3 and M4 stages and rule extraction (LIMITS.md).
 - **Gate finding (PR #15):**
   - With 2 workers, a requeued retry could be claimed before the first worker had deleted `var/tmp/job-<run id>`.
   - The scratch dir is now deleted before the requeue is committed.
@@ -187,9 +191,36 @@ flowchart TD
   - XXE
   - queue flooding
 
-## 9. What is deliberately absent
+## 9. Multilingual layer (M3) and inferred language (M4)
 
-- No language detection, normalisation, entities, extraction or product UI yet (M3/M4).
+- `normalization/text.py`: NFC, removal of a fixed set of invisible characters, Latin-only line reflow. **`original_text` is always kept**; ZWJ, ZWNJ and Indic combining marks are never stripped. A compare form (NFKC, casefold, folded whitespace) is used only for matching.
+- `language/`: a script profiler plus the py3langid detector, with explicit abstention (`und`) for short text, unsupported languages, low scores and low coverage. The score is an uncalibrated detector score, never a probability.
+- M4 adds an *inferred* page and document language that uses neighbouring evidence for form-like pages. It leaves the M3 fields unchanged and abstains when evidence is thin.
+
+## 10. Extraction with evidence (M4)
+
+```mermaid
+flowchart LR
+    S["schema (JSON definition)<br/>compiled to a pydantic model"] --> E
+    B["blocks: normalized_text,<br/>original_text, tables"] --> E["engine.py<br/>label and table candidates"]
+    E --> D["decide(): coerce, validate,<br/>ambiguity, unparsed digits"]
+    LLM["Ollama suggestion<br/>(value + quote)"] -.-> G["ground.py locate(quote)<br/>+ field-position and<br/>ambiguity gates"]
+    G --> D
+    D --> F["field results:<br/>extracted | needs_review | missing<br/>| ambiguous | invalid | partially_extracted"]
+    F --> P["parent re-checks every evidence<br/>span against the DB, then stores"]
+```
+
+- **Schemas:** user-defined JSON definitions (object, array, enum, date, number, pattern) compiled into a pydantic model. Patterns run in pydantic-core's Rust engine, which does not backtrack (T12).
+- **Rule-based provider (default):** a label starts a value only in *field syntax*: at a line or tab-segment start, followed by an explicit delimiter. The value ends at the original line end, which is recovered from `original_text` when M3 reflowed it. Tables come from parsed cells. Conflicting candidates give `ambiguous`; digits that would be dropped give `needs_review`. Nothing is ever corrected.
+- **Evidence:** every `extracted` value carries a block ID and offsets with `evidence_text == normalized_text[start:end]`. The parent re-checks this against the database before storing. A field without evidence cannot be accepted.
+- **Optional local model:** off by default, loopback only, approved model only, no tools, no external fallback. The model only suggests a value and a quote. A value is accepted only if the quote is found in the document, sits at a field position (or a table cell), and the rules do not find the field ambiguous. Otherwise it is `needs_review`. Model values are labelled as suggestions in the UI.
+- **Entities:** GSTIN, PAN, phone, email and Aadhaar-like numbers, with GSTIN mod-36 and Verhoeff checksums as *format* checks only. Sensitive values are stored and returned masked by default; `reveal=true` re-derives them from the block span.
+- **Threat model (T11):** prose that mentions a label yields no candidate. Text written in field syntax can only make a field `ambiguous`. Arbitrary prompt injection is not claimed solved.
+- **Review:** fields are accepted or rejected, never edited. Reprocessing and re-extraction add runs and keep history.
+
+## 11. What is deliberately absent
+
 - No RAG, vector store, search or Q&A (second half).
 - No authentication: the server binds to localhost.
+- No identity or authenticity verification of any identifier.
 - No cloud, no paid APIs, and documents never leave the machine.

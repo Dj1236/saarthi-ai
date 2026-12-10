@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **APPROVED 2026-12-06; updated at the end of M2.** This document describes the code on `main`. Parts that are designed but not built yet are marked **(M3)** or **(M4)**.
+Status: **APPROVED 2026-12-06; status line updated at the M4 freeze.** M1–M4 are built. Section labels **(M3)** and **(M4)** say which milestone added a part. The interview-level walkthrough of the code as built at the freeze is [portfolio/ARCHITECTURE.md](portfolio/ARCHITECTURE.md); where the two differ, the code and that walkthrough are current.
 
 ## 1. Shape: modular monolith
 
@@ -30,7 +30,7 @@ Kafka, Celery, Redis and microservices are not used. A single local operator doe
             │                                                  (tesseract CLI subprocess)
             └─► ParsedDocument (JSON) over a pipe ──► parent re-validates and persists
 
- Planned, not built: normalization/ and language/ (M3), entities/ and extraction/ (M4)
+ Also in the child: normalization/ and language/ (M3), entities/ (M4); extraction/ runs as its own job (M4)
 ```
 
 ## 2. Pipeline stages

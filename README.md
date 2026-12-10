@@ -2,7 +2,7 @@
 
 A local-first platform for multilingual document intelligence. It turns PDF, DOCX, TXT, PNG and JPEG documents in English, Hindi and Gujarati into structured, validated data. Every extracted value links back to the page, block and exact text span it came from.
 
-> **Status:** Milestone 1 (engineering foundation) complete. Document ingestion and processing begin in Milestone 2. See [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md).
+> **Status:** first half (M1–M4) complete and frozen at the tag `first-half-final`. It is not a v1 release. Evaluations are on SYNTHETIC, unreviewed data. See [`docs/acceptance/M4-ACCEPTANCE.md`](docs/acceptance/M4-ACCEPTANCE.md) and [`docs/portfolio/PROJECT-SUMMARY.md`](docs/portfolio/PROJECT-SUMMARY.md). The second half (SPEC §3.2) is not started and needs its own approved plan.
 
 ## What it does (first-half scope)
 - Safe ingestion: content-sniffed type checks, size and bomb limits, SHA-256 dedupe, versioning.
