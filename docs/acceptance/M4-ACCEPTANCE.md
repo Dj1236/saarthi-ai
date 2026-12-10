@@ -19,9 +19,9 @@
 | #32 | 4.4 Optional local Ollama provider | `309fd3f` | GitHub Actions, 5 jobs green |
 | #33 | 4.5 Library, upload and detail views | `91058df` | GitHub Actions, 5 jobs green |
 | #34 | 4.6 Extraction workspace, review, schema editor | `101361e` | GitHub Actions, 5 jobs green on the PR head (run 48458361677). On `main` the e2e job was **not started** (billing); the other 4 passed |
-| #35 | 4.7a Extraction and inferred-language evaluation | see `git log` | **local gates** (below) |
-| #36 | 4.7b Extraction fixes, Ollama results | see `git log` | **local gates** |
-| #37 | 4.7c Measurements, fixes, this record, portfolio | see `git log` | **local gates** |
+| #35 | 4.7a Extraction and inferred-language evaluation | `ef5be48` | **local gates** (below) |
+| #36 | 4.7b Extraction fixes, Ollama results | `5a659f9` | **local gates** |
+| #37 | 4.7c Measurements, fixes, this record, portfolio | the squash commit that adds this file | **local gates** |
 
 **CI was unavailable for #35–#37.** From 2026-12-10, GitHub Actions refused to start jobs ("recent account payments have failed or your spending limit needs to be increased"). The owner approved merging the remaining PRs on local gates. `scripts/local_ci.sh <commit>` mirrors the 5 CI jobs in a fresh clone of the PR head: fresh setup with a truthful health check; backend (ruff, format, mypy strict, pytest with coverage, the detector and RSS gates, pip-audit); frontend (lint, typecheck, Vitest, build, npm audit); e2e (OpenAPI types in sync, Playwright against the real backend); licences. Its full log is attached to each PR. **Differences from CI:** macOS arm64, not Ubuntu x86_64, so the `RLIMIT_AS` test skips (macOS does not enforce it); Tesseract is installed, so the fresh-setup check asserts a truthful OCR state rather than `unavailable`.
 
@@ -87,7 +87,7 @@ Inferred language: [INFERRED-LANGUAGE.md](../evaluation/INFERRED-LANGUAGE.md) (s
 | NFR-6 Isolation | PASS | `test_worker.py` (`test_hanging_parser_times_out_retries_once_then_fails`, `test_crashing_child_is_worker_crashed_and_api_stays_up`, cancel kills the child) | |
 | NFR-7 Reproducibility | PASS | `uv sync --locked`, `npm ci`; fresh-clone functional gate; fresh-setup in each local gate | |
 | NFR-8 Observability, nothing sensitive in logs | PASS | JSON logs with request and run IDs; stage timings stored; log-capture tests; functional gate log grep (0 raw identifiers) | |
-| NFR-9 Quality gates, coverage ≥ 85% | PASS | ruff, mypy strict, eslint, tsc in each gate; backend coverage COVERAGE_PLACEHOLDER | |
+| NFR-9 Quality gates, coverage ≥ 85% | PASS | ruff, mypy strict, eslint, tsc in each gate; backend coverage 95% of `app/` (statements and branches; 750 passed, 2 skipped on macOS), Vitest 26 passed, Playwright 8 passed, in the #37 local gate | |
 | NFR-10 Accessibility | PARTIAL | axe finds no serious or critical violations on the library, detail, extraction and schema views; keyboard selection of a field moves focus to the highlighted block (e2e 1); status shown as text, not colour alone; `lang` on rendered blocks | **No human keyboard-only or screen-reader walkthrough was done.** An axe pass is not a compliance claim; no WCAG conformance is claimed |
 
 ## 6. §18 Definition of Done mapping
