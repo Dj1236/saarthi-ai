@@ -197,6 +197,8 @@ def test_line_items_from_suggestions_are_renumbered_and_grounded() -> None:
     assert fields["line_items[0].amount"]["value"] == 2400.0
     assert fields["line_items[1].description"]["status"] == "extracted"
     assert fields["line_items[1]"]["status"] == "partially_extracted"  # amount is required
+    # Built from model values, so labelled as the model's (the M4 gate found "rule:aggregate").
+    assert fields["line_items[1]"]["method"] == METHOD
     # The same quotes from plain text are real but not table cells: review, never accepted.
     plain = _by_path(extract_suggested(INVOICE, [SourceBlock("t", 1, text)], suggestions, METHOD))
     assert plain["line_items[0].amount"]["status"] == "needs_review"

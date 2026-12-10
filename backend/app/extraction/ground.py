@@ -7,14 +7,17 @@ against ``compare_form`` of the exact substring, and anything else is ``None``.
 
 from __future__ import annotations
 
+import bisect
 import unicodedata
+from functools import lru_cache
 
 from app.normalization.text import compare_form
 
 _ZWSP = chr(0x200B)
 
 
-def _folded(text: str) -> tuple[str, list[int]]:
+@lru_cache(maxsize=8)  # label search calls locate once per hit on the same block text
+def _folded(text: str) -> tuple[str, tuple[int, ...]]:
     """Comparison form of ``text`` with, for each folded character, its source index."""
     out: list[str] = []
     index: list[int] = []
@@ -31,7 +34,7 @@ def _folded(text: str) -> tuple[str, list[int]]:
             out.append(c)
             index.append(i)
         space = False if piece else space
-    return "".join(out), index
+    return "".join(out), tuple(index)
 
 
 def locate(quote: str, text: str, start: int = 0) -> tuple[int, int] | None:
@@ -41,7 +44,7 @@ def locate(quote: str, text: str, start: int = 0) -> tuple[int, int] | None:
     if not needle:
         return None
     folded, index = _folded(text)
-    pos = folded.find(needle)
+    pos = folded.find(needle, bisect.bisect_left(index, start))
     while pos != -1:
         s, e = index[pos], index[pos + len(needle) - 1] + 1
         if s >= start and compare_form(text[s:e]) == needle:

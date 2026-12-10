@@ -1,6 +1,6 @@
 # Saarthi AI — Product Specification (First Half)
 
-Status: **APPROVED 2026-12-06**. M1 and M2 are implemented; M3 and M4 are not started. Section 6 marks which endpoints exist.
+Status: **APPROVED 2026-12-06**. M1–M4 (the first half) are implemented and frozen at `first-half-final`; see `docs/acceptance/M4-ACCEPTANCE.md` for what passed and what is partial. Section 6 marks which endpoints exist. The second half (§3.2) is not started.
 
 Saarthi AI is a local-first, multilingual document intelligence platform. It turns PDF, DOCX, TXT, PNG and JPEG documents into structured, traceable, machine-readable data. Every extracted value keeps a link back to the source text it came from.
 

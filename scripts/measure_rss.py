@@ -56,9 +56,14 @@ def measured(spec: JobSpec, report: Report) -> dict[str, Any]:
 
     before = _maxrss(resource.RUSAGE_SELF)
     doc = process(spec, report)
+    after_process = _maxrss(resource.RUSAGE_SELF)
+    extract_s, fields = _extract(doc)
     return {
         "child_baseline_bytes": before,
+        "child_process_peak_bytes": after_process,
         "child_peak_bytes": _maxrss(resource.RUSAGE_SELF),
+        "extract_seconds": extract_s,
+        "extract_fields": fields,
         "tesseract_peak_bytes": _maxrss(resource.RUSAGE_CHILDREN),
         "pages": len(doc["pages"]),
         "ocr_pages": sum(1 for p in doc["pages"] if p["ocr_status"] == "done"),
@@ -116,6 +121,46 @@ def _docx(paragraphs: int) -> bytes:
     return buf.getvalue()
 
 
+def _extract(doc: dict[str, Any]) -> tuple[float, int]:
+    """M4: the rule-based invoice extraction over the parsed blocks, in this same child. The
+    worker runs it as a separate job, so the peak measured here is an upper bound for it."""
+    import importlib.util
+
+    from app.extraction.engine import SourceBlock, extract_rule_based
+    from app.extraction.schema import SchemaDefinition
+
+    seed = next((ROOT / "backend/app/db/migrations/versions").glob("*_seed_extraction_schemas.py"))
+    loader = importlib.util.spec_from_file_location("seed", seed)
+    assert loader and loader.loader
+    module = importlib.util.module_from_spec(loader)
+    loader.loader.exec_module(module)
+    invoice = next(d for d in module.SEEDS.values() if d["name"] == "invoice")
+    blocks = [
+        SourceBlock(f"{p['page_number']}-{i}", p["page_number"], b["normalized_text"] or "",
+                    b["confidence"], b["table_data"], b["original_text"])
+        for p in doc["pages"] for i, b in enumerate(p["blocks"])
+    ]  # fmt: skip
+    t0 = time.perf_counter()
+    out = extract_rule_based(SchemaDefinition.model_validate(invoice), blocks)
+    return round(time.perf_counter() - t0, 3), len(out["fields"])
+
+
+def _docx_table(rows: int) -> bytes:
+    import docx
+
+    document = docx.Document()
+    document.add_paragraph("SYNTHETIC invoice, table-heavy. Invoice No: INV-0001")
+    table = document.add_table(rows=rows + 1, cols=3)
+    for c, head in enumerate(["Description", "Qty", "Amount"]):
+        table.cell(0, c).text = head
+    for r in range(1, rows + 1):
+        for c, cell in enumerate((f"Item {r} / वस्तु {r}", str(r % 9 + 1), f"{r * 10}.00")):
+            table.cell(r, c).text = cell
+    buf = io.BytesIO()
+    document.save(buf)
+    return buf.getvalue()
+
+
 def inputs(limits: Limits) -> list[tuple[str, str, str, bytes]]:
     """(name, extension, detected MIME, bytes). All SYNTHETIC."""
     line = "SYNTHETIC line: invoice total 500 INR / कुल राशि ५०० / કુલ રકમ ૫૦૦\n"
@@ -126,6 +171,12 @@ def inputs(limits: Limits) -> list[tuple[str, str, str, bytes]]:
             "docx",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             _docx(2000),
+        ),
+        (
+            "docx-table-500-rows",
+            "docx",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            _docx_table(500),
         ),
         ("pdf-native-en", "pdf", "application/pdf", (DATA / "en-report.native.pdf").read_bytes()),
         (

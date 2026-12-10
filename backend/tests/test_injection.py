@@ -191,3 +191,16 @@ def test_model_cannot_pick_one_of_two_conflicting_values() -> None:
     fields = by_path(extract_suggested(INVOICE, [block(lines)], suggestions, "llm:test"))
     assert fields["total_amount"]["status"] == "needs_review"
     assert fields["total_amount"]["validation_errors"][0]["type"] == "ambiguous_in_document"
+
+
+def test_label_search_is_linear_in_block_size() -> None:
+    """NFR-3 measurement found 1 MiB of text with a label on every line timing out (> 120 s):
+    each label hit refolded the whole block and was checked against every earlier hit."""
+    import time
+
+    line = "SYNTHETIC line: invoice total 500 INR / कुल राशि ५०० / કુલ રકમ ૫૦૦\n"
+    original = line * 4000
+    block = SourceBlock("1-0", 1, normalize(original).text, None, None, original)
+    started = time.perf_counter()
+    extract_rule_based(SCHEMAS["invoice"], [block])
+    assert time.perf_counter() - started < 5  # about 0.1 s after the fix; minutes before it

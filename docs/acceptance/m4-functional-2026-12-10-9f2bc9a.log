@@ -1,0 +1,28 @@
+# M4 functional gate, fresh clone of 9f2bc9a, 2026-12-10T15:55Z, macOS 27.2.1 arm64, Ollama 0.40.16
+PASS health
+PASS ingestion and processing: completed
+PASS stage timings recorded: {'child_ms': 539.6, 'normalize_ms': 0.0, 'language_model_load_ms': 441.6, 'detect_ms': 0.9, 'entities_ms': 0.1}
+PASS page inferred language: en
+PASS document inferred language: en
+PASS phone and PAN masked by default
+PASS GSTIN checksum flag (format only)
+PASS extraction completed
+PASS statuses: {'invoice_number': 'extracted', 'invoice_date': 'invalid', 'seller_name': 'extracted', 'seller_gstin': 'extracted', 'buyer_name': 'missing', 'line_items': 'missing', 'total_amount': 'extracted', 'currency': 'extracted'}
+PASS injected prose did not change the total
+PASS every evidence span quotes its block
+PASS accept a grounded field
+PASS accept without evidence refused (409)
+PASS reject a field
+PASS reprocess and history
+PASS extraction history
+PASS cancellation honoured: cancelled
+PASS malformed PDF fails with a code: malformed_pdf
+PASS health llm (available): {'enabled': True, 'reachable': True, 'model': 'qwen3:4b-instruct-2507-q4_K_M'}
+PASS model run completed
+PASS model values labelled
+PASS model total not taken from the injected prose: extracted
+PASS health llm (unavailable): {'enabled': True, 'reachable': False, 'model': 'qwen3:4b-instruct-2507-q4_K_M'}
+PASS unavailable: provider_unavailable, no fallback: provider_unavailable
+PASS no raw identifier in any server log
+M4 functional gate: PASSED
+exit 0
