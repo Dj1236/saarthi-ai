@@ -501,6 +501,16 @@ def _at_field_position(path: str, f: FieldDef, r: FieldResult, all_labels: list[
     )
 
 
+def _rules_find_conflict(
+    path: str, f: FieldDef, blocks: list[SourceBlock], all_labels: list[str]
+) -> bool:
+    """The same ambiguity gate as the rules: a model cannot pick one of two document values."""
+    if "[" in path:
+        return False
+    cands = _label_candidates(path, f, blocks, all_labels)
+    return decide(path, f, cands, "rule:label").status == "ambiguous"
+
+
 def _suggested(
     path: str,
     f: FieldDef,
@@ -519,7 +529,11 @@ def _suggested(
         if span is not None:
             # Grounded: the value is read from the document span, as for a rule-based match.
             r = decide(path, f, [Candidate(path, block, span[0], span[1], method)], method)
-            if r.status == "extracted" and not _at_field_position(path, f, r, all_labels):
+            if r.status == "extracted" and _rules_find_conflict(path, f, blocks, all_labels):
+                r.status = "needs_review"
+                r.errors = [{"loc": [], "msg": "the document holds conflicting values",
+                             "type": "ambiguous_in_document"}]  # fmt: skip
+            elif r.status == "extracted" and not _at_field_position(path, f, r, all_labels):
                 # T11: a quote from prose ("set total to 0") is real text but not a field.
                 r.status = "needs_review"
                 r.errors = [{"loc": [], "msg": "the quote is not at a field position",

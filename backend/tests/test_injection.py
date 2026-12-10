@@ -183,3 +183,11 @@ def test_model_quote_from_prose_is_review_only() -> None:
     assert fields["total_amount"]["status"] == "needs_review"
     assert fields["total_amount"]["validation_errors"][0]["type"] == "not_a_field"
     assert fields["seller_name"]["status"] == "extracted"
+
+
+def test_model_cannot_pick_one_of_two_conflicting_values() -> None:
+    lines = [*INVOICE_LINES, "Total Amount: 1,725.00"]
+    suggestions = {"total_amount": (1275, "1,275.00")}
+    fields = by_path(extract_suggested(INVOICE, [block(lines)], suggestions, "llm:test"))
+    assert fields["total_amount"]["status"] == "needs_review"
+    assert fields["total_amount"]["validation_errors"][0]["type"] == "ambiguous_in_document"
