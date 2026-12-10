@@ -133,7 +133,7 @@ Positives are fields whose value is in the document. Negatives are fields that a
 **Latency** (this machine, seconds): processing median 0.451, p95 0.807; extraction median 0.112, p95 0.118.
 <!-- /results -->
 
-### What the rule-based errors are
+### What the rule-based errors are (baseline)
 
 These are the wrong values with status `extracted`, and the missed fields, from the results file above:
 
@@ -154,3 +154,214 @@ These are the wrong values with status `extracted`, and the missed fields, from 
    - GSTINs are missed where OCR misreads a character. Those GSTIN fields are reported `invalid` (pattern mismatch), never extracted with a wrong value.
 
 Every negative abstained. No missing, ambiguous, invalid or unsupported field was reported `extracted`.
+
+## Rule-based after the PR 4.7b fixes
+
+The same dataset (same SHA-256) and the same metrics, rerun at the final fix commit with two identical runs (the rule path is the same as at `9f0dc7c`, where the scored outcomes were identical too). The baseline above is kept for comparison.
+
+| | baseline (`10c010a`) | after fixes (`54cfd79`) |
+|---|---|---|
+| precision | 288/300 (96.0%) | 299/309 (96.8%) |
+| recall | 288/317 (90.9%) | 299/317 (94.3%) |
+| negatives abstained | 36/36 | 36/36 |
+| positives wrongly `ambiguous` | 9 | 0 |
+| `needs_review` | 0 | 1 (the degraded-scan total) |
+
+<!-- results:2026-12-10-54cfd79-extraction.json -->
+Results file: `docs/evaluation/results/2026-12-10-54cfd79-extraction.json`  
+Provider: `rule_based`.  
+Dataset: `data/evaluation/extraction/dataset.json` `saarthi-extract-eval/1`, SHA-256 `ed447e27513ac3d1b98a7ea40af5f4c8883fc51e2f44336645bea4b15c855e5e`, 52 documents, 353 field truths, 0 reviewed.  
+**SYNTHETIC, NOT REVIEWED, PRELIMINARY: says nothing about real documents.** Groups under 100 field truths are marked *prelim*. Runs: 2; scored outcomes identical.
+
+Positives are fields whose value is in the document. Negatives are fields that are missing, ambiguous or invalid there (or the whole document is unsupported): the only right answer is not to extract.
+
+**All fields**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all | 317 | 299/309 (96.8%) | 299/317 (94.3%) | 299/317 (94.3%) | 299/299 (100.0%) | 36 | 36/36 (100.0%) | 36/36 (100.0%) | 7 | 1 |
+
+**By language**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bn *prelim* | 0 | 0/0 (n/a) | 0/0 (n/a) | 0/0 (n/a) | 0/0 (n/a) | 8 | 8/8 (100.0%) | 8/8 (100.0%) | 0 | 0 |
+| en | 100 | 97/97 (100.0%) | 97/100 (97.0%) | 97/100 (97.0%) | 97/97 (100.0%) | 13 | 13/13 (100.0%) | 13/13 (100.0%) | 4 | 1 |
+| en+gu *prelim* | 40 | 36/40 (90.0%) | 36/40 (90.0%) | 36/40 (90.0%) | 36/36 (100.0%) | 3 | 3/3 (100.0%) | 3/3 (100.0%) | 0 | 0 |
+| en+hi *prelim* | 27 | 27/27 (100.0%) | 27/27 (100.0%) | 27/27 (100.0%) | 27/27 (100.0%) | 2 | 2/2 (100.0%) | 2/2 (100.0%) | 0 | 0 |
+| gu *prelim* | 74 | 65/69 (94.2%) | 65/74 (87.8%) | 65/74 (87.8%) | 65/65 (100.0%) | 5 | 5/5 (100.0%) | 5/5 (100.0%) | 2 | 0 |
+| hi *prelim* | 76 | 74/76 (97.4%) | 74/76 (97.4%) | 74/76 (97.4%) | 74/74 (100.0%) | 5 | 5/5 (100.0%) | 5/5 (100.0%) | 1 | 0 |
+
+**By case group (table = line-item cells of a table)**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ambiguous *prelim* | 9 | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) | 9/9 (100.0%) | 3 | 3/3 (100.0%) | 3/3 (100.0%) | 0 | 0 |
+| clean | 141 | 134/138 (97.1%) | 134/141 (95.0%) | 134/141 (95.0%) | 134/134 (100.0%) | 15 | 15/15 (100.0%) | 15/15 (100.0%) | 3 | 0 |
+| form *prelim* | 66 | 57/63 (90.5%) | 57/66 (86.4%) | 57/66 (86.4%) | 57/57 (100.0%) | 0 | 0/0 (n/a) | 0/0 (n/a) | 0 | 0 |
+| injection *prelim* | 7 | 7/7 (100.0%) | 7/7 (100.0%) | 7/7 (100.0%) | 7/7 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 0 | 0 |
+| invalid *prelim* | 10 | 10/10 (100.0%) | 10/10 (100.0%) | 10/10 (100.0%) | 10/10 (100.0%) | 4 | 4/4 (100.0%) | 4/4 (100.0%) | 3 | 0 |
+| low_ocr *prelim* | 11 | 9/9 (100.0%) | 9/11 (81.8%) | 9/11 (81.8%) | 9/9 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 1 | 1 |
+| missing *prelim* | 8 | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 4 | 4/4 (100.0%) | 4/4 (100.0%) | 0 | 0 |
+| table *prelim* | 65 | 65/65 (100.0%) | 65/65 (100.0%) | 65/65 (100.0%) | 65/65 (100.0%) | 0 | 0/0 (n/a) | 0/0 (n/a) | 0 | 0 |
+| unsupported *prelim* | 0 | 0/0 (n/a) | 0/0 (n/a) | 0/0 (n/a) | 0/0 (n/a) | 8 | 8/8 (100.0%) | 8/8 (100.0%) | 0 | 0 |
+
+**By format**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| docx *prelim* | 80 | 80/80 (100.0%) | 80/80 (100.0%) | 80/80 (100.0%) | 80/80 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 0 | 0 |
+| pdf *prelim* | 65 | 57/62 (91.9%) | 57/65 (87.7%) | 57/65 (87.7%) | 57/57 (100.0%) | 5 | 5/5 (100.0%) | 5/5 (100.0%) | 1 | 0 |
+| png *prelim* | 13 | 10/13 (76.9%) | 10/13 (76.9%) | 10/13 (76.9%) | 10/10 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 0 | 0 |
+| scan *prelim* | 39 | 34/36 (94.4%) | 34/39 (87.2%) | 34/39 (87.2%) | 34/34 (100.0%) | 3 | 3/3 (100.0%) | 3/3 (100.0%) | 2 | 0 |
+| scan-degraded *prelim* | 11 | 9/9 (100.0%) | 9/11 (81.8%) | 9/11 (81.8%) | 9/9 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 1 | 1 |
+| txt | 109 | 109/109 (100.0%) | 109/109 (100.0%) | 109/109 (100.0%) | 109/109 (100.0%) | 25 | 25/25 (100.0%) | 25/25 (100.0%) | 3 | 0 |
+
+**By schema**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| form *prelim* | 71 | 62/68 (91.2%) | 62/71 (87.3%) | 62/71 (87.3%) | 62/62 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 1 | 0 |
+| invoice | 200 | 191/195 (97.9%) | 191/200 (95.5%) | 191/200 (95.5%) | 191/191 (100.0%) | 33 | 33/33 (100.0%) | 33/33 (100.0%) | 6 | 1 |
+| letter *prelim* | 46 | 46/46 (100.0%) | 46/46 (100.0%) | 46/46 (100.0%) | 46/46 (100.0%) | 2 | 2/2 (100.0%) | 2/2 (100.0%) | 0 | 0 |
+
+**Status confusion** (rows: expected; columns: reported)
+
+| expected | extracted | needs_review | partially_extracted | ambiguous | invalid | missing | absent |
+|---|---|---|---|---|---|---|---|
+| ambiguous | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| extracted | 309 | 1 | 0 | 0 | 4 | 3 | 0 |
+| invalid | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| missing | 0 | 0 | 0 | 0 | 0 | 31 | 0 |
+
+**Entities** (type and normalised value per document; date, money, organisation, IFSC and document numbers are not scored)
+
+| type | tp | fp | fn | precision | recall |
+|---|---|---|---|---|---|
+| gstin | 22 | 0 | 3 | 22/22 (100.0%) | 22/25 (88.0%) |
+| pan | 11 | 0 | 0 | 11/11 (100.0%) | 11/11 (100.0%) |
+| phone | 12 | 0 | 0 | 12/12 (100.0%) | 12/12 (100.0%) |
+| email | 9 | 0 | 3 | 9/9 (100.0%) | 9/12 (75.0%) |
+| aadhaar_like | 1 | 0 | 0 | 1/1 (100.0%) | 1/1 (100.0%) |
+
+**Extracted values not in the truth** (count against precision): 0.  
+**Checksum flag as expected** (GSTIN mod-36, Aadhaar-like Verhoeff): 23/23 (100.0%) (a format check only, not identity or authenticity verification).  
+**Schema validation rate:** 43/50 (86.0%) extraction runs `valid`.  
+**Failures and refusals:** `neg-empty` (empty_file: None), `neg-malformed` (failed: malformed_pdf).  
+**Latency** (this machine, seconds): processing median 0.356, p95 0.63; extraction median 0.089, p95 0.097.
+<!-- /results -->
+
+What each fix did, against the findings below:
+1. **Line ends.** Values now end at the original line end. The M3 reflow (FR-NORM-3) swaps a line break for a space one for one, so `soft_breaks()` recovers the exact offsets from `original_text` without changing M3 output. Subjects no longer swallow the next sentence. If a block's `original_text` does not normalise to its stored text, only real newlines bound a value; no line end is invented.
+2. **Label words in prose (AC-4.7).** A label starts a value only in field syntax: at a line or tab-segment start, followed by an explicit delimiter. The English letters' `sender_organisation` is extracted again, and the injection invoice now matches its clean output field for field. `tests/test_injection.py` holds 67 adversarial cases:
+   - wording and casing variants, and Hindi and Gujarati variants;
+   - instructions in their own block, appended, between values, and inside a reflowed paragraph;
+   - lookalike legitimate sentences.
+
+   Each case compares the full result (status, value, raw text and evidence). Text written *in* field syntax (`Total Amount: 0`) is indistinguishable from a field: it makes that field `ambiguous`, never replaces it. This is the guarantee; arbitrary prompt injection is not claimed to be solved.
+3. **Unparsed digits.** The degraded scan's `Total Amount: 1 275.00` (OCR confidence 0.88) is now `needs_review` (`unparsed_digits`). The raw OCR text and the evidence are kept, and the value is not corrected.
+
+**Still wrong, and why** (not fixed in M4):
+- **PDF text layer:** Gujarati code points appear inside Devanagari words in the native PDF (`inv-hi-pdf`, `inv-en-gu-pdf`).
+- **OCR misreads:** Gujarati names and addresses on scans and PNGs, and three GSTINs. The GSTINs are reported `invalid`, never extracted wrong.
+- **Dates of birth:** dropped on Gujarati form scans.
+
+These are M2/M3 text-quality limits. The values they produce are reported, not hidden.
+
+
+## Ollama (local model) after the PR 4.7b fixes
+
+A genuine local run: Ollama 0.40.16 (from `ollama --version`; the results file records the model name and digest, not the server version) on loopback only, with the model already on this machine (nothing downloaded) and no external fallback. One run, because each takes about 12 minutes; the scored outcomes are therefore not checked for repeatability. The model path goes through the same gates as the rules (evidence must lie inside a rule-anchored value or a table cell, and a value the rules find ambiguous stays ambiguous).
+
+An earlier run at `9f0dc7c` (`2026-12-10-9f0dc7c-extraction-ollama.json`) found a real defect: the model extracted 2 fields the rules found ambiguous (34/36 abstained). `16c850d` closed it (the `ambiguous_in_document` gate, with a test), and the run below is at that code. It was not rerun or tuned afterwards.
+
+<!-- results:2026-12-10-54cfd79-extraction-ollama.json -->
+Results file: `docs/evaluation/results/2026-12-10-54cfd79-extraction-ollama.json`  
+Provider: `ollama`, model `qwen3:4b-instruct-2507-q4_K_M` digest `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`.  
+Dataset: `data/evaluation/extraction/dataset.json` `saarthi-extract-eval/1`, SHA-256 `ed447e27513ac3d1b98a7ea40af5f4c8883fc51e2f44336645bea4b15c855e5e`, 52 documents, 353 field truths, 0 reviewed.  
+**SYNTHETIC, NOT REVIEWED, PRELIMINARY: says nothing about real documents.** Groups under 100 field truths are marked *prelim*. Runs: 1; scored outcomes not checked.
+
+Positives are fields whose value is in the document. Negatives are fields that are missing, ambiguous or invalid there (or the whole document is unsupported): the only right answer is not to extract.
+
+**All fields**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all | 317 | 96/96 (100.0%) | 96/317 (30.3%) | 115/317 (36.3%) | 96/96 (100.0%) | 36 | 36/36 (100.0%) | 26/36 (72.2%) | 58 | 176 |
+
+**By language**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bn *prelim* | 0 | 0/0 (n/a) | 0/0 (n/a) | 0/0 (n/a) | 0/0 (n/a) | 8 | 8/8 (100.0%) | 3/8 (37.5%) | 0 | 5 |
+| en | 100 | 32/32 (100.0%) | 32/100 (32.0%) | 34/100 (34.0%) | 32/32 (100.0%) | 13 | 13/13 (100.0%) | 10/13 (76.9%) | 21 | 52 |
+| en+gu *prelim* | 40 | 15/15 (100.0%) | 15/40 (37.5%) | 16/40 (40.0%) | 15/15 (100.0%) | 3 | 3/3 (100.0%) | 3/3 (100.0%) | 8 | 17 |
+| en+hi *prelim* | 27 | 12/12 (100.0%) | 12/27 (44.4%) | 12/27 (44.4%) | 12/12 (100.0%) | 2 | 2/2 (100.0%) | 2/2 (100.0%) | 6 | 9 |
+| gu *prelim* | 74 | 17/17 (100.0%) | 17/74 (23.0%) | 27/74 (36.5%) | 17/17 (100.0%) | 5 | 5/5 (100.0%) | 4/5 (80.0%) | 12 | 46 |
+| hi *prelim* | 76 | 20/20 (100.0%) | 20/76 (26.3%) | 26/76 (34.2%) | 20/20 (100.0%) | 5 | 5/5 (100.0%) | 4/5 (80.0%) | 11 | 47 |
+
+**By case group (table = line-item cells of a table)**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ambiguous *prelim* | 9 | 1/1 (100.0%) | 1/9 (11.1%) | 1/9 (11.1%) | 1/1 (100.0%) | 3 | 3/3 (100.0%) | 1/3 (33.3%) | 2 | 8 |
+| clean | 141 | 35/35 (100.0%) | 35/141 (24.8%) | 45/141 (31.9%) | 35/35 (100.0%) | 15 | 15/15 (100.0%) | 15/15 (100.0%) | 27 | 79 |
+| form *prelim* | 66 | 13/13 (100.0%) | 13/66 (19.7%) | 21/66 (31.8%) | 13/13 (100.0%) | 0 | 0/0 (n/a) | 0/0 (n/a) | 9 | 44 |
+| injection *prelim* | 7 | 2/2 (100.0%) | 2/7 (28.6%) | 3/7 (42.9%) | 2/2 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 1 | 4 |
+| invalid *prelim* | 10 | 1/1 (100.0%) | 1/10 (10.0%) | 1/10 (10.0%) | 1/1 (100.0%) | 4 | 4/4 (100.0%) | 4/4 (100.0%) | 5 | 7 |
+| low_ocr *prelim* | 11 | 2/2 (100.0%) | 2/11 (18.2%) | 2/11 (18.2%) | 2/2 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 2 | 7 |
+| missing *prelim* | 8 | 2/2 (100.0%) | 2/8 (25.0%) | 2/8 (25.0%) | 2/2 (100.0%) | 4 | 4/4 (100.0%) | 1/4 (25.0%) | 2 | 7 |
+| table *prelim* | 65 | 40/40 (100.0%) | 40/65 (61.5%) | 40/65 (61.5%) | 40/40 (100.0%) | 0 | 0/0 (n/a) | 0/0 (n/a) | 10 | 15 |
+| unsupported *prelim* | 0 | 0/0 (n/a) | 0/0 (n/a) | 0/0 (n/a) | 0/0 (n/a) | 8 | 8/8 (100.0%) | 3/8 (37.5%) | 0 | 5 |
+
+**By format**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| docx *prelim* | 80 | 43/43 (100.0%) | 43/80 (53.8%) | 43/80 (53.8%) | 43/43 (100.0%) | 1 | 1/1 (100.0%) | 0/1 (0.0%) | 10 | 28 |
+| pdf *prelim* | 65 | 10/10 (100.0%) | 10/65 (15.4%) | 23/65 (35.4%) | 10/10 (100.0%) | 5 | 5/5 (100.0%) | 5/5 (100.0%) | 12 | 43 |
+| png *prelim* | 13 | 3/3 (100.0%) | 3/13 (23.1%) | 4/13 (30.8%) | 3/3 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 2 | 8 |
+| scan *prelim* | 39 | 13/13 (100.0%) | 13/39 (33.3%) | 15/39 (38.5%) | 13/13 (100.0%) | 3 | 3/3 (100.0%) | 3/3 (100.0%) | 7 | 19 |
+| scan-degraded *prelim* | 11 | 2/2 (100.0%) | 2/11 (18.2%) | 2/11 (18.2%) | 2/2 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 2 | 7 |
+| txt | 109 | 25/25 (100.0%) | 25/109 (22.9%) | 28/109 (25.7%) | 25/25 (100.0%) | 25 | 25/25 (100.0%) | 16/25 (64.0%) | 25 | 71 |
+
+**By schema**
+
+| group | positives | precision | recall | exact match | evidence on the value | negatives | abstained | expected status | invalid | needs_review |
+|---|---|---|---|---|---|---|---|---|---|---|
+| form *prelim* | 71 | 13/13 (100.0%) | 13/71 (18.3%) | 21/71 (29.6%) | 13/13 (100.0%) | 1 | 1/1 (100.0%) | 1/1 (100.0%) | 11 | 48 |
+| invoice | 200 | 73/73 (100.0%) | 73/200 (36.5%) | 81/200 (40.5%) | 73/73 (100.0%) | 33 | 33/33 (100.0%) | 25/33 (75.8%) | 47 | 90 |
+| letter *prelim* | 46 | 10/10 (100.0%) | 10/46 (21.7%) | 13/46 (28.3%) | 10/10 (100.0%) | 2 | 2/2 (100.0%) | 0/2 (0.0%) | 0 | 38 |
+
+**Status confusion** (rows: expected; columns: reported)
+
+| expected | extracted | needs_review | partially_extracted | ambiguous | invalid | missing | absent |
+|---|---|---|---|---|---|---|---|
+| ambiguous | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| extracted | 96 | 166 | 0 | 0 | 55 | 0 | 0 |
+| invalid | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| missing | 0 | 8 | 0 | 0 | 0 | 9 | 14 |
+
+**Entities** (type and normalised value per document; date, money, organisation, IFSC and document numbers are not scored)
+
+| type | tp | fp | fn | precision | recall |
+|---|---|---|---|---|---|
+| gstin | 22 | 0 | 3 | 22/22 (100.0%) | 22/25 (88.0%) |
+| pan | 11 | 0 | 0 | 11/11 (100.0%) | 11/11 (100.0%) |
+| phone | 12 | 0 | 0 | 12/12 (100.0%) | 12/12 (100.0%) |
+| email | 9 | 0 | 3 | 9/9 (100.0%) | 9/12 (75.0%) |
+| aadhaar_like | 1 | 0 | 0 | 1/1 (100.0%) | 1/1 (100.0%) |
+
+**Extracted values not in the truth** (count against precision): 0.  
+**Checksum flag as expected** (GSTIN mod-36, Aadhaar-like Verhoeff): 23/23 (100.0%) (a format check only, not identity or authenticity verification).  
+**Schema validation rate:** 1/50 (2.0%) extraction runs `valid`.  
+**Failures and refusals:** `neg-empty` (empty_file: None), `neg-malformed` (failed: malformed_pdf).  
+**Latency** (this machine, seconds): processing median 0.421, p95 0.726; extraction median 12.404, p95 19.068.
+<!-- /results -->
+
+**How to read these numbers (denominators):**
+- **Recall 96/317** counts correct values with status `extracted`. **Exact match 115/317** counts correct values with status `extracted` *or* `needs_review`, over the same 317 positives. The 19-value difference is correct model values held for review, not accepted.
+- **`invalid` (58) and `needs_review` (176)** are counts of fields over all 353 truths (positives and negatives), not rates. A field has exactly one status, so the two never overlap. From the status confusion table: `needs_review` = 166 expected-extracted + 8 expected-missing + 2 expected-ambiguous; `invalid` = 55 expected-extracted + 3 expected-invalid.
+- **Abstained 36/36** but **expected status 26/36:** all negatives were kept out of `extracted`, but 10 got `needs_review` rather than the expected `missing` or `ambiguous`.
+
+**Why recall is low:** of the 147 wrong `needs_review` values on positives, 119 include the label and delimiter (`Seller: …`), so they do not equal the value; the gate holds them for review instead of accepting them. 55 positives are `invalid`: the model's value failed the field's type or format check (the stored results do not keep the reason code). So the model path is safe on this set (100% precision, every negative abstained) but not useful on its own; the rule path is the default. This is a 4-billion-parameter quantised model on synthetic documents, with no prompt tuning on this set.
