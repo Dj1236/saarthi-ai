@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT
+Tax Invoice
+Invoice No: INV-2026-0151
+Invoice Date: 14/05/2026
+વિક્રેતા: નર્મદા એગ્રો સપ્લાય
+GSTIN: 08EQTOV3214A1ZQ
+ખરીદનાર: દેસાઈ કરિયાણા ભંડાર
+કુલ રકમ: 1,275.00
+Currency: INR

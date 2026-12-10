@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT
+Tax Invoice
+Invoice No: INV-2026-0147
+Invoice Date: 10/01/2026
+Seller: Shree Ganesh Traders
+GSTIN: 36JPPHV2412N1ZI
+Buyer: Patel Hardware Stores
+Total Amount: 1,275.00
+Currency: INR

@@ -1,0 +1,8 @@
+SYNTHETIC TEST DOCUMENT
+Applicant Name: Ramesh Kumar Shah
+Date of Birth: 15/02/1990
+Mobile: 97048 88689
+Email: applicant10@example.com
+Address: 9 Lake View Society, Gandhinagar
+ID Type: Aadhaar
+ID Number: 9612 9227 5490
