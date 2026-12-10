@@ -394,20 +394,22 @@ def _walk(
     return results
 
 
-def _aggregate(path: str, f: FieldDef, inner: list[FieldResult]) -> list[FieldResult]:
+def _aggregate(
+    path: str, f: FieldDef, inner: list[FieldResult], method: str = "rule:aggregate"
+) -> list[FieldResult]:
     """A row for an object only when it is incomplete (FR-EXT-6 partially_extracted) or
     absent; a complete object needs no row because its children carry the evidence."""
     required = {c.name for c in f.fields or [] if c.required}
     found = {r.path.rsplit(".", 1)[-1] for r in inner if r.status != "missing"}
     if not found:
-        return [FieldResult(path, "missing", "rule:aggregate")] if f.type == "object" else []
+        return [FieldResult(path, "missing", method)] if f.type == "object" else []
     if required - found:
         missing = sorted(required - found)
         return [
             FieldResult(
                 path,
                 "partially_extracted",
-                "rule:aggregate",
+                method,
                 errors=[{"loc": [m], "msg": "required child missing", "type": "missing"}
                         for m in missing],
             )
@@ -579,7 +581,7 @@ def _walk_suggested(
             inner = _walk_suggested(
                 f.fields or [], f"{path}.", suggestions, blocks, method, all_labels
             )
-            results += inner + _aggregate(path, f, inner)
+            results += inner + _aggregate(path, f, inner, method)  # built from model values
         elif f.type == "array":
             rows = _indexes(path, suggestions)
             for n, i in enumerate(rows):  # renumbered from 0: model indexes may have gaps
@@ -593,7 +595,7 @@ def _walk_suggested(
                         method,
                         all_labels,
                     )  # fmt: skip
-                    results += inner + _aggregate(f"{path}[{n}]", f, inner)
+                    results += inner + _aggregate(f"{path}[{n}]", f, inner, method)
                 else:
                     item = suggestions.get(f"{path}[{i}]")
                     results.append(_suggested(f"{path}[{n}]", f, item, blocks, method, all_labels))
