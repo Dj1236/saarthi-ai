@@ -50,6 +50,8 @@ curl -s -F "file=@invoice-v2.txt;type=text/plain" \
 
 ## Find documents
 
+Each item carries its latest version and, from its latest run, `latest_run_status`, `page_count`, `primary_language` and `inferred_language` (null until that run has finished).
+
 <!-- example: expect=200 -->
 ```sh
 curl -s "http://127.0.0.1:8000/api/documents?q=invoice&type=txt&limit=10"

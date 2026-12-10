@@ -418,3 +418,11 @@ def test_pre_m4_runs_report_not_computed(session: Session, client: TestClient) -
     assert out["entity_count"] is None
     assert out["inferred_language"] is None
     assert client.get(f"/api/runs/{run.id}/entities").json() == []
+
+
+def test_library_rows_carry_latest_run_summary(live: TestClient) -> None:
+    run = _process(live, "lib.txt", "This is a plain English paragraph with enough letters.")
+    [item] = live.get("/api/documents").json()["items"]
+    assert item["page_count"] == run["page_count"] == 1
+    assert item["primary_language"] == run["primary_language"] == "en"
+    assert item["inferred_language"] == run["inferred_language"]

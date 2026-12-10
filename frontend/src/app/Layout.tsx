@@ -7,10 +7,11 @@ export function Layout() {
         <span className="brand">
           Saarthi <span className="brand__ai">AI</span>
         </span>
-        <nav aria-label="Main">
+        <nav aria-label="Main" className="nav">
           <NavLink to="/" end>
             Dashboard
           </NavLink>
+          <NavLink to="/documents">Documents</NavLink>
         </nav>
       </header>
       <main className="content">

@@ -113,13 +113,14 @@ Licences: MIT: 11
 | react-router | 8.5.3 | MIT |
 | scheduler | 0.28.0 | MIT |
 
-## npm (frontend): dev (273 packages)
+## npm (frontend): dev (275 packages)
 
-Licences: (MIT OR CC0-1.0): 1, Apache-2.0: 22, BSD-2-Clause: 8, BSD-3-Clause: 3, BlueOak-1.0.0: 3, CC-BY-4.0: 1, ISC: 13, MIT: 209, MPL-2.0: 12, Python-2.0: 1
+Licences: (MIT OR CC0-1.0): 1, Apache-2.0: 22, BSD-2-Clause: 8, BSD-3-Clause: 3, BlueOak-1.0.0: 3, CC-BY-4.0: 1, ISC: 13, MIT: 209, MPL-2.0: 14, Python-2.0: 1
 
 | Package | Version | Licence |
 |---|---|---|
 | @adobe/css-tools | 4.5.0 | MIT |
+| @axe-core/playwright | 4.14.1 | MPL-2.0 |
 | @babel/code-frame | 7.29.17 | MIT |
 | @babel/compat-data | 7.29.17 | MIT |
 | @babel/core | 7.29.17 | MIT |
@@ -217,6 +218,7 @@ Licences: (MIT OR CC0-1.0): 1, Apache-2.0: 22, BSD-2-Clause: 8, BSD-3-Clause: 3,
 | argparse | 2.0.1 | Python-2.0 |
 | aria-query | 5.3.0 | Apache-2.0 |
 | assertion-error | 2.0.1 | MIT |
+| axe-core | 4.14.1 | MPL-2.0 |
 | balanced-match | 1.0.2 | MIT |
 | balanced-match | 4.0.4 | MIT |
 | baseline-browser-mapping | 2.11.42 | Apache-2.0 |
