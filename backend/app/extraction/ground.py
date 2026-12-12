@@ -40,14 +40,20 @@ def _folded(text: str) -> tuple[str, tuple[int, ...]]:
 def locate(quote: str, text: str, start: int = 0) -> tuple[int, int] | None:
     """The span ``(s, e)`` of the first occurrence at or after ``start`` such that
     ``compare_form(text[s:e]) == compare_form(quote)``, or ``None``."""
-    needle = compare_form(quote)
-    if not needle:
+    target = compare_form(quote)
+    if not target:
         return None
     folded, index = _folded(text)
-    pos = folded.find(needle, bisect.bisect_left(index, start))
-    while pos != -1:
-        s, e = index[pos], index[pos + len(needle) - 1] + 1
-        if s >= start and compare_form(text[s:e]) == needle:
-            return s, e
-        pos = folded.find(needle, pos + 1)
+    # compare_form also applies the Latin layout rules (``X-\nX`` folds to ``xx``), which the
+    # character-level fold of the text does not; so the quote's own character-level fold is
+    # tried too. The final check is unchanged: the span must fold to ``target``.
+    for needle in dict.fromkeys((target, _folded(quote)[0].strip())):
+        if not needle:
+            continue
+        pos = folded.find(needle, bisect.bisect_left(index, start))
+        while pos != -1:
+            s, e = index[pos], index[pos + len(needle) - 1] + 1
+            if s >= start and compare_form(text[s:e]) == target:
+                return s, e
+            pos = folded.find(needle, pos + 1)
     return None
