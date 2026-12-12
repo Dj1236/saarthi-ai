@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.db.models import (
     Block,
     Chunk,
+    ChunkEmbedding,
     Document,
     DocumentIndex,
     DocumentVersion,
@@ -104,6 +105,8 @@ def index_document(
     if run is not None and _newer_completed_exists(session, document_id, run):
         return session.get(DocumentIndex, document_id)  # an older run finished late
     run = run or latest_completed_run(session, document_id)
+    old = select(Chunk.id).where(Chunk.document_id == document_id)
+    session.execute(delete(ChunkEmbedding).where(ChunkEmbedding.chunk_id.in_(old)))
     session.execute(delete(Chunk).where(Chunk.document_id == document_id))
     session.execute(delete(DocumentIndex).where(DocumentIndex.document_id == document_id))
     if run is None:

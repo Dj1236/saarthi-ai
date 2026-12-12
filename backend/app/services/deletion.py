@@ -22,6 +22,7 @@ from app.config import Settings
 from app.db.models import (
     Block,
     Chunk,
+    ChunkEmbedding,
     Document,
     DocumentIndex,
     DocumentVersion,
@@ -81,6 +82,8 @@ def delete_document(session: Session, settings: Settings, document_id: str) -> D
     )
     session.execute(delete(ExtractionRun).where(ExtractionRun.id.in_(extraction_ids)))
     session.execute(delete(DocumentIndex).where(DocumentIndex.document_id == document_id))
+    old = select(Chunk.id).where(Chunk.document_id == document_id)
+    session.execute(delete(ChunkEmbedding).where(ChunkEmbedding.chunk_id.in_(old)))
     session.execute(delete(Chunk).where(Chunk.document_id == document_id))
     session.execute(delete(Entity).where(Entity.run_id.in_(run_ids)))
     session.execute(delete(Block).where(Block.run_id.in_(run_ids)))

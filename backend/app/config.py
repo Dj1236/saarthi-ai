@@ -20,6 +20,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # The only model approved for M4 (M4-PLAN §15 Q-2): already installed, nothing is downloaded.
 OLLAMA_MODELS = ("qwen3:4b-instruct-2507-q4_K_M",)
+# M5 dense retrieval (SECOND_HALF_PLAN G-2): pulled with approval on 2026-12-12, 639 MB.
+EMBEDDING_MODELS = ("qwen3-embedding:0.6b",)
 MIB = 1024 * 1024
 
 
@@ -120,6 +122,12 @@ class Settings(BaseSettings):
     llm_provider: Literal["off", "ollama"] = "off"
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = OLLAMA_MODELS[0]
+    # M5 hybrid search: off unless enabled; lexical search never depends on it.
+    embedding_provider: Literal["off", "ollama"] = "off"
+    embedding_model: str = EMBEDDING_MODELS[0]
+    hybrid_rrf_k: int = Field(default=60, gt=0)
+    hybrid_lexical_weight: float = Field(default=1.0, ge=0)
+    hybrid_dense_weight: float = Field(default=1.0, ge=0)
 
     @model_validator(mode="after")
     def _check_ollama(self) -> Self:
@@ -134,4 +142,6 @@ class Settings(BaseSettings):
             raise ValueError("ollama_url must be http://127.0.0.1:<port>, [::1] or localhost")
         if self.ollama_model not in OLLAMA_MODELS:
             raise ValueError(f"ollama_model must be one of {OLLAMA_MODELS}")
+        if self.embedding_model not in EMBEDDING_MODELS:
+            raise ValueError(f"embedding_model must be one of {EMBEDDING_MODELS}")
         return self

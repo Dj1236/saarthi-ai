@@ -307,3 +307,105 @@ def test_chunks_are_immutable(live: TestClient, migrated: Settings) -> None:
 
 def test_chunker_version_is_recorded() -> None:
     assert chunker.CHUNKER_VERSION == "saarthi-chunk/1"
+
+
+# --- hybrid (dense via a fake transport; the genuine model is measured by the evaluation) ----
+
+VOCAB = ("boiler", "heater", "inspection", "check", "water", "fee")
+
+
+def _fake_embed(url: str, body: dict[str, Any], timeout: float) -> dict[str, Any]:
+    """Bag of concepts: 'heater' and 'boiler' share one dimension, like a synonym."""
+    vecs = []
+    for t in body["input"]:
+        low = t.lower()
+        v = [float(low.count(w)) for w in VOCAB] + [0.01]
+        v[0] += v[1]
+        v[1] = 0.0
+        vecs.append(v)
+    return {"embeddings": vecs}
+
+
+@pytest.fixture
+def hybrid_live(migrated: Settings, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+    monkeypatch.setattr("app.services.hybrid.http_post", _fake_embed)
+    settings = migrated.model_copy(
+        update={
+            "worker_enabled": True,
+            "embedding_provider": "ollama",
+            "limits": Limits(worker_concurrency=1, ocr_threads_per_job=1),
+        }
+    )
+    with TestClient(create_app(settings), raise_server_exceptions=False) as client:
+        yield client
+
+
+def _wait_embedded(migrated: Settings, n: int) -> None:
+    engine = make_engine(migrated.data_dir)
+    end = time.monotonic() + 30
+    while True:
+        with engine.connect() as conn:
+            if conn.execute(text("SELECT count(*) FROM chunk_embeddings")).scalar() >= n:
+                break
+        assert time.monotonic() < end
+        time.sleep(0.1)
+    engine.dispose()
+
+
+def test_hybrid_finds_a_synonym_that_lexical_misses(
+    hybrid_live: TestClient, migrated: Settings
+) -> None:
+    doc_id, _ = _upload(hybrid_live, "en.txt", EN)
+    _upload(hybrid_live, "fee.txt", "The water fee is due in May.")
+    _wait_embedded(migrated, 2)
+    assert hybrid_live.get("/api/search", params={"q": "heater"}).json()["results"] == []
+    body = hybrid_live.get("/api/search", params={"q": "heater", "mode": "hybrid"}).json()
+    assert body["dense"] == "used"
+    top = body["results"][0]
+    assert top["document_id"] == doc_id
+    assert top["lexical_rank"] is None
+    assert top["dense_rank"] == 1
+    assert top["matched_terms"] == []
+    _ = hybrid_live.delete(f"/api/documents/{doc_id}")  # embeddings go with the document
+    hits = hybrid_live.get("/api/search", params={"q": "heater", "mode": "hybrid"}).json()
+    assert all(h["document_id"] != doc_id for h in hits["results"])
+
+
+def test_hybrid_falls_back_to_lexical_when_the_model_is_down(
+    hybrid_live: TestClient, migrated: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _upload(hybrid_live, "en.txt", EN)
+    _wait_embedded(migrated, 1)
+
+    def down(url: str, body: dict[str, Any], timeout: float) -> dict[str, Any]:
+        from app.pipeline import PipelineError
+
+        raise PipelineError("provider_unavailable")
+
+    monkeypatch.setattr("app.services.hybrid.http_post", down)
+    body = hybrid_live.get("/api/search", params={"q": "boiler", "mode": "hybrid"}).json()
+    assert body["dense"] == "unavailable"
+    assert body["results"][0]["lexical_rank"] == 1
+    monkeypatch.setattr(
+        "app.services.hybrid.http_post", lambda *_: {"embeddings": [[float("nan")] * 7]}
+    )
+    bad = hybrid_live.get("/api/search", params={"q": "boiler", "mode": "hybrid"}).json()
+    assert bad["dense"] == "unavailable"
+
+
+def test_hybrid_is_disabled_without_the_provider(live: TestClient) -> None:
+    _upload(live, "en.txt", EN)
+    body = live.get("/api/search", params={"q": "boiler", "mode": "hybrid"}).json()
+    assert body["dense"] == "disabled"
+    assert body["results"]
+
+
+def test_rrf_fusion_orders_by_weighted_reciprocal_rank(migrated: Settings) -> None:
+    from app.services.hybrid import fuse
+
+    a, b, c = ({"id": x} for x in "abc")
+    out = fuse(migrated, [a, b], [(c, 0.9), (b, 0.5)])
+    assert [r["id"] for r in out] == ["b", "a", "c"]  # b is in both lists
+    heavy = migrated.model_copy(update={"hybrid_dense_weight": 5.0})
+    # b: 1/62 + 5/62 stays first; c (5/61) now beats a (1/61)
+    assert [r["id"] for r in fuse(heavy, [a, b], [(c, 0.9), (b, 0.5)])] == ["b", "c", "a"]

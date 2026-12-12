@@ -23,6 +23,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     MetaData,
     String,
     Text,
@@ -456,3 +457,18 @@ class DocumentIndex(Base):
     indexed_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
 
     __table_args__ = (CheckConstraint("chunk_count >= 0", name="chunk_count_nonneg"),)
+
+
+class ChunkEmbedding(Base):
+    """Dense vector of one chunk (M5 hybrid search): float32 little-endian, L2-normalised."""
+
+    __tablename__ = "chunk_embeddings"
+
+    chunk_id: Mapped[str] = mapped_column(
+        ForeignKey("chunks.id", ondelete="RESTRICT"), primary_key=True
+    )
+    model: Mapped[str] = mapped_column(String(64), primary_key=True)
+    dim: Mapped[int] = mapped_column(Integer)
+    vector: Mapped[bytes] = mapped_column(LargeBinary)
+
+    __table_args__ = (CheckConstraint("length(vector) = dim * 4", name="vector_size"),)
