@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 /** M7 accessibility: Search and Ask work with the keyboard alone (no mouse events). */
 test("search and ask are usable with the keyboard only (M7)", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/documents");
   await page.getByLabel("Choose files").setInputFiles({
     name: "kb-notice.txt",

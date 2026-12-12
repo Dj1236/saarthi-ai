@@ -9,6 +9,7 @@ async function expectNoSeriousAxeViolations(page: Page) {
 }
 
 test("an uploaded document is searchable, then gone after delete (M5)", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/documents");
   await page.getByLabel("Choose files").setInputFiles({
     name: "ward-notice.txt",

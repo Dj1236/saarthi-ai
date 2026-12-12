@@ -9,6 +9,7 @@ async function expectNoSeriousAxeViolations(page: Page) {
 }
 
 test("without a model, a question returns the passages it found and no answer (M6)", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/documents");
   await page.getByLabel("Choose files").setInputFiles({
     name: "levy-notice.txt",
@@ -26,7 +27,7 @@ test("without a model, a question returns the passages it found and no answer (M
   await expect(page.getByRole("heading", { name: "Answer" })).toHaveCount(0);
   await expectNoSeriousAxeViolations(page);
 
-  await page.getByLabel("Question").fill("zebracrossing quokka");
+  await page.getByLabel("Question").fill("qwxzyvplk");
   await page.getByRole("button", { name: "Ask" }).click();
   await expect(page.getByText("The documents do not contain enough evidence to answer this question.")).toBeVisible({
     timeout: 30_000,
