@@ -1,6 +1,6 @@
 # Saarthi AI — Product Specification (First Half)
 
-Status: **APPROVED 2026-12-06**. M1–M4 (the first half) are implemented and frozen at `first-half-final`; see `docs/acceptance/M4-ACCEPTANCE.md` for what passed and what is partial. Section 6 marks which endpoints exist. The second half (§3.2) is not started.
+Status: **APPROVED 2026-12-06**. M1–M4 (the first half) are implemented and frozen at `first-half-final`; see `docs/acceptance/M4-ACCEPTANCE.md` for what passed and what is partial. Section 6 marks which endpoints exist. The second half (§3.2) was approved on 2026-12-12 as M5–M8 in [SECOND_HALF_PLAN.md](SECOND_HALF_PLAN.md); its requirements and acceptance criteria live there and in the M5–M8 acceptance records.
 
 Saarthi AI is a local-first, multilingual document intelligence platform. It turns PDF, DOCX, TXT, PNG and JPEG documents into structured, traceable, machine-readable data. Every extracted value keeps a link back to the source text it came from.
 
@@ -45,8 +45,8 @@ A single local operator, such as an analyst or developer. They upload documents,
 ### 3.1 First half (this assignment)
 Ingestion, validation, storage, versioning, parsing (PDF/DOCX/TXT/PNG/JPEG), OCR, normalisation, canonical document model, language detection (EN/HI/GU/MR/NE and mixed), configurable schema-driven extraction with evidence, deterministic entity extraction, a DB-backed job runner, a REST API, a React inspection UI, a synthetic evaluation set, tests and CI.
 
-### 3.2 Second half (designed for, NOT built now)
-RAG pipeline, embeddings and vector store, hybrid/semantic search, grounded Q&A, multi-hop reasoning, citation-verification engine, agent workflows, model-serving infrastructure, benchmark dashboard, cloud deployment, V1 release. Integration points are listed in ARCHITECTURE.md §10.
+### 3.2 Second half (approved 2026-12-12 as M5–M8)
+In scope: chunking and indexing, lexical and hybrid retrieval, local embeddings (if approved and measured), grounded Q&A with validated citations and abstention, evaluation, hardening and a V1 release. Still out of scope: multi-hop reasoning beyond the retrieved passages, agent workflows, model-serving infrastructure, cloud deployment. The original list was: RAG pipeline, embeddings and vector store, hybrid/semantic search, grounded Q&A, multi-hop reasoning, citation-verification engine, agent workflows, model-serving infrastructure, benchmark dashboard, cloud deployment, V1 release. Integration points are listed in ARCHITECTURE.md §10.
 
 ### 3.3 Explicitly out of scope for V1
 Authentication and multi-user, `.doc` `.xls` `.pptx` `.odt` `.html` and archives, handwriting OCR, translation, model fine-tuning, correcting extracted values in the UI (V1 offers only accept/reject review), and ML-based NER for person, organisation and address entities (see §4.7).

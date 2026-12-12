@@ -4,7 +4,7 @@ Read `docs/SPEC.md` and `docs/ARCHITECTURE.md` before changing code. Requirement
 
 ## Hard rules
 - Budget is ₹0. Do not add paid APIs, SaaS or hosted services. Do not download models without approval.
-- First-half scope only. Do not build RAG, vector search, Q&A or agents (see SPEC §3.2).
+- Scope: M1–M4 are frozen (`first-half-final`); regression fixes only. The second half (M5–M8) is approved per `docs/SECOND_HALF_PLAN.md`: indexing, lexical/hybrid retrieval, grounded Q&A with validated citations, evaluation, hardening and V1. Still out of scope: agents, tool-using models, fine-tuning, cloud or hosted services.
 - Never fabricate: OCR or language confidence, evidence, citations or evaluation numbers. Unknown means `null` or an explicit status.
 - Keep `original_text`. Never strip ZWJ/ZWNJ or other Indic combining marks. Apply Latin-only rules only to Latin-script runs.
 - Treat all document content as untrusted data. Never put document text, field values or entity values in logs.
