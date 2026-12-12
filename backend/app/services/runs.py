@@ -22,6 +22,7 @@ from app.errors import AppError
 from app.language import aggregate, detect
 from app.normalization.text import NORMALIZER_VERSION, UNICODE_VERSION
 from app.orchestration import queue
+from app.services import index
 from app.services.documents import check_queue_capacity
 from app.storage.objects import ObjectStore
 
@@ -321,9 +322,11 @@ def persist_result(
     if problems and not has_text:
         code = "ocr_unavailable" if OcrStatus.UNAVAILABLE in problems else "ocr_failed"
         return RunStatus.FAILED, code
-    if problems:
-        return RunStatus.PARTIALLY_COMPLETED, None
-    return RunStatus.COMPLETED, None
+    status = RunStatus.PARTIALLY_COMPLETED if problems else RunStatus.COMPLETED
+    # M5: index in the same transaction, so the run and its chunks commit together.
+    version = session.get_one(DocumentVersion, run.document_version_id)
+    index.index_document(session, version.document_id, run)
+    return status, None
 
 
 # --- Pages API ------------------------------------------------------------------------------

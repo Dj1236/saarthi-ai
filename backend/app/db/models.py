@@ -398,3 +398,61 @@ class ExtractedField(Base):
         ),
         CheckConstraint("confidence IS NULL OR confidence BETWEEN 0 AND 1", name="conf_unit"),
     )
+
+
+# --- M5: retrieval index (docs/SECOND_HALF_PLAN.md) ----------------------------------------
+# The FTS5 table ``chunks_fts`` (external content over ``chunks``) and its triggers are
+# created by migration 20261212_a1c4e8f20b57; SQLAlchemy has no model for virtual tables.
+FTS_TABLE_PREFIX = "chunks_fts"
+
+
+def include_name(name: str | None, type_: str, parent_names: object) -> bool:
+    """Alembic autogenerate filter: the FTS5 virtual table and its shadow tables are
+    migration-owned DDL with no model, so they are not schema drift."""
+    return not (type_ == "table" and (name or "").startswith(FTS_TABLE_PREFIX))
+
+
+class Chunk(Base):
+    """A passage of one page of one processing run; immutable once written."""
+
+    __tablename__ = "chunks"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="RESTRICT"), index=True
+    )
+    run_id: Mapped[str] = mapped_column(
+        ForeignKey("processing_runs.id", ondelete="RESTRICT"), index=True
+    )
+    page_id: Mapped[str] = mapped_column(ForeignKey("pages.id", ondelete="RESTRICT"))
+    page_number: Mapped[int] = mapped_column(Integer)
+    sequence: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    # [{block_id, block_start, block_end, chunk_start}] (app/retrieval/chunker.py)
+    spans: Mapped[list[dict[str, Any]]] = mapped_column(JSONValue)
+    language: Mapped[str | None] = mapped_column(String(8))
+    index_version: Mapped[str] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
+
+    __table_args__ = (
+        UniqueConstraint("run_id", "sequence"),
+        CheckConstraint("page_number >= 1", name="page_number_positive"),
+        CheckConstraint("length(text) > 0", name="text_not_empty"),
+    )
+
+
+class DocumentIndex(Base):
+    """Which run of a document is indexed, by which chunker version. Search uses only
+    chunks of this run at the current version, so a stale index is never used silently."""
+
+    __tablename__ = "document_index"
+
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="RESTRICT"), primary_key=True
+    )
+    run_id: Mapped[str] = mapped_column(ForeignKey("processing_runs.id", ondelete="RESTRICT"))
+    index_version: Mapped[str] = mapped_column(String(32))
+    chunk_count: Mapped[int] = mapped_column(Integer)
+    indexed_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
+
+    __table_args__ = (CheckConstraint("chunk_count >= 0", name="chunk_count_nonneg"),)

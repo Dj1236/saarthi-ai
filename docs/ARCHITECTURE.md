@@ -241,3 +241,22 @@ docs/               SPEC, ARCHITECTURE, LIMITS, SECURITY, API-USAGE, evaluation/
 | More providers / models | `ExtractionProvider` and `OcrEngine` protocols |
 | Benchmarks | `scripts/run_eval.py` writes machine-readable JSON results that a dashboard can read |
 | Scale-out | The job queue interface can be swapped for a broker if multi-process deployment is ever needed |
+
+## 11. Retrieval index and search (M5)
+
+Built in M5 PR 5.1. Plan: [SECOND_HALF_PLAN.md](SECOND_HALF_PLAN.md) M5.
+
+```
+persist_result (parent, one transaction)
+  pages + blocks ──► index_document(run) ──► chunks (+ chunks_fts via trigger) + document_index
+GET /api/search ──► query.terms ──► FTS5 MATCH (quoted terms, OR) ──► join document_index
+                    (current chunker version, indexed run only) ──► merge adjacent ──► passages
+```
+
+- **Chunks** (`app/retrieval/chunker.py`, `saarthi-chunk/1`): consecutive blocks of one page, at most 800 characters, joined with `\n`. Long blocks split at sentence ends (`.?!।॥`), then whitespace, then a cut that never separates a letter from its marks, a ZWJ/ZWNJ or a conjunct after a virama. `spans` map every chunk character back to a slice of a block's `normalized_text`. Headers and footers are left out. On a `mixed` page (OCR'd because the native layer was missing or garbled) only the OCR blocks are indexed, so the ARCHITECTURE §4b duplicate never reaches search.
+- **One run per document:** the latest `completed`/`partially_completed` run. Indexing runs inside the transaction that persists that run, which also deletes the previous run's chunks; a run and its chunks become visible together. `document_index` records the run and chunker version.
+- **Stale index:** search joins `document_index` on the current chunker version and the indexed run, so an outdated index is never used silently; the response reports `stale_documents`. `POST /api/documents/{id}/index` rebuilds; startup indexes any document whose index is missing or stale (`index_pending`), which also covers databases from before M5.
+- **Lexical search:** SQLite FTS5 (`unicode61 remove_diacritics 0`, so matras and nukta stay in tokens) with BM25. Query text is split into terms of letters, marks, digits and joiners and each term is passed as a quoted FTS5 string, so FTS5 operators in a query are plain text.
+- **Results:** chunk ids, document, run, page, block references, the passage text with sensitive identifiers masked (FR-ENT-3; masking keeps offsets), BM25 score negated, ranks and the query terms found as words. Adjacent hits of the same page merge into one passage.
+- **Deletion** (`app/services/deletion.py`): `DELETE /api/documents/{id}` removes every row child-first in one transaction under the write lock (refused with 409 while a job runs), then previews, then the stored object under the write lock only if no row references it; a crash in between leaves an orphan for startup reconciliation.
+- `chunks` rows are immutable (trigger); `chunks_fts` is kept exact by insert/delete triggers. The FTS5 virtual table and its shadow tables have no SQLAlchemy model and are excluded from autogenerate (`models.include_name`).

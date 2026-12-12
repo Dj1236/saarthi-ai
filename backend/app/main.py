@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import sessionmaker
 
 from app import __version__
-from app.api import documents, extractions, health, runs, schemas, stats
+from app.api import documents, extractions, health, runs, schemas, search, stats
 from app.config import Settings
 from app.db.migrate import current_revision, head_revision
 from app.db.session import database_url, make_engine
@@ -16,6 +16,7 @@ from app.errors import register_error_handlers
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
 from app.orchestration.worker import DEFAULT_EXTRACTOR, DEFAULT_PIPELINE, Worker
+from app.services.index import index_pending
 from app.services.maintenance import reconcile_orphans
 from app.storage.objects import ObjectStore
 
@@ -54,6 +55,7 @@ def create_app(
         app.state.engine = engine
         app.state.session_factory = sessionmaker(engine, expire_on_commit=False)
         reconcile_orphans(app.state.session_factory, settings)
+        index_pending(app.state.session_factory)  # documents processed before M5
         worker = Worker(app.state.session_factory, settings, pipeline=pipeline, extractor=extractor)
         app.state.worker = worker
         if settings.worker_enabled:
@@ -77,7 +79,7 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_methods=["GET", "POST", "PATCH"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["Content-Type", "X-Request-ID"],
         expose_headers=["X-Request-ID"],
     )
@@ -95,4 +97,5 @@ def create_app(
     app.include_router(runs.router, prefix="/api")
     app.include_router(schemas.router, prefix="/api")
     app.include_router(extractions.router, prefix="/api")
+    app.include_router(search.router, prefix="/api")
     return app

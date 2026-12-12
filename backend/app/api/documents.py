@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.db.session import get_session
 from app.enums import RunStatus
+from app.services import deletion, index
 from app.services import documents as svc
 
 router = APIRouter(prefix="/documents", tags=["documents"])
@@ -112,3 +113,22 @@ def download_original(
         filename=found.original_filename,
         content_disposition_type="attachment",
     )
+
+
+@router.delete("/{document_id}")
+def delete_document(
+    document_id: str, session: SessionDep, settings: SettingsDep
+) -> deletion.DeleteResult:
+    """Permanent: rows, index, stored file and previews. 409 while a job for it is running."""
+    return deletion.delete_document(session, settings, document_id)
+
+
+@router.get("/{document_id}/index")
+def get_index_status(document_id: str, session: SessionDep) -> index.IndexStatus:
+    return index.status(session, document_id)
+
+
+@router.post("/{document_id}/index")
+def rebuild_index(document_id: str, session: SessionDep) -> index.IndexStatus:
+    """Rebuild the document's chunks from its latest completed run."""
+    return index.reindex(session, document_id)
