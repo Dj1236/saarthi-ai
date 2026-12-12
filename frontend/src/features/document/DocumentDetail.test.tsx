@@ -1,6 +1,6 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { json, mockApi, renderAt } from "../../test/render";
 
 const run = {
@@ -49,6 +49,17 @@ const entity = {
   masked: true,
 };
 
+const index = {
+  document_id: "d1",
+  status: "stale",
+  indexed_run_id: "r0",
+  latest_completed_run_id: "r1",
+  index_version: "saarthi-chunk/0",
+  current_index_version: "saarthi-chunk/1",
+  chunk_count: 3,
+  indexed_at: "2026-12-06T10:00:00Z",
+};
+
 function api(overrides: Record<string, () => Response> = {}) {
   return mockApi({
     "/api/documents/d1": () => json(doc),
@@ -58,6 +69,7 @@ function api(overrides: Record<string, () => Response> = {}) {
     "/api/runs/r1/entities?reveal=false": () => json([entity]),
     "/api/runs/r1/entities?reveal=true": () =>
       json([{ ...entity, text: "98765 43210", normalized_value: "9876543210", masked: false }]),
+    "/api/documents/d1/index": () => json(index),
     ...overrides,
   });
 }
@@ -99,6 +111,39 @@ describe("DocumentDetail", () => {
     expect(await screen.findByRole("button", { name: "Cancel run" })).toBeInTheDocument();
     expect(screen.getByText("#2")).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledWith("/api/versions/v1/runs", expect.objectContaining({ method: "POST" }));
+  });
+
+  it("shows a stale index and rebuilds it", async () => {
+    let calls = 0; // the GET and the rebuild POST share a URL: first answer stale, then rebuilt
+    const fetch = api({
+      "/api/documents/d1/index": () => json(++calls === 1 ? index : { ...index, status: "indexed", chunk_count: 4 }),
+    });
+    renderAt("/documents/d1");
+    const region = await screen.findByRole("region", { name: "Search index" });
+    expect(await within(region).findByText("Outdated: not searched until rebuilt")).toBeInTheDocument();
+    await userEvent.click(within(region).getByRole("button", { name: "Rebuild index" }));
+    expect(await within(region).findByText("Indexed")).toBeInTheDocument();
+    expect(within(region).getByText("4")).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledWith("/api/documents/d1/index", expect.objectContaining({ method: "POST" }));
+  });
+
+  it("deletes only after confirmation, then returns to the library", async () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    const fetch = api({ "/api/documents?": () => json({ items: [], next_cursor: null }) });
+    const routed = fetch.getMockImplementation();
+    fetch.mockImplementation((url: string, init?: RequestInit) =>
+      url === "/api/documents/d1" && init?.method === "DELETE"
+        ? Promise.resolve(json({ document_id: "d1", versions: 1, runs: 1, chunks: 3 }))
+        : (routed as (u: string) => Promise<Response>)(url),
+    );
+    renderAt("/documents/d1");
+    const button = await screen.findByRole("button", { name: "Delete document" });
+    await userEvent.click(button);
+    expect(fetch).not.toHaveBeenCalledWith("/api/documents/d1", expect.objectContaining({ method: "DELETE" }));
+    await userEvent.click(button);
+    expect(await screen.findByRole("heading", { name: "Documents" })).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledWith("/api/documents/d1", expect.objectContaining({ method: "DELETE" }));
+    expect(confirm).toHaveBeenCalledTimes(2);
   });
 
   it("shows a missing document as an error with retry", async () => {

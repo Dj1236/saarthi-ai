@@ -1,13 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import {
   ApiError,
   apiGet,
   apiSend,
   isActive,
+  type DeleteResult,
   type DocumentOut,
   type EntityOut,
+  type IndexStatus,
   type PageOut,
   type RunOut,
 } from "../../api/client";
@@ -113,6 +115,56 @@ function Pages({ run }: { run: RunOut }) {
   );
 }
 
+const INDEX_TEXT: Record<IndexStatus["status"], string> = {
+  indexed: "Indexed",
+  stale: "Outdated: not searched until rebuilt",
+  not_indexed: "Not indexed",
+  no_completed_run: "Nothing to index yet (no completed run)",
+};
+
+function SearchIndex({ documentId }: { documentId: string }) {
+  const client = useQueryClient();
+  const status = useQuery({
+    queryKey: ["index", documentId],
+    queryFn: ({ signal }) => apiGet<IndexStatus>(`/documents/${documentId}/index`, signal),
+  });
+  const rebuild = useMutation({
+    mutationFn: () => apiSend<IndexStatus>("POST", `/documents/${documentId}/index`),
+    onSuccess: (data) => {
+      client.setQueryData(["index", documentId], data);
+    },
+  });
+  return (
+    <section className="card" aria-labelledby="index-heading">
+      <h2 id="index-heading">Search index</h2>
+      <QueryState isPending={status.isPending} error={status.error} label="index status" onRetry={() => void status.refetch()}>
+        {status.data && (
+          <>
+            <dl className="facts">
+              <dt>Status</dt>
+              <dd>{INDEX_TEXT[status.data.status]}</dd>
+              <dt>Passages</dt>
+              <dd>{status.data.chunk_count ?? "—"}</dd>
+              <dt>Indexed at</dt>
+              <dd>{status.data.indexed_at ? new Date(status.data.indexed_at).toLocaleString() : "—"}</dd>
+            </dl>
+            {status.data.status !== "no_completed_run" && (
+              <button type="button" onClick={() => { rebuild.mutate(); }} disabled={rebuild.isPending}>
+                {rebuild.isPending ? "Rebuilding…" : "Rebuild index"}
+              </button>
+            )}
+            {rebuild.error && (
+              <p role="alert" className="notice notice--error">
+                {rebuild.error.message}
+              </p>
+            )}
+          </>
+        )}
+      </QueryState>
+    </section>
+  );
+}
+
 function RunFacts({ run }: { run: RunOut }) {
   const warnings = run.warnings as unknown[];
   return (
@@ -168,7 +220,20 @@ export function DocumentDetail() {
     mutationFn: (runId: string) => apiSend<RunOut>("POST", `/runs/${runId}/cancel`),
     onSuccess: refresh,
   });
-  const actionError = reprocess.error ?? cancel.error;
+  const navigate = useNavigate();
+  const remove = useMutation({
+    mutationFn: () => apiSend<DeleteResult>("DELETE", `/documents/${id}`),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ["documents"] });
+      void navigate("/documents");
+    },
+  });
+  const onDelete = () => {
+    if (window.confirm("Delete this document permanently? Its versions, runs, extractions and search index are removed. This cannot be undone.")) {
+      remove.mutate();
+    }
+  };
+  const actionError = reprocess.error ?? cancel.error ?? remove.error;
 
   return (
     <QueryState isPending={doc.isPending} error={doc.error} label="document" onRetry={() => void doc.refetch()}>
@@ -198,6 +263,9 @@ export function DocumentDetail() {
                 Extract fields
               </Link>
             )}
+            <button type="button" className="danger" onClick={onDelete} disabled={remove.isPending}>
+              Delete document
+            </button>
           </div>
           {actionError && (
             <p role="alert" className="notice notice--error">
@@ -251,6 +319,7 @@ export function DocumentDetail() {
             <>
               <Pages run={latest} />
               <Entities runId={latest.id} />
+              <SearchIndex documentId={id} />
             </>
           )}
         </>
