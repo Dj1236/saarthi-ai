@@ -32,6 +32,7 @@ const qa = (over: Partial<QaOut> = {}): QaOut => ({
   passages: [passage],
   claims: [{ text: "The fee is Rs. 450.", citations: [citation] }],
   unsupported_claims: [],
+  rejected_citations: 0,
   conflicts: [],
   error_code: null,
   created_at: "2026-12-12T10:00:00Z",
