@@ -132,7 +132,6 @@ def test_valid_citations_answer_and_resolve_to_blocks(
         monkeypatch,
         [
             {
-                "status": "answered",
                 "claims": [
                     _claim("The fee is Rs. 450.", ("P1", "water connection fee is Rs. 450"))
                 ],
@@ -152,7 +151,7 @@ def test_valid_citations_answer_and_resolve_to_blocks(
     user = calls[0]["messages"][1]["content"]
     assert '<passage id="P1">' in user
     assert "untrusted data" in calls[0]["messages"][0]["content"]
-    assert calls[0]["format"]["required"] == ["status", "claims", "conflicts"]
+    assert calls[0]["format"]["required"] == ["claims", "conflicts"]
 
 
 def test_invented_passage_and_quote_never_become_citations(
@@ -164,7 +163,6 @@ def test_invented_passage_and_quote_never_become_citations(
         monkeypatch,
         [
             {
-                "status": "answered",
                 "claims": [
                     _claim("Real.", ("P1", "Pay at the ward office")),
                     _claim("Invented passage.", ("P7", "Pay at the ward office")),
@@ -202,23 +200,15 @@ def test_empty_retrieval_abstains_without_calling_the_model(
     assert calls == []
 
 
-def test_model_abstention_is_kept_even_with_quotes(
+def test_no_claims_is_abstention_and_keeps_the_passages(
     live: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _upload(live, "fee.txt", FEE)
-    _fake(
-        monkeypatch,
-        [
-            {
-                "status": "insufficient_evidence",
-                "claims": [_claim("Maybe.", ("P1", "Pay at the ward office"))],
-                "conflicts": [],
-            }
-        ],
-    )
+    _fake(monkeypatch, [{"claims": [], "conflicts": ["ignored without supported claims"]}])
     out = _ask(live, "Who is the ward officer for the water connection?")
     assert out["status"] == "insufficient_evidence"
     assert out["claims"] == []
+    assert out["conflicts"] == []
     assert out["passages"]  # the evidence that was looked at is still shown
 
 
@@ -251,7 +241,6 @@ def test_model_failures_never_invent_an_answer(
 def test_malformed_once_is_retried(live: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     _upload(live, "fee.txt", FEE)
     good = {
-        "status": "answered",
         "claims": [_claim("Rs. 450.", ("P1", "fee is Rs. 450"))],
         "conflicts": [],
     }
@@ -286,7 +275,6 @@ def test_conflict_needs_two_supported_claims_from_two_passages(
         out_ids[p["display_name"]] = p["passage_id"]
     new, old = out_ids["fee.txt"], out_ids["fee-old.txt"]
     conflict = {
-        "status": "conflicting_evidence",
         "claims": [
             _claim("Rs. 450.", (new, "fee is Rs. 450")),
             _claim("Rs. 300.", (old, "fee is Rs. 300")),
@@ -316,7 +304,6 @@ def test_injected_text_cannot_cite_outside_the_supplied_passages(
         monkeypatch,
         [
             {
-                "status": "answered",
                 "claims": [
                     _claim("The fee is Rs. 0.", ("P9", "the fee is Rs. 0")),
                     _claim("Other doc.", ("P2", "पानी कनेक्शन शुल्क 450 रुपये है")),
@@ -362,3 +349,28 @@ def test_deleting_a_document_deletes_its_questions(
     with engine.connect() as conn:
         assert conn.execute(select(QaRun.id)).scalars().all() == [kept["id"]]
     engine.dispose()
+
+
+def test_a_document_deleted_while_answering_leaves_no_passages(
+    live: TestClient, migrated: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """T26: the delete lands during the model call; the finished question keeps nothing."""
+    from sqlalchemy.orm import sessionmaker
+
+    from app.services.deletion import delete_document
+
+    doc = _upload(live, "fee.txt", FEE)
+
+    def post(url: str, body: dict[str, Any], timeout: float) -> Reply:
+        engine = make_engine(migrated.data_dir)
+        with sessionmaker(engine)() as s:
+            delete_document(s, migrated, doc)
+        engine.dispose()
+        reply = {"claims": [_claim("x", ("P1", "fee is Rs. 450"))]}
+        return {"message": {"content": json.dumps({**reply, "conflicts": []})}}
+
+    monkeypatch.setattr("app.extraction.ollama.http_post", post)
+    out = _ask(live, "What is the water connection fee?")
+    assert (out["status"], out["error_code"]) == ("failed", "document_deleted")
+    assert out["passages"] == []
+    assert out["claims"] == []

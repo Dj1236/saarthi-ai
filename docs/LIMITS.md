@@ -23,6 +23,7 @@ The single source of truth is `backend/app/config.py` (`Limits`). Any limit can 
 | `max_schema_bytes / fields / depth` | 64 KiB / 200 / 4 | Bounds the cost of compiling and validating schemas |
 | Search query (M5) | 500 characters, 32 terms, `k` ≤ 50, ≤ 50 `document_id` filters | Bounds FTS5 work per request; validated in `api/search.py` and `retrieval/query.py` |
 | Chunk size (M5) | 800 characters | About 150–200 English words; keeps a Q&A context of 8 passages small for a 4B local model |
+| Question (M6) | 500 characters, `k` ≤ 10 passages, ≤ 50 `document_ids`, model timeout `job_timeout_base_seconds` (120 s), 2 attempts on malformed output | 10 × 800-character passages fit the 16 384-token context of the 4B model |
 | `max_pattern_length` | 200 | Limits ReDoS surface; extraction also runs under the job timeout (T12) |
 
 ## Memory budget (worst case, LLM enabled)
