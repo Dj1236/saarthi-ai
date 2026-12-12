@@ -472,3 +472,45 @@ class ChunkEmbedding(Base):
     vector: Mapped[bytes] = mapped_column(LargeBinary)
 
     __table_args__ = (CheckConstraint("length(vector) = dim * 4", name="vector_size"),)
+
+
+# Literal copy in the qa_runs migration (migrations never import app code).
+QA_STATUSES = (
+    "queued",
+    "answering",
+    "answered",
+    "partially_supported",
+    "insufficient_evidence",
+    "conflicting_evidence",
+    "model_unavailable",
+    "failed",
+)
+
+
+class QaRun(Base):
+    """One question (M6). ``passages`` is the retrieved evidence as shown to the model;
+    ``answer`` holds only code-validated citations. ``document_refs`` lists every document
+    the row mentions, so deleting a document can delete its Q&A rows."""
+
+    __tablename__ = "qa_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    question: Mapped[str] = mapped_column(Text)
+    k: Mapped[int] = mapped_column(Integer)
+    document_filter: Mapped[list[str] | None] = mapped_column(JSONValue)
+    document_refs: Mapped[list[str]] = mapped_column(JSONValue, default=list)
+    status: Mapped[str] = mapped_column(String(32), index=True)
+    model: Mapped[str | None] = mapped_column(String(100))
+    passages: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONValue)
+    answer: Mapped[dict[str, Any] | None] = mapped_column(JSONValue)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    error_code: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=_now)
+    started_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    __table_args__ = (
+        CheckConstraint(
+            "status IN (" + ", ".join(f"'{s}'" for s in QA_STATUSES) + ")", name="status_known"
+        ),
+    )

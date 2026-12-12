@@ -13,6 +13,7 @@ export function Layout() {
           </NavLink>
           <NavLink to="/documents">Documents</NavLink>
           <NavLink to="/search">Search</NavLink>
+          <NavLink to="/ask">Ask</NavLink>
           <NavLink to="/schemas">Schemas</NavLink>
         </nav>
       </header>

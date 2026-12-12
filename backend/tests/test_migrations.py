@@ -21,6 +21,7 @@ TABLES = {
     "extracted_fields",
     "chunks",
     "document_index",
+    "qa_runs",
 }
 
 

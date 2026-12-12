@@ -16,10 +16,11 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from sqlalchemy import update
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import Settings
-from app.db.models import DocumentVersion, ExtractionRun, ProcessingRun
+from app.db.models import DocumentVersion, ExtractionRun, ProcessingRun, QaRun
 from app.enums import ExtractionRunStatus, RunStatus, ValidationStatus
 from app.orchestration import queue
 from app.orchestration.runner import Outcome, run_child
@@ -31,7 +32,7 @@ from app.orchestration.states import (
     check_transition,
 )
 from app.pipeline import JobSpec
-from app.services import extractions, hybrid
+from app.services import extractions, hybrid, qa
 from app.services.runs import persist_result
 from app.storage.objects import _PREVIEW, ObjectStore
 
@@ -102,6 +103,7 @@ class Worker:
         self._sweep_job_dirs()
         with self._sessions() as session:
             counts = queue.recover(session, self._limits.job_max_attempts)
+            counts["qa_failed"] = qa.recover(session)
         log.info("worker_recovered", extra=counts)
         for i in range(self._limits.worker_concurrency):
             t = threading.Thread(target=self._loop, name=f"saarthi-worker-{i}", daemon=True)
@@ -131,13 +133,18 @@ class Worker:
             try:
                 with self._sessions() as session:
                     run_id = queue.claim(session)
-                    extraction_id = None
+                    extraction_id = qa_id = None
                     if run_id is None:
                         attempts = self._limits.job_max_attempts
                         extraction_id = queue.claim_extraction(session, attempts)
+                    if run_id is None and extraction_id is None:
+                        qa_id = qa.claim(session)
             except Exception:
                 log.exception("claim_failed")
-                run_id = extraction_id = None
+                run_id = extraction_id = qa_id = None
+            if qa_id is not None:
+                self._answer(qa_id)
+                continue
             if run_id is None and extraction_id is None:
                 if self._embed_when_idle():
                     continue
@@ -156,6 +163,26 @@ class Worker:
                     self._fail_safely(run_id)
                 elif extraction_id is not None:
                     self._fail_extraction_safely(extraction_id)
+
+    def _answer(self, qa_id: str) -> None:
+        """M6 Q&A runs in this thread: retrieval is SQL and the model is one bounded HTTP
+        call, so no document is parsed here and no child process is needed."""
+        try:
+            qa.answer(self._sessions, self._settings, qa_id)
+        except Exception:
+            log.exception("qa_failed", extra={"run_id": qa_id})
+            try:
+                with self._sessions() as session:
+                    session.execute(
+                        update(QaRun)
+                        .where(QaRun.id == qa_id, QaRun.status == "answering")
+                        .values(
+                            status="failed", error_code="internal_error", finished_at=queue.now()
+                        )
+                    )
+                    session.commit()
+            except Exception:
+                log.exception("qa_fail_safely_failed", extra={"run_id": qa_id})
 
     def _embed_when_idle(self) -> bool:
         """M5 hybrid search: embed a batch of chunks while no job waits. Thread 0 only, so

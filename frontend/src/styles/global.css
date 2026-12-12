@@ -119,3 +119,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .passage { white-space: pre-wrap; margin: 0.25rem 0 0; }
 .results { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
 .danger { color: var(--error); border-color: var(--error); }
+.field--wide { flex: 1 1 24rem; }
+.field--wide textarea { width: 100%; font: inherit; }
+.cite { padding: 0 0.3rem; margin-left: 0.15rem; font-size: 0.85rem; }
+blockquote.passage { border-left: 3px solid var(--warn); padding-left: 0.75rem; }
