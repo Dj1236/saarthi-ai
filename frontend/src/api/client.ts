@@ -20,6 +20,8 @@ export type SearchResult = components["schemas"]["SearchResult"];
 export type Passage = components["schemas"]["Passage"];
 export type IndexStatus = components["schemas"]["IndexStatus"];
 export type DeleteResult = components["schemas"]["DeleteResult"];
+export type QaOut = components["schemas"]["QaOut"];
+export type Citation = components["schemas"]["Citation"];
 
 /** A run in one of these states will not change again (SPEC FR-JOB-1). */
 export const TERMINAL: readonly RunStatus[] = ["completed", "partially_completed", "failed", "cancelled"];

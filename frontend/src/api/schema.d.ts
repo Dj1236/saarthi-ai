@@ -211,6 +211,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask
+         * @description Queue a question. Poll ``GET /questions/{id}`` until the status is terminal.
+         */
+        post: operations["ask_api_questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/questions/{qa_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Question
+         * @description Only code-validated citations are returned; claims without one are listed apart.
+         */
+        get: operations["get_question_api_questions__qa_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/runs/{run_id}": {
         parameters: {
             query?: never;
@@ -495,6 +535,43 @@ export interface components {
              * Format: binary
              */
             file: string;
+        };
+        /** Citation */
+        Citation: {
+            /** Block Id */
+            block_id: string;
+            /** Display Name */
+            display_name: string;
+            /** Document Id */
+            document_id: string;
+            /** End */
+            end: number;
+            /** Page Number */
+            page_number: number;
+            /** Passage Id */
+            passage_id: string;
+            /**
+             * Quote
+             * @description The block text at the span, sensitive identifiers masked.
+             */
+            quote: string;
+            /** Run Id */
+            run_id: string;
+            /**
+             * Start
+             * @description Span start in the block's normalized_text.
+             */
+            start: number;
+        };
+        /** Claim */
+        Claim: {
+            /** Citations */
+            citations: components["schemas"]["Citation"][];
+            /**
+             * Text
+             * @description Model wording. Only the citations are verified.
+             */
+            text: string;
         };
         /** DatabaseHealth */
         DatabaseHealth: {
@@ -1053,6 +1130,77 @@ export interface components {
              */
             text: string;
         };
+        /** PassageOut */
+        PassageOut: {
+            /** Display Name */
+            display_name: string;
+            /** Document Id */
+            document_id: string;
+            /** Language */
+            language: string | null;
+            /** Page Number */
+            page_number: number;
+            /** Passage Id */
+            passage_id: string;
+            /**
+             * Text
+             * @description Sensitive identifiers masked.
+             */
+            text: string;
+        };
+        /** QaOut */
+        QaOut: {
+            /** Claims */
+            claims: components["schemas"]["Claim"][];
+            /**
+             * Conflicts
+             * @description Model wording; only set when status is conflicting_evidence.
+             */
+            conflicts: string[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Document Ids */
+            document_ids: string[] | null;
+            /** Error Code */
+            error_code: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Id */
+            id: string;
+            /** Model */
+            model: string | null;
+            /** Passages */
+            passages: components["schemas"]["PassageOut"][];
+            /** Question */
+            question: string;
+            /**
+             * Rejected Citations
+             * @description Model citations that failed validation.
+             */
+            rejected_citations: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "answering" | "answered" | "partially_supported" | "insufficient_evidence" | "conflicting_evidence" | "model_unavailable" | "failed";
+            /** Unsupported Claims */
+            unsupported_claims: components["schemas"]["UnsupportedClaim"][];
+        };
+        /** QuestionIn */
+        QuestionIn: {
+            /** Document Ids */
+            document_ids?: string[] | null;
+            /**
+             * K
+             * @default 6
+             */
+            k: number;
+            /** Question */
+            question: string;
+        };
         /** RecentDocument */
         RecentDocument: {
             /**
@@ -1065,6 +1213,16 @@ export interface components {
             /** Id */
             id: string;
             latest_run_status: components["schemas"]["RunStatus"] | null;
+        };
+        /** Rejected */
+        Rejected: {
+            /** Passage Id */
+            passage_id: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "unknown_passage" | "quote_not_found" | "quote_too_short";
         };
         /** ReviewRequest */
         ReviewRequest: {
@@ -1247,6 +1405,13 @@ export interface components {
          * @enum {string}
          */
         TextSource: "native" | "ocr" | "mixed" | "none";
+        /** UnsupportedClaim */
+        UnsupportedClaim: {
+            /** Rejected */
+            rejected: components["schemas"]["Rejected"][];
+            /** Text */
+            text: string;
+        };
         /** UploadResult */
         UploadResult: {
             document: components["schemas"]["DocumentOut"];
@@ -1777,6 +1942,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    ask_api_questions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QaOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_question_api_questions__qa_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qa_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QaOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

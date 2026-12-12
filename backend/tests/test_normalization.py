@@ -155,12 +155,15 @@ def test_compare_form_not_reachable_from_persistence_code() -> None:
     # only real spans of normalized_text; tests/test_extraction.py asserts that.
     # M5 folds only the search *query* (retrieval/query.py); chunk text is stored as real
     # block slices (tests/test_retrieval.py asserts that).
+    # M6 measures a citation quote's length in comparison form (services/qa.py); the stored
+    # citation is a real block span (tests/test_qa.py asserts that).
     assert sorted(users) == [
         "extraction/engine.py",
         "extraction/ground.py",
         "normalization/layout.py",
         "normalization/text.py",
         "retrieval/query.py",
+        "services/qa.py",
     ]
 
 

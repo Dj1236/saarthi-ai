@@ -34,6 +34,7 @@ from app.db.models import (
 )
 from app.errors import AppError
 from app.orchestration.states import ACTIVE, EXTRACTION_ACTIVE
+from app.services import qa
 from app.storage.objects import ObjectStore
 
 log = logging.getLogger("saarthi.deletion")
@@ -81,6 +82,7 @@ def delete_document(session: Session, settings: Settings, document_id: str) -> D
         delete(ExtractedField).where(ExtractedField.extraction_run_id.in_(extraction_ids))
     )
     session.execute(delete(ExtractionRun).where(ExtractionRun.id.in_(extraction_ids)))
+    qa.delete_for_document(session, document_id)
     session.execute(delete(DocumentIndex).where(DocumentIndex.document_id == document_id))
     old = select(Chunk.id).where(Chunk.document_id == document_id)
     session.execute(delete(ChunkEmbedding).where(ChunkEmbedding.chunk_id.in_(old)))

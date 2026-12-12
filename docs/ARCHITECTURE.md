@@ -261,3 +261,22 @@ GET /api/search ──► query.terms ──► FTS5 MATCH (quoted terms, OR) �
 - **Deletion** (`app/services/deletion.py`): `DELETE /api/documents/{id}` removes every row child-first in one transaction under the write lock (refused with 409 while a job runs), then previews, then the stored object under the write lock only if no row references it; a crash in between leaves an orphan for startup reconciliation.
 - **Hybrid search (PR 5.2, optional, off by default):** with `SAARTHI_EMBEDDING_PROVIDER=ollama`, the worker's first thread embeds unembedded chunks with `qwen3-embedding:0.6b` when it has no job (float32 vectors in `chunk_embeddings`, L2-normalised). `mode=hybrid` ranks chunks by cosine similarity in numpy (brute force; fine at this corpus size) and fuses with the lexical ranking by weighted reciprocal rank fusion (k = 60). The response reports `dense`: `used`, `disabled`, `unavailable` (Ollama down; lexical results only) or `not_built`. Lexical stays the default: on the M5 evaluation set hybrid lowered Recall@1 (docs/evaluation/RETRIEVAL.md).
 - `chunks` rows are immutable (trigger); `chunks_fts` is kept exact by insert/delete triggers. The FTS5 virtual table and its shadow tables have no SQLAlchemy model and are excluded from autogenerate (`models.include_name`).
+
+## 12. Grounded Q&A (M6)
+
+Built in M6 PR 6.1. Plan: [SECOND_HALF_PLAN.md](SECOND_HALF_PLAN.md) M6.
+
+```
+POST /api/questions ──► qa_runs (queued) ──► worker thread claims it
+  search (lexical, k ≤ 10) ──► passages P1…Pk (masked text, block refs) ──► none? insufficient_evidence, no model call
+  Ollama /api/chat (JSON schema, temperature 0, passages in <passage id=…> delimiters)
+  validate in code ──► citations that resolve to a real block span ──► status ──► one short write
+```
+
+- **The model proposes, code decides.** The reply must parse against the schema (`provider_output_invalid`: one retry, then `failed`). A citation survives only if its `passage_id` was supplied for this question and `ground.locate` finds the quote inside one of that passage's block slices; the stored citation is the block id and span, and the quote shown is the block text at that span (sensitive identifiers masked). Quotes shorter than 4 characters in comparison form are rejected. A claim with no surviving citation is listed under `unsupported_claims`, never in the answer.
+- **Statuses are decided in code.** The model only returns `claims` and `conflicts` (an early schema also asked it for a status; on a hand-made dev example the 4B model, which emits keys alphabetically, wrote a cited claim and then `insufficient_evidence`). `insufficient_evidence`: no passages, no claims (the model's way to abstain) or no claim survived validation. `conflicting_evidence`: `conflicts` is non-empty *and* at least two supported claims cite at least two different passages; otherwise the conflict text is dropped. Then `partially_supported`, `answered`, `model_unavailable` (provider off, unreachable or timed out; the passages are still returned), `failed`.
+- **Displayed facts come from rows:** document name, page, run and block of a citation come from the passage snapshot taken from the database, never from model text. The model's claim wording is shown as its wording; the UI says only the quotes are checked.
+- **Isolation:** the model gets one HTTP call with no tools, files or database access. Passages cannot close their own delimiter. The document filter is applied in retrieval, so passages of unselected documents are never supplied and cannot be cited.
+- **Runs in the worker thread**, not a child process: retrieval is SQL and the model call is bounded by `job_timeout_base_seconds`. A question left `answering` by a crash is failed at startup (`worker_crashed`), not retried.
+- **Deletion:** `qa_runs.document_refs` lists every document a question filtered on or retrieved from; `DELETE /documents/{id}` deletes those rows in the same transaction. A question that finishes after one of its documents was deleted is stored as `failed` / `document_deleted` with no passages (checked under the write lock).
+

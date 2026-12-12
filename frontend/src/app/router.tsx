@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router";
+import { Ask } from "../features/ask/Ask";
 import { Dashboard } from "../features/dashboard/Dashboard";
 import { DocumentDetail } from "../features/document/DocumentDetail";
 import { ExtractionWorkspace } from "../features/extraction/ExtractionWorkspace";
@@ -17,6 +18,7 @@ export const routes = [
       { path: "documents/:id", element: <DocumentDetail /> },
       { path: "documents/:id/extract", element: <ExtractionWorkspace /> },
       { path: "search", element: <Search /> },
+      { path: "ask", element: <Ask /> },
       { path: "schemas", element: <Schemas /> },
       { path: "*", element: <NotFound /> },
     ],
