@@ -1,0 +1,31 @@
+{
+ "label": "SYNTHETIC",
+ "date": "2026-12-13",
+ "git_sha": "11d1ded",
+ "documents": 240,
+ "pages": 240,
+ "chunks": 240,
+ "db_bytes_baseline": 282624,
+ "db_bytes_after": 7397696,
+ "db_growth_per_page_bytes": 29646,
+ "upload_to_indexed_s": {
+  "p50": 0.4213,
+  "p95": 0.4372,
+  "n": 240
+ },
+ "reindex_s_per_page": {
+  "p50": 0.0021,
+  "p95": 0.0039,
+  "n": 100
+ },
+ "search_latency_s": {
+  "p50": 0.0618,
+  "p95": 0.0643,
+  "n": 156
+ },
+ "api_rss_kib": {
+  "start": 103264,
+  "max": 108992,
+  "end": 108992
+ }
+}

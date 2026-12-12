@@ -72,9 +72,6 @@ class Limits(BaseModel):
     child_memory_limit_bytes: int = Field(default=2 * 1024 * MIB, gt=0)
 
     # Extraction schemas
-    max_schema_bytes: int = Field(default=64 * 1024, gt=0)
-    max_schema_fields: int = Field(default=200, gt=0)
-    max_schema_depth: int = Field(default=4, gt=0)
     max_pattern_length: int = Field(default=200, gt=0)
 
     @model_validator(mode="after")

@@ -61,6 +61,8 @@ def stage_upload(source: BinaryIO, tmp_dir: Path, max_bytes: int) -> tuple[Path,
     except BaseException as exc:
         path.unlink(missing_ok=True)
         if isinstance(exc, OSError) and exc.errno == errno.ENOSPC:
-            raise AppError("storage_full", "Not enough disk space to store the upload.", 507) from None
+            raise AppError(
+                "storage_full", "Not enough disk space to store the upload.", 507
+            ) from None
         raise
     return path, digest.hexdigest(), size
