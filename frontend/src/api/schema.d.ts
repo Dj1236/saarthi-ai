@@ -1177,6 +1177,11 @@ export interface components {
             /** Question */
             question: string;
             /**
+             * Rejected Citations
+             * @description Model citations that failed validation.
+             */
+            rejected_citations: number;
+            /**
              * Status
              * @enum {string}
              */
