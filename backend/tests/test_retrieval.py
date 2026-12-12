@@ -12,12 +12,13 @@ from fastapi.testclient import TestClient
 from hypothesis import given
 from hypothesis import settings as hsettings
 from hypothesis import strategies as st
-from sqlalchemy import select, text
+from sqlalchemy import inspect, select, text
 from sqlalchemy.orm import Session
 
 from app.config import Limits, Settings
+from app.db import migrate
 from app.db.models import Block, Chunk, DocumentVersion
-from app.db.session import make_engine
+from app.db.session import database_url, make_engine
 from app.main import create_app
 from app.retrieval import chunker
 from app.retrieval.chunker import BlockIn, chunk_page, select_blocks
@@ -141,6 +142,8 @@ def _upload(client: TestClient, name: str, body: str) -> tuple[str, str]:
     return r.json()["document"]["id"], run["id"]
 
 
+M4_HEAD = "3b7e9c1d5a28"  # last first-half migration
+
 EN = (
     "Quarterly maintenance report\n\nThe boiler inspection is due in March."
     "\n\nContact the facilities desk."
@@ -241,6 +244,31 @@ def test_documents_from_before_m5_are_indexed_at_startup(migrated: Settings) -> 
         conn.execute(text("DELETE FROM chunks"))
         conn.execute(text("DELETE FROM document_index"))
     engine.dispose()
+    with TestClient(create_app(settings)) as client:
+        assert client.get(f"/api/documents/{doc_id}/index").json()["status"] == "indexed"
+        assert client.get("/api/search", params={"q": "boiler"}).json()["results"]
+
+
+def test_m5_migrations_go_down_and_up_over_existing_data(migrated: Settings) -> None:
+    """AC-5.9: down to the M4 head and back keeps documents; startup re-indexes them."""
+    settings = migrated.model_copy(
+        update={
+            "worker_enabled": True,
+            "limits": Limits(worker_concurrency=1, ocr_threads_per_job=1),
+        }
+    )
+    with TestClient(create_app(settings)) as client:
+        doc_id, _ = _upload(client, "en.txt", EN)
+    url = database_url(migrated.data_dir)
+    migrate.downgrade(url, M4_HEAD)
+    engine = make_engine(migrated.data_dir)
+    with engine.connect() as conn:
+        tables = set(inspect(conn).get_table_names())
+        assert "chunks" not in tables
+        assert "chunk_embeddings" not in tables
+        assert conn.execute(text("SELECT count(*) FROM documents")).scalar() == 1
+    engine.dispose()
+    migrate.upgrade(url)
     with TestClient(create_app(settings)) as client:
         assert client.get(f"/api/documents/{doc_id}/index").json()["status"] == "indexed"
         assert client.get("/api/search", params={"q": "boiler"}).json()["results"]

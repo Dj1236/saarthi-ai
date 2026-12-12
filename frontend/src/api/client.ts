@@ -16,6 +16,10 @@ export type SchemaOut = components["schemas"]["SchemaOut"];
 export type ExtractionRunOut = components["schemas"]["ExtractionRunOut"];
 export type ExtractionDetail = components["schemas"]["ExtractionDetail"];
 export type FieldOut = components["schemas"]["FieldOut"];
+export type SearchResult = components["schemas"]["SearchResult"];
+export type Passage = components["schemas"]["Passage"];
+export type IndexStatus = components["schemas"]["IndexStatus"];
+export type DeleteResult = components["schemas"]["DeleteResult"];
 
 /** A run in one of these states will not change again (SPEC FR-JOB-1). */
 export const TERMINAL: readonly RunStatus[] = ["completed", "partially_completed", "failed", "cancelled"];
@@ -81,8 +85,8 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
   return (await response.json()) as T;
 }
 
-/** POST/PATCH with an optional JSON body; errors become ApiError like apiGet. */
-export async function apiSend<T>(method: "POST" | "PATCH", path: string, body?: unknown): Promise<T> {
+/** POST/PATCH/DELETE with an optional JSON body; errors become ApiError like apiGet. */
+export async function apiSend<T>(method: "POST" | "PATCH" | "DELETE", path: string, body?: unknown): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
