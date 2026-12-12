@@ -309,7 +309,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
 
 ## 7. Error codes (stable contract)
 
-- **Upload:** `file_too_large`, `empty_file`, `unsupported_file_type`, `extension_mismatch`, `invalid_encoding`, `macro_enabled_document`, `archive_limits_exceeded`, `image_too_large`, `malformed_image` (the image header cannot be read), `too_many_uploads` (429: `max_concurrent_uploads` uploads already in progress).
+- **Upload:** `file_too_large`, `empty_file`, `unsupported_file_type`, `extension_mismatch`, `invalid_encoding`, `macro_enabled_document`, `archive_limits_exceeded`, `image_too_large`, `malformed_image` (the image header cannot be read), `too_many_uploads` (429: `max_concurrent_uploads` uploads already in progress), `storage_full` (507: the disk filled while staging; the partial file is removed; M7).
 - **Processing:**
   - PDF: `encrypted_pdf`, `malformed_pdf`, `too_many_pages`.
   - DOCX and images: `malformed_docx`, `malformed_image`, `image_too_large` (checked again when pixels are decoded).
@@ -319,6 +319,7 @@ Normalisation and language stages enrich this into the persisted form. The secon
   - OCR: `ocr_unavailable`, `ocr_failed`.
   - Runtime: `processing_timeout`, `worker_crashed`, `cancelled`, `queue_full`, `memory_limit_exceeded` (child hit `RLIMIT_AS`; Linux only), `parser_error` (a parser raised an unexpected exception; only its type is logged), `parser_unavailable` (no parser for the format).
 - **Extraction:** `invalid_schema`, `run_not_ready`, `provider_unavailable`, `provider_output_invalid`, `extraction_failed` (an unexpected exception in the extraction child; not retried). A timeout or crash reuses `processing_timeout` and `worker_crashed`.
+- **Q&A (M6):** statuses `answered`, `partially_supported`, `insufficient_evidence`, `conflicting_evidence`, `model_unavailable`, `failed`; error codes `provider_disabled`, `provider_unavailable`, `processing_timeout`, `provider_output_invalid`, `document_deleted`, `worker_crashed`, `internal_error`.
 - **Generic:** `not_found`, `invalid_host`, `forbidden_origin`, `validation_error`, `conflict`, `internal_error`.
 
 ---

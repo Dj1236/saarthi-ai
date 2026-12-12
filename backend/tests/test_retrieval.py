@@ -23,6 +23,7 @@ from app.main import create_app
 from app.retrieval import chunker
 from app.retrieval.chunker import BlockIn, chunk_page, select_blocks
 from app.retrieval.query import match_expression, terms
+from app.services import index
 from app.storage.objects import ObjectStore
 
 TERMINAL = {"completed", "partially_completed", "failed", "cancelled"}
@@ -437,3 +438,32 @@ def test_rrf_fusion_orders_by_weighted_reciprocal_rank(migrated: Settings) -> No
     heavy = migrated.model_copy(update={"hybrid_dense_weight": 5.0})
     # b: 1/62 + 5/62 stays first; c (5/61) now beats a (1/61)
     assert [r["id"] for r in fuse(heavy, [a, b], [(c, 0.9), (b, 0.5)])] == ["b", "c", "a"]
+
+
+def test_indexing_failure_rolls_back_the_whole_run(
+    live: TestClient, migrated: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """M7 reliability: an error after some chunks were written leaves no pages, blocks or
+    chunks of that run; the run is failed and the previous index still serves search."""
+    doc_id, first = _upload(live, "en.txt", EN)
+    real = index.index_document
+
+    def broken(session: Session, document_id: str, run: Any = None) -> None:
+        real(session, document_id, run)
+        session.flush()  # chunks are written, then the stage fails
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr("app.services.runs.index.index_document", broken)
+    version = live.get(f"/api/documents/{doc_id}").json()["versions"][0]["id"]
+    run = _wait_run(live, live.post(f"/api/versions/{version}/runs").json()["id"])
+    assert (run["status"], run["error_code"]) == ("failed", "internal_error")
+    engine = make_engine(migrated.data_dir)
+    with engine.connect() as conn:
+        for table in ("pages", "blocks", "chunks"):
+            sql = f"SELECT count(*) FROM {table} WHERE run_id = :r"  # noqa: S608 - fixed names
+            n = conn.execute(text(sql), {"r": run["id"]})
+            assert n.scalar() == 0, table
+    engine.dispose()
+    status = live.get(f"/api/documents/{doc_id}/index").json()
+    assert status["indexed_run_id"] == first
+    assert live.get("/api/search", params={"q": "boiler"}).json()["results"]

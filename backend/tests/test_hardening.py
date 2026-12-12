@@ -428,3 +428,36 @@ def test_queue_cap_holds_under_concurrent_reprocess(
     for t in threads:
         t.join()
     assert sorted(codes) == [202] + [503] * 5
+
+
+def test_disk_full_during_upload_is_507_and_leaves_nothing(
+    migrated: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """M7 reliability: ENOSPC while staging maps to ``storage_full``; no partial file and no
+    row remain, and the next upload works once space is back."""
+    import errno
+
+    real = os.fdopen
+
+    class Full:
+        def __init__(self, f: Any) -> None:
+            self.f = f
+
+        def __enter__(self) -> Full:
+            return self
+
+        def __exit__(self, *_: Any) -> None:
+            self.f.close()
+
+        def write(self, _: bytes) -> int:
+            raise OSError(errno.ENOSPC, "No space left on device")
+
+    with TestClient(create_app(migrated)) as client:
+        monkeypatch.setattr("app.ingestion.upload.os.fdopen", lambda fd, mode: Full(real(fd, mode)))
+        r = client.post("/api/documents", files={"file": ("a.txt", b"some text", "text/plain")})
+        assert r.status_code == 507
+        assert r.json()["error"]["code"] == "storage_full"
+        assert list((migrated.data_dir / "tmp").glob("*.part")) == []
+        assert client.get("/api/documents").json()["items"] == []
+        monkeypatch.undo()
+        assert upload(client)["document"]["id"]
