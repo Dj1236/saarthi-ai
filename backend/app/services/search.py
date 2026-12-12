@@ -19,9 +19,9 @@ from app.entities import patterns
 from app.errors import AppError
 from app.retrieval import query as q
 from app.retrieval.chunker import CHUNKER_VERSION
-from app.services import index
+from app.services import hybrid, index
 
-Mode = Literal["lexical"]
+Mode = Literal["lexical", "hybrid"]
 LANGUAGES = ("en", "hi", "gu", "mr", "ne")
 
 
@@ -204,7 +204,7 @@ def search(
         raise AppError("validation_error", "Unsupported language filter.", 422)
     terms = q.terms(query_text)
     stale = index.stale_count(session)
-    if not terms:
+    if not terms and mode == "lexical":
         return SearchResult(
             query_terms=[],
             mode=mode,
@@ -213,10 +213,14 @@ def search(
             reason="no_terms",
             stale_documents=stale,
         )
-    rows = lexical(session, terms, k, document_ids, language)
+    pool = max(k, hybrid.DENSE_CANDIDATES) if mode == "hybrid" else k
+    rows = lexical(session, terms, pool, document_ids, language)
     for i, row in enumerate(rows, start=1):
         row["lexical_rank"] = i
-    dense_state: Literal["used", "disabled", "unavailable", "not_built"] = "disabled"
+    dense_state: hybrid.DenseState = "disabled"
+    if mode == "hybrid":
+        candidates = candidate_chunks(session, document_ids, language)
+        rows, dense_state = hybrid.hybrid(session, settings, query_text, rows, candidates)
     merged = merge_adjacent(rows[:k])
     passages = [_passage(r, i, terms) for i, r in enumerate(merged, start=1)]
     return SearchResult(

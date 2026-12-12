@@ -31,7 +31,7 @@ from app.orchestration.states import (
     check_transition,
 )
 from app.pipeline import JobSpec
-from app.services import extractions
+from app.services import extractions, hybrid
 from app.services.runs import persist_result
 from app.storage.objects import _PREVIEW, ObjectStore
 
@@ -94,6 +94,7 @@ class Worker:
         self._stop = threading.Event()
         self._wake = threading.Event()
         self._threads: list[threading.Thread] = []
+        self._embed_retry_at = 0.0
 
     # --- lifecycle --------------------------------------------------------------------
 
@@ -138,6 +139,8 @@ class Worker:
                 log.exception("claim_failed")
                 run_id = extraction_id = None
             if run_id is None and extraction_id is None:
+                if self._embed_when_idle():
+                    continue
                 self._wake.wait(self._poll)
                 self._wake.clear()
                 continue
@@ -153,6 +156,22 @@ class Worker:
                     self._fail_safely(run_id)
                 elif extraction_id is not None:
                     self._fail_extraction_safely(extraction_id)
+
+    def _embed_when_idle(self) -> bool:
+        """M5 hybrid search: embed a batch of chunks while no job waits. Thread 0 only, so
+        one embedding request runs at a time. True if it did work (check the queue again)."""
+        if threading.current_thread().name != "saarthi-worker-0":
+            return False
+        if time.monotonic() < self._embed_retry_at:
+            return False
+        try:
+            done = hybrid.embed_pending(self._sessions, self._settings)
+        except Exception:
+            log.exception("embed_pending_failed")
+            done = 0
+        if not done:  # nothing to do, provider off or unavailable: back off
+            self._embed_retry_at = time.monotonic() + 30
+        return done > 0
 
     def _fail_safely(self, run_id: str) -> None:
         """Best effort; if the DB is unusable the run stays active and restart recovers it."""

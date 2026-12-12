@@ -1211,9 +1211,9 @@ export interface components {
             dense: "used" | "disabled" | "unavailable" | "not_built";
             /**
              * Mode
-             * @constant
+             * @enum {string}
              */
-            mode: "lexical";
+            mode: "lexical" | "hybrid";
             /** Query Terms */
             query_terms: string[];
             /**
@@ -2043,7 +2043,7 @@ export interface operations {
                 k?: number;
                 document_id?: string[] | null;
                 language?: string | null;
-                mode?: "lexical";
+                mode?: "lexical" | "hybrid";
             };
             header?: never;
             path?: never;
