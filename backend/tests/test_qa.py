@@ -374,3 +374,46 @@ def test_a_document_deleted_while_answering_leaves_no_passages(
     assert (out["status"], out["error_code"]) == ("failed", "document_deleted")
     assert out["passages"] == []
     assert out["claims"] == []
+
+
+def test_restart_fails_an_interrupted_question(migrated: Settings) -> None:
+    """M7 reliability: a question left ``answering`` by a killed process is failed at the
+    next start (``worker_crashed``), not retried, and a queued one is still answered."""
+    from sqlalchemy.orm import sessionmaker
+
+    engine = make_engine(migrated.data_dir)
+    with sessionmaker(engine)() as s:
+        s.add(QaRun(id="stuck", question="q", k=6, document_refs=[], status="answering"))
+        s.add(QaRun(id="waiting", question="zebracrossing", k=6, document_refs=[], status="queued"))
+        s.commit()
+    engine.dispose()
+    settings = migrated.model_copy(
+        update={
+            "worker_enabled": True,
+            "limits": Limits(worker_concurrency=1, ocr_threads_per_job=1),
+        }
+    )
+    with TestClient(create_app(settings)) as client:
+        stuck = client.get("/api/questions/stuck").json()
+        assert (stuck["status"], stuck["error_code"]) == ("failed", "worker_crashed")
+        end = time.monotonic() + 30
+        while (w := client.get("/api/questions/waiting").json())["status"] not in TERMINAL:
+            assert time.monotonic() < end
+            time.sleep(0.05)
+        assert w["status"] == "insufficient_evidence"  # empty corpus: no model call
+
+
+def test_citation_quotes_and_passages_mask_sensitive_numbers(
+    live: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """T28: even a quote of the real digits is shown masked, and so is the passage."""
+    _upload(live, "phone.txt", "Boiler desk\n\nApplicant phone +91 98765 43210 for boiler access.")
+    _fake(
+        monkeypatch,
+        [{"claims": [_claim("Phone.", ("P1", "phone +91 98765 43210"))], "conflicts": []}],
+    )
+    out = _ask(live, "boiler desk phone")
+    (cite,) = out["claims"][0]["citations"]
+    assert "98765" not in cite["quote"]
+    assert "3210" in cite["quote"]
+    assert all("98765" not in p["text"] for p in out["passages"])
