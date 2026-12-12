@@ -21,6 +21,8 @@ The single source of truth is `backend/app/config.py` (`Limits`). Any limit can 
 | `job_max_attempts` | 2 | One retry for transient failures only; deterministic errors are never retried |
 | `child_memory_limit_bytes` | 2 GiB | `RLIMIT_AS` on Linux (CI). **macOS does not enforce it**; there, the timeout is the backstop |
 | `max_schema_bytes / fields / depth` | 64 KiB / 200 / 4 | Bounds the cost of compiling and validating schemas |
+| Search query (M5) | 500 characters, 32 terms, `k` ≤ 50, ≤ 50 `document_id` filters | Bounds FTS5 work per request; validated in `api/search.py` and `retrieval/query.py` |
+| Chunk size (M5) | 800 characters | About 150–200 English words; keeps a Q&A context of 8 passages small for a 4B local model |
 | `max_pattern_length` | 200 | Limits ReDoS surface; extraction also runs under the job timeout (T12) |
 
 ## Memory budget (worst case, LLM enabled)

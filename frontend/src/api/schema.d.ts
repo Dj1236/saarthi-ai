@@ -33,7 +33,11 @@ export interface paths {
         get: operations["get_document_api_documents__document_id__get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Delete Document
+         * @description Permanent: rows, index, stored file and previews. 409 while a job for it is running.
+         */
+        delete: operations["delete_document_api_documents__document_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -50,6 +54,27 @@ export interface paths {
         get: operations["download_original_api_documents__document_id__file_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{document_id}/index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Index Status */
+        get: operations["get_index_status_api_documents__document_id__index_get"];
+        put?: never;
+        /**
+         * Rebuild Index
+         * @description Rebuild the document's chunks from its latest completed run.
+         */
+        post: operations["rebuild_index_api_documents__document_id__index_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -316,6 +341,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search
+         * @description Passages from each document's indexed run. Zero results is 200 with a ``reason``.
+         */
+        get: operations["search_api_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/stats": {
         parameters: {
             query?: never;
@@ -407,6 +452,23 @@ export interface components {
             /** Table Data */
             table_data: (string | null)[][] | null;
         };
+        /** BlockRef */
+        BlockRef: {
+            /** Block End */
+            block_end: number;
+            /** Block Id */
+            block_id: string;
+            /**
+             * Block Start
+             * @description Slice start in the block's normalized_text.
+             */
+            block_start: number;
+            /**
+             * Chunk Start
+             * @description Where the slice starts in the passage text.
+             */
+            chunk_start: number;
+        };
         /**
          * BlockSource
          * @description How a block's text was obtained.
@@ -445,6 +507,17 @@ export interface components {
              * @enum {string}
              */
             status: "ok" | "error";
+        };
+        /** DeleteResult */
+        DeleteResult: {
+            /** Chunks */
+            chunks: number;
+            /** Document Id */
+            document_id: string;
+            /** Runs */
+            runs: number;
+            /** Versions */
+            versions: number;
         };
         /** DocumentListItem */
         DocumentListItem: {
@@ -737,6 +810,31 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** IndexStatus */
+        IndexStatus: {
+            /** Chunk Count */
+            chunk_count: number | null;
+            /**
+             * Current Index Version
+             * @default saarthi-chunk/1
+             */
+            current_index_version: string;
+            /** Document Id */
+            document_id: string;
+            /** Index Version */
+            index_version: string | null;
+            /** Indexed At */
+            indexed_at: string | null;
+            /** Indexed Run Id */
+            indexed_run_id: string | null;
+            /** Latest Completed Run Id */
+            latest_completed_run_id: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "indexed" | "stale" | "not_indexed" | "no_completed_run";
+        };
         /**
          * LanguageInference
          * @description Inferred page or document language, rule saarthi-lang-agg/1 (M4-PLAN §8). A separate
@@ -903,6 +1001,58 @@ export interface components {
             /** Width */
             width: number | null;
         };
+        /** Passage */
+        Passage: {
+            /** Blocks */
+            blocks: components["schemas"]["BlockRef"][];
+            /**
+             * Chunk Ids
+             * @description One id, or two or more adjacent merged chunks.
+             */
+            chunk_ids: string[];
+            /**
+             * Dense Rank
+             * @description Rank in the embedding list; null if not in it.
+             */
+            dense_rank: number | null;
+            /**
+             * Dense Score
+             * @description Cosine similarity; not a probability.
+             */
+            dense_score: number | null;
+            /** Display Name */
+            display_name: string;
+            /** Document Id */
+            document_id: string;
+            /** Language */
+            language: string | null;
+            /**
+             * Lexical Rank
+             * @description Rank in the BM25 list; null if not in it.
+             */
+            lexical_rank: number | null;
+            /**
+             * Lexical Score
+             * @description FTS5 BM25 score negated (higher is better); not a probability.
+             */
+            lexical_score: number | null;
+            /**
+             * Matched Terms
+             * @description Query terms found as words in the passage.
+             */
+            matched_terms: string[];
+            /** Page Number */
+            page_number: number;
+            /** Rank */
+            rank: number;
+            /** Run Id */
+            run_id: string;
+            /**
+             * Text
+             * @description Passage text; sensitive identifiers are masked.
+             */
+            text: string;
+        };
         /** RecentDocument */
         RecentDocument: {
             /**
@@ -1051,6 +1201,33 @@ export interface components {
             name: string;
             /** Version */
             version: number;
+        };
+        /** SearchResult */
+        SearchResult: {
+            /**
+             * Dense
+             * @enum {string}
+             */
+            dense: "used" | "disabled" | "unavailable" | "not_built";
+            /**
+             * Mode
+             * @constant
+             */
+            mode: "lexical";
+            /** Query Terms */
+            query_terms: string[];
+            /**
+             * Reason
+             * @description Why there are no results, when there are none.
+             */
+            reason: string | null;
+            /** Results */
+            results: components["schemas"]["Passage"][];
+            /**
+             * Stale Documents
+             * @description Documents with a completed run whose index is missing or stale; they are not searched until re-indexed.
+             */
+            stale_documents: number;
         };
         /** Stats */
         Stats: {
@@ -1239,6 +1416,37 @@ export interface operations {
             };
         };
     };
+    delete_document_api_documents__document_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     download_original_api_documents__document_id__file_get: {
         parameters: {
             query?: {
@@ -1258,6 +1466,68 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_index_status_api_documents__document_id__index_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndexStatus"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rebuild_index_api_documents__document_id__index_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndexStatus"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -1754,6 +2024,41 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_api_search_get: {
+        parameters: {
+            query: {
+                q: string;
+                k?: number;
+                document_id?: string[] | null;
+                language?: string | null;
+                mode?: "lexical";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResult"];
+                };
             };
             /** @description Validation Error */
             422: {

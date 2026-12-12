@@ -153,11 +153,14 @@ def test_compare_form_not_reachable_from_persistence_code() -> None:
     ]
     # M4 extraction matches labels and quotes in comparison form (M4-PLAN §5.3) but stores
     # only real spans of normalized_text; tests/test_extraction.py asserts that.
+    # M5 folds only the search *query* (retrieval/query.py); chunk text is stored as real
+    # block slices (tests/test_retrieval.py asserts that).
     assert sorted(users) == [
         "extraction/engine.py",
         "extraction/ground.py",
         "normalization/layout.py",
         "normalization/text.py",
+        "retrieval/query.py",
     ]
 
 

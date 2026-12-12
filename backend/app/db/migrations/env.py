@@ -6,7 +6,7 @@ from alembic import context
 from sqlalchemy import create_engine
 
 from app.config import Settings
-from app.db.models import Base
+from app.db.models import Base, include_name
 from app.db.session import database_url, make_engine
 
 config = context.config
@@ -35,6 +35,7 @@ def run_migrations_online() -> None:
             target_metadata=target_metadata,
             render_as_batch=True,  # SQLite needs batch mode for ALTER TABLE
             compare_type=True,
+            include_name=include_name,
         )
         with context.begin_transaction():
             context.run_migrations()

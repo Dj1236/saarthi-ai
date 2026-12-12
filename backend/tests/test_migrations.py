@@ -6,7 +6,7 @@ from sqlalchemy import create_engine, inspect
 
 from app.config import Settings
 from app.db import migrate
-from app.db.models import Base
+from app.db.models import Base, include_name
 from app.db.session import database_url
 
 TABLES = {
@@ -19,6 +19,8 @@ TABLES = {
     "extraction_schemas",
     "extraction_runs",
     "extracted_fields",
+    "chunks",
+    "document_index",
 }
 
 
@@ -43,7 +45,10 @@ def test_models_match_migrations(migrated: Settings) -> None:
     engine = create_engine(database_url(migrated.data_dir))
     with engine.connect() as conn:
         diff = compare_metadata(
-            MigrationContext.configure(conn, opts={"compare_type": True}), Base.metadata
+            MigrationContext.configure(
+                conn, opts={"compare_type": True, "include_name": include_name}
+            ),
+            Base.metadata,
         )
     engine.dispose()
     assert diff == []
