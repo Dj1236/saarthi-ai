@@ -7,6 +7,7 @@ const E2E_DATA_DIR = resolve(import.meta.dirname, "../var/e2e");
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: false,
+  workers: 1, // specs share one backend DB and run in file order; dashboard.spec needs it empty, so it must sort first
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",

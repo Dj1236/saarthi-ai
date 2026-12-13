@@ -15,4 +15,4 @@
 
 **Main finding:** citations are reliable (78/78), but a verified quote does not prove the claim. The model answered 7 of 18 unanswerable questions with real but irrelevant quotes. Abstention recall is 10/18, and cross-lingual questions all abstained (0/6). None of this was tuned on the set; M7 measures it on held-out data.
 
-**Also delivered:** deletion removes Q&A rows (SECURITY T26, two tests); Ask page with numbered citations that open the page view at the highlighted block, plus "Not verified" and "Passages searched" sections (Vitest 3, Playwright `ask.spec.ts` with axe).
+**Also delivered:** deletion removes Q&A rows (SECURITY T26, two tests); Ask page with numbered citations that open the page view at the highlighted block, plus "Not verified" and "Passages searched" sections (Vitest 3, Playwright `qa-ask.spec.ts` with axe).
