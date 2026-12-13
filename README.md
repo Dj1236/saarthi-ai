@@ -2,7 +2,7 @@
 
 A local-first platform for multilingual document intelligence. It turns PDF, DOCX, TXT, PNG and JPEG documents in English, Hindi and Gujarati into structured, validated data. Every extracted value links back to the page, block and exact text span it came from.
 
-> **Status:** v1.0.0 (M1–M8; first half frozen at `first-half-final`, second half merged in PRs #38–#46). Unlicensed and private. Known limit: no screen-reader pass (axe and keyboard tests pass). See [RELEASE-NOTES.md](docs/RELEASE-NOTES.md). Every evaluation is on SYNTHETIC, unreviewed data.
+> **Status:** v1.0.0 (M1–M8; first half frozen at `first-half-final`, second half merged in PRs #38–#46). Licensed MIT OR Apache-2.0 (from the commit after the tag; see below). Known limit: no screen-reader pass (axe and keyboard tests pass). See [RELEASE-NOTES.md](docs/RELEASE-NOTES.md). Every evaluation is on SYNTHETIC, unreviewed data.
 
 ## What it does
 - Safe ingestion: content-sniffed type checks, size and bomb limits, SHA-256 dedupe, versioning.
@@ -56,3 +56,7 @@ uv run --project backend python scripts/licenses.py --check   # licence policy
 
 ## Security note
 V1 has no authentication. It binds to localhost and rejects requests whose `Host` header is not localhost. Do not expose it on a network (see [SECURITY](docs/SECURITY.md)).
+
+## Licence
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT licence](LICENSE-MIT), at your option. The licence was added after the `v1.0.0` tag, which is not moved; it applies to the repository from the commit that added these files. Third-party dependencies keep their own licences ([DEPENDENCIES](docs/DEPENDENCIES.md)).
