@@ -1,14 +1,14 @@
-# Release notes: v1.0.0 candidate (not tagged)
+# Release notes: v1.0.0
 
-**State on 2026-12-13:** `main` at the M8 docs merge. The tag `v1.0.0` has **not** been created. It is created locally only when every gate below is met, and it is pushed only with the owner's explicit approval.
+**State on 2026-12-13:** the annotated tag `v1.0.0` is created locally on the `main` commit that merges these notes. It is **not pushed**; pushing it, and any change to repository visibility, needs the owner's separate approval.
 
-## Open gates
+## Release gates
 
 | Gate | State |
 |---|---|
-| Licence | **Owner decision needed.** The repository has no licence, so it is "all rights reserved" by default. Options compatible with the dependency inventory (no AGPL, per the M1 constraint): MIT or Apache-2.0 (permissive; Apache adds a patent grant), or keep it unlicensed and private |
-| Accessibility (AC-7.5) | PARTIAL: axe and keyboard tests pass; no screen-reader pass. Either a real screen-reader check, or an explicit owner decision to release with this limit recorded |
-| Offline run (NFR-2) | Not re-verified for M5–M6 with networking disabled. The code makes no outbound call except to loopback Ollama (SECURITY T23) |
+| Licence | **Unlicensed (all rights reserved), private.** The owner answered the licence question with "go ahead" and named no licence, so nothing was added. MIT or Apache-2.0 can be added later; both are compatible with the dependency inventory (no AGPL, per the M1 constraint) |
+| Accessibility (AC-7.5) | **Released with a recorded limit.** axe and keyboard-only tests pass on every page; **no screen-reader pass has been done**. Owner go-ahead on 2026-12-13 to release with this limit stated |
+| Offline run (NFR-2) | PASS. [m8-offline-2026-12-13-5491fb7.log](acceptance/m8-offline-2026-12-13-5491fb7.log): fresh clone, macOS `sandbox-exec` denying every non-loopback connection (the first check proves it is in force); upload, index, lexical and hybrid search, grounded Q&A all pass with local Ollama |
 | CI | GitHub Actions blocked by billing; every second-half PR merged on `scripts/local_ci.sh` (fresh clone, 5 jobs) |
 
 ## What is in it

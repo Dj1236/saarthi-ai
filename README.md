@@ -2,7 +2,7 @@
 
 A local-first platform for multilingual document intelligence. It turns PDF, DOCX, TXT, PNG and JPEG documents in English, Hindi and Gujarati into structured, validated data. Every extracted value links back to the page, block and exact text span it came from.
 
-> **Status:** M1–M7 complete (first half frozen at `first-half-final`; second half merged in PRs #38–#44). **Not yet tagged v1.0.0:** a licence has not been chosen and the accessibility criterion is partial (no screen-reader pass). See [RELEASE-NOTES.md](docs/RELEASE-NOTES.md). Every evaluation is on SYNTHETIC, unreviewed data.
+> **Status:** v1.0.0 (M1–M8; first half frozen at `first-half-final`, second half merged in PRs #38–#46). Unlicensed and private. Known limit: no screen-reader pass (axe and keyboard tests pass). See [RELEASE-NOTES.md](docs/RELEASE-NOTES.md). Every evaluation is on SYNTHETIC, unreviewed data.
 
 ## What it does
 - Safe ingestion: content-sniffed type checks, size and bomb limits, SHA-256 dedupe, versioning.

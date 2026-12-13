@@ -1,0 +1,6 @@
+(version 1)
+; NFR-2 offline gate: everything allowed except outbound network to non-loopback addresses.
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+(allow network-outbound (remote unix-socket))
