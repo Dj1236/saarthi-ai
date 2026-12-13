@@ -2,17 +2,18 @@
 
 A local-first platform for multilingual document intelligence. It turns PDF, DOCX, TXT, PNG and JPEG documents in English, Hindi and Gujarati into structured, validated data. Every extracted value links back to the page, block and exact text span it came from.
 
-> **Status:** first half (M1–M4) complete and frozen at the tag `first-half-final`. It is not a v1 release. Evaluations are on SYNTHETIC, unreviewed data. See [`docs/acceptance/M4-ACCEPTANCE.md`](docs/acceptance/M4-ACCEPTANCE.md) and [`docs/portfolio/PROJECT-SUMMARY.md`](docs/portfolio/PROJECT-SUMMARY.md). The second half (SPEC §3.2) is not started and needs its own approved plan.
+> **Status:** M1–M7 complete (first half frozen at `first-half-final`; second half merged in PRs #38–#44). **Not yet tagged v1.0.0:** a licence has not been chosen and the accessibility criterion is partial (no screen-reader pass). See [RELEASE-NOTES.md](docs/RELEASE-NOTES.md). Every evaluation is on SYNTHETIC, unreviewed data.
 
-## What it does (first-half scope)
+## What it does
 - Safe ingestion: content-sniffed type checks, size and bomb limits, SHA-256 dedupe, versioning.
 - Parsing with page-level provenance; Tesseract OCR for scans and images.
 - Script-safe normalisation that keeps both original and normalised text.
 - Per-block language detection with confidence and mixed-language shares.
 - Schema-driven extraction with explicit statuses (`extracted`, `missing`, `ambiguous`, `needs_review`, `invalid`, …) and verified evidence.
-- A React UI for inspecting pages, text, entities and extracted fields.
-
-It does **not** do Q&A or retrieval yet. Those are planned for the second half.
+- Passage search over indexed documents: SQLite FTS5 keyword search (default), optional local-embedding hybrid search.
+- Grounded Q&A: a local model proposes claims, and code keeps only citations whose quote is found in the cited passage's real text. It abstains when nothing supports an answer.
+- Permanent document deletion, including index and Q&A rows.
+- A React UI: library, document detail with pages, entities and search-index status, extraction review, schemas, Search and Ask.
 
 ## Constraints
 ₹0 budget, offline, CPU-only. No paid APIs. Optional local LLM through Ollama.
@@ -26,6 +27,10 @@ It does **not** do Q&A or retrieval yet. Those are planned for the second half.
 | [IMPLEMENTATION-PLAN](docs/IMPLEMENTATION-PLAN.md) | Milestones and PRs |
 | [EVALUATION-PLAN](docs/EVALUATION-PLAN.md) | Dataset and metric definitions |
 | [LIMITS](docs/LIMITS.md) | Resource limits and memory budget |
+| [Evaluation](docs/evaluation/) | RETRIEVAL, QA, HELDOUT (with Wilson intervals) and the first-half reports |
+| [RELIABILITY](docs/RELIABILITY.md) · [ACCESSIBILITY](docs/ACCESSIBILITY.md) | Failure matrix; what was and was not checked |
+| [Acceptance records](docs/acceptance/) | M2–M7, PASS / PARTIAL per criterion |
+| [RELEASE-NOTES](docs/RELEASE-NOTES.md) | v1.0.0 candidate and open gates |
 | [DEPENDENCIES](docs/DEPENDENCIES.md) · [THIRD-PARTY-ASSETS](docs/THIRD-PARTY-ASSETS.md) | Licence inventory (generated) and non-package assets |
 
 ## Setup
