@@ -1,12 +1,12 @@
 # Release notes: v1.0.0
 
-**State on 2026-12-13:** the annotated tag `v1.0.0` is created locally on the `main` commit that merges these notes. It is **not pushed**; pushing it, and any change to repository visibility, needs the owner's separate approval.
+**State on 2026-12-13:** the annotated tag `v1.0.0` is on the `main` commit that merged these notes (`6232572`). It was pushed to the private GitHub repository on 2026-12-13 with the owner's approval.
 
 ## Release gates
 
 | Gate | State |
 |---|---|
-| Licence | **Unlicensed (all rights reserved), private.** The owner answered the licence question with "go ahead" and named no licence, so nothing was added. MIT or Apache-2.0 can be added later; both are compatible with the dependency inventory (no AGPL, per the M1 constraint) |
+| Licence | **MIT OR Apache-2.0** (dual, user's choice), chosen by the owner on 2026-12-13 and added in the PR after the tag (`LICENSE-MIT`, `LICENSE-APACHE`). The tag commit itself carries no licence file; the tag is not moved. Both are compatible with the dependency inventory (no AGPL) |
 | Accessibility (AC-7.5) | **Released with a recorded limit.** axe and keyboard-only tests pass on every page; **no screen-reader pass has been done**. Owner go-ahead on 2026-12-13 to release with this limit stated |
 | Offline run (NFR-2) | PASS. [m8-offline-2026-12-13-5491fb7.log](acceptance/m8-offline-2026-12-13-5491fb7.log): fresh clone, macOS `sandbox-exec` denying every non-loopback connection (the first check proves it is in force); upload, index, lexical and hybrid search, grounded Q&A all pass with local Ollama |
 | CI | GitHub Actions blocked by billing; every second-half PR merged on `scripts/local_ci.sh` (fresh clone, 5 jobs) |
