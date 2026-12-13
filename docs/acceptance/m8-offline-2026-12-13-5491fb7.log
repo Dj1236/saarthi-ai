@@ -1,0 +1,10 @@
+# M8 offline gate (NFR-2), fresh clone of 5491fb7, 2026-12-13T05:28Z, macOS 27.2.1 arm64, Ollama 0.40.16, sandbox-exec profile scripts/acceptance/offline.sb
+PASS outbound network refused (sandbox in force)
+PASS health: local model reachable over loopback: {'enabled': True, 'reachable': True, 'model': 'qwen3:4b-instruct-2507-q4_K_M'}
+PASS processing completed: completed
+PASS indexed: indexed
+PASS lexical search finds the passage
+PASS hybrid search used local embeddings: used
+PASS grounded answer with validated citations: answered None
+M8 offline gate: PASSED
+exit 0
